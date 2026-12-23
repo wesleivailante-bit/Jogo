@@ -5,10 +5,11 @@ service cloud.firestore {
     function logado() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
     function eu(uid) { return logado() && request.auth.uid == uid; }
     function dono() { return logado() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function livre() { return !exists(/databases/$(db)/documents/bans/$(request.auth.uid)); }
     function texto(v, n) { return v is string && v.size() <= n; }
     function agora(v) { return v is number && v <= request.time.toMillis() + 86400000; } // folga pra relógio errado
 
-    // Quem modera o mural. Só dá pra adicionar pelo painel do Firebase.
+    // Quem cuida das denúncias. Só dá pra adicionar pelo painel do Firebase.
     match /admins/{uid} { allow get: if eu(uid); }
 
     // Progresso: cada pessoa só enxerga e mexe no próprio.
@@ -41,25 +42,27 @@ service cloud.firestore {
       }
       allow get: if true;
       allow list: if request.query.limit <= 50;
-      allow create, update: if eu(uid) && linhaOk();
+      allow create, update: if eu(uid) && linhaOk() && livre();
       allow delete: if eu(uid) || dono();
     }
 
-    // Mural: todo mundo lê, cada um escreve no próprio documento.
-    match /mural/{uid} {
-      function recadoOk() {
+    // Mural: desligado. Só dá pra apagar o que ficou guardado.
+    match /mural/{uid} { allow get, delete: if eu(uid) || dono(); }
+
+    // Denúncias: uma por pessoa denunciada. Só o dono do jogo lê.
+    match /reports/{id} {
+      function denunciaOk() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['name','avatar','trophies','updatedAt','msgs'])
-          && texto(d.name, 20) && texto(d.avatar, 80) && d.trophies is number
-          && d.updatedAt is number && d.updatedAt <= request.time.toMillis() + 300000
-          && d.msgs is list && d.msgs.size() <= 12;
+        return d.keys().hasOnly(['by','target','name','reason','at']) && d.by == request.auth.uid
+          && d.target is string && d.target != d.by && id == d.by + '__' + d.target
+          && texto(d.name, 20) && d.reason in ['nome','falso','trapaca','incomoda','outro'] && agora(d.at);
       }
-      allow get: if true;
-      allow list: if request.query.limit <= 200;
-      allow create, update: if eu(uid) && recadoOk();
-      allow update: if dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['msgs']);
-      allow delete: if eu(uid) || dono();
+      allow create, update: if logado() && denunciaOk();
+      allow read, delete: if dono() || (logado() && resource.data.by == request.auth.uid);
     }
+
+    // Quem foi banido sai do ranking e não manda pedido de amizade.
+    match /bans/{uid} { allow read, create, delete: if dono(); }
 
     // Pedidos de amizade: só quem mandou e quem recebeu.
     match /friendRequests/{id} {
@@ -70,7 +73,7 @@ service cloud.firestore {
           && texto(d.fromName, 20) && texto(d.fromAvatar, 80) && texto(d.toName, 20) && texto(d.toAvatar, 80) && agora(d.createdAt);
       }
       allow read, delete: if logado() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
-      allow create: if logado() && pedidoOk();
+      allow create: if logado() && pedidoOk() && livre();
       allow update: if logado() && (pedidoOk() || (resource.data.to == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','acceptedAt'])
         && request.resource.data.status in ['accepted','declined']));

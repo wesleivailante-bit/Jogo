@@ -2164,6 +2164,12 @@
   #muralMutedBox{ flex:none; width:100%; box-sizing:border-box; text-align:center; } #muralMutedBtn{ min-height:40px; padding:0 14px; border-radius:11px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:13.5px; } #muralMutedBtn.open{ border-color:#e8b448; } #muralMutedList{ margin-top:7px; padding:4px 12px; max-height:30vh; overflow-y:auto; border-radius:14px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.7); } #muralMutedList div{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; } #muralMutedList b{ font-size:15px; color:#fff; overflow-wrap:anywhere; text-align:left; } #muralMutedList button{ flex:none; }
   #dedoFx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
   #menuSub{ display:inline-flex; align-items:center; gap:7px; position:relative; z-index:3; margin-top:2px; padding:5px 13px 4px; border-radius:12px; border:2px solid #ffd66b; background:linear-gradient(180deg,#d8421c,#8a1a10); color:#fff3cf; font-family:var(--logoFont); font-size:clamp(14px,4.6vw,19px); letter-spacing:1px; line-height:1.1; text-shadow:0 2px 0 rgba(60,8,0,.7); box-shadow:0 4px 0 #4a0c08, 0 8px 16px rgba(0,0,0,.4); } #menuSub i{ width:17px; height:21px; background:center/contain no-repeat; }
+  #termosGate, #leitor, #fichaJogador{ display:none; position:fixed; inset:0; place-items:center; padding:16px; box-sizing:border-box; background:radial-gradient(120% 80% at 50% 20%,#3a2070,#0d0522 70%); } #termosGate.show, #fichaJogador.show{ display:grid; } #termosGate{ z-index:1700; } #fichaJogador{ z-index:1400; background:rgba(8,3,22,.86); }
+  #termosGate label{ display:flex; gap:11px; align-items:flex-start; margin:10px 0; padding:11px; border-radius:14px; border:1.5px solid #6d4aa8; background:rgba(12,4,32,.5); color:#fff; font-size:14.5px; line-height:1.4; text-align:left; } #termosGate input{ flex:none; width:26px; height:26px; margin:0; accent-color:#f0a01e; } #termosGate small{ display:block; margin-top:10px; font-size:13px; color:#cbb9ea; } #termosGate .menuBtn, #fichaJogador .menuBtn{ width:100%; margin:8px 0 0; } #tgOk:disabled{ filter:grayscale(1) brightness(.7); }
+  .tgDocs{ display:grid; gap:8px; } .tgDocs button{ min-height:46px; border-radius:12px; border:1.5px solid #e8b448; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:15px; font-weight:700; }
+  #termosGate .menuBtn, #fichaJogador .menuBtn, #leitor .menuBtn{ font-family:var(--logoFont); font-weight:800; font-size:17px; min-height:50px; border-radius:15px; } #fichaJogador .menuBtn.ghost{ border:2px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; }
+  #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
+  .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
   #editSchemes{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; padding-top:9px; border-top:1.5px solid rgba(232,180,72,.35); } #editBar #editSchemes button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; font-size:13px; } #editSchemes svg{ width:22px; height:22px; fill:#ffe9a8; } #editBar #editSchemes button.active{ border-color:#ffe9a8; background:linear-gradient(180deg,#a8661c,#6a360e); }
   #editBar #editBarBtns{ grid-template-columns:auto 1fr auto; } #editBar #editBarBtns button{ font-size:13px; padding:0 10px; }
@@ -3051,6 +3057,7 @@
             <button class="shopEquipBtnPill" id="copyFriendCodeBtn">Copiar</button>
           </div>
         </div>
+        <div id="muralMutedBox" style="display:none;margin-top:14px"><button id="muralMutedBtn" aria-expanded="false"></button><div id="muralMutedList" style="display:none"></div></div>
       </div>
       <div class="fsButtons"><button class="menuBtn ghost" id="friendsBackBtn">← VOLTAR</button></div>
     </div>
@@ -3058,7 +3065,6 @@
     <div class="fullScreen socialScreen" id="muralOverlay">
       <div class="fsTitle"><span class="line2">MURAL</span></div>
       <div class="muralHint">Fale com os outros jogadores. As mensagens somem depois de 24 horas.</div>
-      <div id="muralMutedBox" style="display:none"><button id="muralMutedBtn" aria-expanded="false"></button><div id="muralMutedList" style="display:none"></div></div>
       <div class="muralList" id="muralList" aria-live="polite"></div>
       <form class="muralForm" id="muralForm">
         <input type="text" id="muralInput" maxlength="140" placeholder="Escreva sua mensagem" autocomplete="off" enterkeyhint="send" aria-label="Mensagem">
@@ -3150,7 +3156,9 @@
         <div id="lvlCard"><b id="profileLevelNum">1</b><div><div id="profileLevelLine">Nível 1</div><div class="xpBarOuter"><div class="xpBarInner profileFill" id="profileBarFill"></div></div><div id="profileNextLine"></div></div></div>
         <div id="contaCard" style="display:none"><div class="ccTop"><i></i><div><b id="contaTitle">Salve seu progresso</b><span id="contaLine"></span><small id="contaMail"></small></div></div>
           <button class="gBtn" id="contaIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.500 12.300c0-.8-.1-1.500-.2-2.300H12v4.300h5.900a5 5 0 0 1-2.200 3.300v2.800h3.600c2.100-1.900 3.200-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.200 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.200v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.300V7.100H2.200a11 11 0 0 0 0 9.900z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z"/></svg>Entrar com Google</button>
-          <div class="ccRow"><button id="contaOut">Sair</button><button id="contaDel">Apagar conta</button><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></div></div>
+          <div class="ccRow"><button id="contaOut">Sair</button><button id="contaDel">Apagar conta</button></div></div>
+        <div class="ccRow" style="margin:9px 6px 4px"><button data-doc="termos">Termos de uso</button><button data-doc="privacidade">Privacidade</button></div>
+        <div id="denunciasBox" style="display:none"><div class="socialHead">Denúncias</div><div class="shopList" id="denunciasList"></div></div>
         <div class="achTitle">Mural de Conquistas</div>
         <div id="achInfo"></div>
         <div id="achievementMural"></div>
@@ -3225,6 +3233,15 @@
     </div>
   </div>
 
+  <div id="termosGate" role="dialog" aria-modal="true" aria-labelledby="tgT"><div class="ccBox"><b id="tgT">Antes de jogar</b>
+    <p>O jogo é grátis e não tem nada à venda. Leia e aceite as regras pra continuar.</p>
+    <div class="tgDocs"><button data-doc="termos">Ler os Termos de Uso</button><button data-doc="privacidade">Ler a Privacidade</button></div>
+    <label><input type="checkbox" id="tgTermos"><span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label>
+    <label><input type="checkbox" id="tgIdade"><span>Tenho 13 anos ou mais. Se tenho menos de 18, meus pais ou responsáveis leram e deixaram.</span></label>
+    <button class="menuBtn start" id="tgOk" disabled>ACEITAR E JOGAR</button>
+    <small>Se você tem menos de 13 anos, este jogo não é pra você.</small></div></div>
+  <div id="leitor" role="dialog" aria-modal="true"><div id="leitorTxt"></div><button class="menuBtn start" id="leitorOk">FECHAR</button></div>
+  <div id="fichaJogador" role="dialog" aria-modal="true" aria-labelledby="fjNome"><div class="ccBox"><b id="fjNome"></b><p id="fjMsg"></p><div id="fjActs"></div><button class="menuBtn ghost" id="fjFechar">FECHAR</button></div></div>
   <div id="contaEscolha" role="dialog" aria-modal="true" aria-labelledby="ccT"><div class="ccBox"><b id="ccT">Qual progresso você quer usar?</b><p>Este aparelho e a sua conta têm progressos diferentes. O outro será apagado.</p>
     <div class="ccCols"><section><h3>Neste aparelho</h3><div id="ccAqui"></div><button class="menuBtn ghost" id="ccAquiBtn">Usar este</button></section><section><h3>Na conta</h3><div id="ccConta"></div><button class="menuBtn start" id="ccContaBtn">Usar este</button></section></div></div></div>
   <div class="fullScreen" id="levelInstructionsOverlay">
@@ -8649,6 +8666,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       try {
         for (const k in old) localStorage.removeItem(k);
         for (const k in o) if (mine(k) && typeof o[k] === 'string') localStorage.setItem(k, o[k]);
+        if (old.labirintoTermosAceitos) localStorage.setItem('labirintoTermosAceitos', old.labirintoTermosAceitos);
         setMeta({ uid:user.uid, rev:c.rev, sum:hash(snap()) });
       } catch(e){ for (const k of keys()) localStorage.removeItem(k); for (const k in old) localStorage.setItem(k, old[k]); frozen = false; return set('erro'); }
       location.reload();
@@ -8722,6 +8740,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         const fr = await db.collection('data/users/'+u.uid+'/profile/friends').get();
         for (const d of fr.docs){ await d.ref.delete(); await db.doc('data/users/'+d.id+'/profile/friends/'+u.uid).delete().catch(()=>{}); }
         for (const f of ['from','to']){ const q = await db.collection('friendRequests').where(f,'==',u.uid).get(); for (const d of q.docs) await d.ref.delete(); }
+        { const q = await db.collection('reports').where('by','==',u.uid).get().catch(()=>({docs:[]})); for (const d of q.docs) await d.ref.delete().catch(()=>{}); }
         if (idSaved()) await db.doc('codes/'+idSaved()).delete();
         for (const p of ['mural','leaderboard','saves']) await db.doc(p+'/'+u.uid).delete();
         await u.delete(); wipe(); location.reload();
@@ -8788,6 +8807,75 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     let soonT = 0; const soon = ()=>{ if (!user) return; clearTimeout(soonT); soonT = setTimeout(()=> push(Date.now()-lastPush > 12000), 2500); };
     return { start, push, soon, uidOf, copyId, showId, get ready(){ return ready; } };
   })();
+  // ===== termos, denúncia e bloqueio =====
+  const TERMOS_V = '2026-12-23';
+  (function(){
+    const $ = id => document.getElementById(id), gate = $('termosGate'), a = $('tgTermos'), b = $('tgIdade'), go = $('tgOk');
+    let ok = false; try { ok = String(localStorage.getItem('labirintoTermosAceitos')||'').split('|')[0] === TERMOS_V; } catch(e){}
+    if (!ok) gate.classList.add('show');
+    const upd = ()=>{ go.disabled = !(a.checked && b.checked); };
+    a.checked = b.checked = false; upd(); a.addEventListener('change', upd); b.addEventListener('change', upd);
+    go.addEventListener('click', ()=>{ if (go.disabled) return; try { localStorage.setItem('labirintoTermosAceitos', TERMOS_V+'|'+new Date().toISOString()); } catch(e){} gate.classList.remove('show'); });
+    // lê os textos sem sair do jogo
+    const box = $('leitor'), body = $('leitorTxt');
+    async function read(file){
+      box.classList.add('show'); body.textContent = 'Carregando...'; body.scrollTop = 0;
+      try { const r = await fetch(file); if (!r.ok) throw 0; const d = new DOMParser().parseFromString(await r.text(), 'text/html'); body.replaceChildren(...Array.from(d.querySelector('main').children).filter(x=> !x.hasAttribute('data-site')).map(x=> document.importNode(x,true))); }
+      catch(e){ body.textContent = 'Não consegui abrir o texto agora. Confira a internet e tente de novo.'; }
+    }
+    document.querySelectorAll('[data-doc]').forEach(x=> x.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); read(x.dataset.doc+'.html'); }));
+    $('leitorOk').addEventListener('click', ()=> box.classList.remove('show'));
+  })();
+  const isBlocked = id => muralMuted.includes(id);
+  // tocar num jogador do ranking ou dos amigos abre isto
+  const PLAYER_REASONS = [['nome','Nome ofensivo'],['falso','Finge ser outra pessoa'],['trapaca','Trapaça'],['incomoda','Fica me incomodando'],['outro','Outro motivo']];
+  function openPlayerSheet(p){
+    const box = document.getElementById('fichaJogador'), acts = document.getElementById('fjActs'), nm = document.getElementById('fjNome'), msg = document.getElementById('fjMsg');
+    nm.textContent = cleanText(String(p.name||'Jogador').slice(0,14)); msg.textContent = ''; box.classList.add('show');
+    const btn = (t,fn,cls)=>{ const x = document.createElement('button'); x.className = 'menuBtn '+(cls||'ghost'); x.textContent = t; x.addEventListener('click', fn); return x; };
+    const need = ()=>{ if (dbReady) return true; msg.textContent = NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Isso só funciona no site do jogo.'; return false; };
+    function home(){
+      const l = [];
+      if (!p.friend) l.push(btn('Adicionar amigo', async ()=>{ if (!need()) return; box.classList.remove('show'); requestFriend(p.id); }, 'start'));
+      if (p.friend) l.push(btn('Remover amigo', async ()=>{ if (!need()) return; await dropFriend(p.id); box.classList.remove('show'); loadFriendsTab(); }));
+      if (NO_SITE) l.push(btn('Denunciar', ()=>{ if (need()) reasons(); }));
+      l.push(btn(isBlocked(p.id) ? 'Desbloquear' : 'Bloquear', async ()=>{
+        if (isBlocked(p.id)) muralMuted = muralMuted.filter(x=> x !== p.id); else { muralMuted.push(p.id); muralNames[p.id] = p.name; if (dbReady) await dropFriend(p.id); }
+        muralMuteSave(); box.classList.remove('show'); refreshPeople(); }));
+      acts.replaceChildren(...l);
+    }
+    function reasons(){
+      msg.textContent = 'Por que você está denunciando?';
+      acts.replaceChildren(...PLAYER_REASONS.map(([k,t])=> btn(t, async ()=>{
+        try { await dbApi.doc('reports/'+myUid+'__'+p.id).set({ by:myUid, target:p.id, name:String(p.name||'').slice(0,20), reason:k, at:Date.now() }); acts.replaceChildren(); msg.textContent = 'Denúncia enviada. Obrigado por avisar! Se quiser, bloqueie essa pessoa também.'; acts.append(btn('Bloquear', ()=>{ home(); acts.lastChild.click(); })); }
+        catch(e){ msg.textContent = 'Não consegui enviar agora. Tente de novo mais tarde.'; }
+      })));
+    }
+    home();
+  }
+  document.getElementById('fjFechar').addEventListener('click', ()=> document.getElementById('fichaJogador').classList.remove('show'));
+  async function dropFriend(id){
+    for (const d of ['data/users/'+myUid+'/profile/friends/'+id, 'data/users/'+id+'/profile/friends/'+myUid, 'friendRequests/'+id+'__'+myUid, 'friendRequests/'+myUid+'__'+id]) try { await dbApi.doc(d).delete(); } catch(e){}
+  }
+  function refreshPeople(){ renderMuted(); if (document.getElementById('friendsOverlay').classList.contains('show')) loadFriendsTab(); if (document.getElementById('leaderboardOverlay').classList.contains('show')) loadGlobalLeaderboard(); }
+  // só pra quem está em admins/<uid> no Firebase: ver as denúncias e agir
+  async function loadReports(){
+    const box = document.getElementById('denunciasBox'), list = document.getElementById('denunciasList');
+    if (!NO_SITE || !dbReady){ box.style.display = 'none'; return; }
+    try { if (!await userApi.canEdit()){ box.style.display = 'none'; return; } } catch(e){ box.style.display = 'none'; return; }
+    box.style.display = '';
+    try {
+      const s = await dbApi.collection('reports').orderBy('at','desc').limit(50).get();
+      if (!s.docs.length){ cloudEmptyMsg(list, 'Nenhuma denúncia.'); return; }
+      list.replaceChildren(...s.docs.map(doc=>{
+        const d = doc.data()||{}, w = document.createElement('span'); w.style.cssText = 'display:flex;gap:6px';
+        const mk = (t,fn)=>{ const x = document.createElement('button'); x.className = 'shopEquipBtnPill'; x.textContent = t; x.addEventListener('click', async ()=>{ x.disabled = true; try { await fn(); loadReports(); } catch(e){ x.disabled = false; socialNote('Não consegui fazer isso agora.'); } }); w.appendChild(x); };
+        mk('Banir', async ()=>{ await dbApi.doc('bans/'+d.target).set({ at:Date.now() }); await dbApi.doc('leaderboard/'+d.target).delete(); await dbApi.doc('reports/'+doc.id).delete(); });
+        mk('Ignorar', async ()=>{ await dbApi.doc('reports/'+doc.id).delete(); });
+        return cloudRow({ avatar:'⚠️', name:d.name||'Jogador', flavor:(PLAYER_REASONS.find(r=> r[0] === d.reason)||['','Outro motivo'])[1], right:w });
+      }));
+    } catch(e){ cloudEmptyMsg(list, 'Não consegui carregar as denúncias.'); }
+  }
   async function initCloudFeatures(){
     if (NO_SITE){ await Conta.start(); updateCloudStatusUi(); return; }
     try {
@@ -8853,6 +8941,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       fl.textContent = opts.flavor;
       mid.appendChild(fl);
     }
+    if (opts.player && opts.player.id && opts.player.id !== myUid){ row.classList.add('rowJogador'); row.tabIndex = 0; row.setAttribute('role','button'); row.addEventListener('click', e=>{ if (!e.target.closest('button')) openPlayerSheet(opts.player); }); }
     row.appendChild(av);
     row.appendChild(mid);
     if (opts.right){
@@ -8905,6 +8994,9 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
   // Cada jogador guarda as próprias mensagens num documento só ("mural/<id>"):
   // ninguém consegue escrever no nome de outro, e o dono do jogo pode apagar.
+  // Conversa livre entre jogadores: desligada. No Brasil (ECA Digital) ela só
+  // pode abrir pra menores com autorização dos pais, e precisa de moderação.
+  const MURAL_ON = false;
   const DAY_MS = 24*60*60*1000, MURAL_KEEP = 12, MURAL_WAIT = 4000;
   let muralUnsub = null, muralDocs = [], muralLastSent = 0, muralBusy = false, muralCanMod = false, muralTimer = 0, muralLoaded = false;
   let muralMuted = []; try { muralMuted = JSON.parse(localStorage.getItem('labirintoMuralSilenciados')||'[]'); if (!Array.isArray(muralMuted)) muralMuted = []; } catch(e){ muralMuted = []; }
@@ -8916,15 +9008,15 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const box = document.getElementById('muralMutedBox'), btn = document.getElementById('muralMutedBtn'), list = document.getElementById('muralMutedList'), n = muralMuted.length;
     box.style.display = n ? '' : 'none'; if (!n) list.style.display = 'none';
     const open = list.style.display !== 'none';
-    btn.textContent = 'Silenciados ('+n+')'; btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    btn.textContent = 'Bloqueados ('+n+')'; btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
     if (!open) return;
     list.replaceChildren(...muralMuted.map(id=>{
       const row = document.createElement('div'), nm = document.createElement('b'), b = document.createElement('button'), d = muralDocs.find(x=> x.id === id);
       const show = v => { nm.textContent = cleanText(String(v||'Jogador').slice(0,14)); };
       show(d ? d.name : muralNames[id]);
       if (!d && !(id in muralNames) && dbApi){ muralNames[id] = ''; dbApi.doc('leaderboard/'+id).get().then(x=>{ if (x.exists){ muralNames[id] = (x.data()||{}).name; show(muralNames[id]); } }).catch(()=>{}); }
-      b.className = 'shopEquipBtnPill'; b.textContent = 'Voltar a ver';
-      b.addEventListener('click', ()=>{ muralMuted = muralMuted.filter(x=> x !== id); muralMuteSave(); renderMural(); });
+      b.className = 'shopEquipBtnPill'; b.textContent = 'Desbloquear';
+      b.addEventListener('click', ()=>{ muralMuted = muralMuted.filter(x=> x !== id); muralMuteSave(); refreshPeople(); });
       row.append(nm, b); return row;
     }));
   }
@@ -8968,7 +9060,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const add = (label,fn)=>{ const b = document.createElement('button'); b.className = 'shopEquipBtnPill'; b.textContent = label; b.addEventListener('click', fn); acts.appendChild(b); };
     if (m.d.id !== myUid){
       add('Adicionar amigo', ()=>{ acts.remove(); requestFriend(m.d.id); });
-      add('Silenciar', ()=>{ muralMuted.push(m.d.id); muralMuteSave(); renderMural(); socialNote('Você não vê mais essa pessoa. Pra desfazer, toque em Silenciados.'); });
+      add('Bloquear', ()=>{ muralMuted.push(m.d.id); muralMuteSave(); renderMural(); socialNote('Você não vê mais essa pessoa. Pra desfazer, veja os bloqueados em Amigos.'); });
     }
     if (muralCanMod || m.d.id === myUid) add('Apagar', async ()=>{
       acts.remove();
@@ -8991,8 +9083,9 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function closeMural(){ clearInterval(muralTimer); if (NO_SITE && muralUnsub){ muralUnsub(); muralUnsub = null; } markMuralSeen(); document.getElementById('muralOverlay').classList.remove('show'); menuOverlay.classList.add('show'); }
   const muralNewest = ()=>{ const now = Date.now(); let t = 0; for (const d of muralDocs) if (d.id !== myUid && !muralMuted.includes(d.id)) for (const m of muralFresh(d.msgs, now)) t = Math.max(t, m.at); return t; };
   function markMuralSeen(){ try{ localStorage.setItem('labirintoMuralVisto', String(Date.now())); }catch(e){} updateMuralDot(); }
-  function updateMuralDot(){ let seen = 0; try{ seen = +localStorage.getItem('labirintoMuralVisto')||0; }catch(e){} document.getElementById('muralDot').classList.toggle('show', muralNewest() > seen); }
+  function updateMuralDot(){ let seen = 0; try{ seen = +localStorage.getItem('labirintoMuralVisto')||0; }catch(e){} const dot = document.getElementById('muralDot'); if (dot) dot.classList.toggle('show', muralNewest() > seen); }
   async function startMural(){
+    if (!MURAL_ON) return;
     if (!dbApi || (!dbReady && !NO_SITE) || muralUnsub) return;
     try { muralCanMod = !!(userApi && await userApi.canEdit()); } catch(e){}
     try { if (userApi && await userApi.can('data.write') === false) lockMuralInput(); } catch(e){}
@@ -9100,7 +9193,8 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         right.textContent = (d.trophies||0)+' 🏆';
         const row = cloudRow({
           avatar: medals[i] || ('#'+(i+1)+(d.isBot ? '' : ' '+(d.avatar||'🙂'))),
-          name: d.name || 'Jogador',
+          player: d.isBot ? null : { id:d.id, name:d.name },
+          name: isBlocked(d.id) ? 'Bloqueado' : d.name || 'Jogador',
           flavor: (d.isBot ? 'Robô de exemplo · ' : '') + rank.icon+' '+rank.name,
           right: right,
           cssExtra: d.id===myUid ? 'equipped' : ''
@@ -9171,6 +9265,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   }
 
   async function loadFriendsTab(){
+    renderMuted();
     const codeEl = document.getElementById('myFriendCode');
     if (codeEl) codeEl.textContent = myUid || '—';
     if (NO_SITE) Conta.showId();
@@ -9191,12 +9286,13 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       if (reqListEl){
         const reqSnap = await dbApi.collection('friendRequests').where('to','==',myUid).where('status','==','pending').get();
-        document.getElementById('friendRequestsWrap').style.display = reqSnap.empty ? 'none' : '';
-        if (reqSnap.empty){
+        const reqDocs = reqSnap.docs.filter(d=> !isBlocked((d.data()||{}).from));
+        document.getElementById('friendRequestsWrap').style.display = reqDocs.length ? '' : 'none';
+        if (!reqDocs.length){
           reqListEl.innerHTML = '';
         } else {
           reqListEl.innerHTML = '';
-          reqSnap.docs.forEach(doc=>{
+          reqDocs.forEach(doc=>{
             const d = doc.data() || {};
             const btnWrap = document.createElement('span');
             btnWrap.style.display = 'flex'; btnWrap.style.gap = '6px';
@@ -9209,7 +9305,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
             declineBtn.textContent = '✕';
             declineBtn.addEventListener('click', ()=> declineFriendRequest(doc.id));
             btnWrap.appendChild(acceptBtn); btnWrap.appendChild(declineBtn);
-            const row = cloudRow({ avatar: d.fromAvatar, name: d.fromName||'Jogador', flavor: 'Quer ser seu amigo', right: btnWrap });
+            const row = cloudRow({ avatar: d.fromAvatar, player: { id:d.from, name:d.fromName }, name: d.fromName||'Jogador', flavor: 'Quer ser seu amigo', right: btnWrap });
             reqListEl.appendChild(row);
           });
         }
@@ -9243,6 +9339,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
             right.textContent = f.trophies!=null ? (f.trophies+' 🏆') : '—';
             const row = cloudRow({
               avatar: medals[i] || ('#'+(i+1)+' '+f.avatar),
+              player: f.isMe ? null : { id:f.id, name:f.name, friend:true },
               name: f.name + (f.isMe ? ' (você)' : ''),
               flavor: f.trophies!=null ? rankFor(f.trophies).icon+' '+rankFor(f.trophies).name : 'Ainda não jogou',
               right: right,
@@ -10115,7 +10212,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     ['🌱 Pra que serve o Modo Relax?', 'No labirinto dá mais vida e menos armadilhas. Na Fuga você não morre nem tem prazo. É bom pra treinar uma fase difícil.'],
     ['🎁 De quanto em quanto tempo tem presente?', 'Um por dia, no botão de presente do menu. Entrar todo dia aumenta a sequência e o prêmio.'],
     ['💾 Onde fica meu progresso?', NO_SITE ? 'Se você entrar com o Google no seu perfil, ele fica na sua conta e aparece em qualquer aparelho. Sem entrar, fica só neste aparelho.' : 'Neste aparelho. Se você limpar os dados do navegador ou trocar de celular, ele não vai junto. Pra levar, use o Backup do save, nas Configurações.'],
-    ['🔒 O jogo envia algum dado meu?', NO_SITE ? 'Só se você entrar com o Google. Aí guardamos seu progresso, e seu nome no jogo, avatar, troféus e o que você escrever no mural aparecem pros outros. Dá pra apagar tudo no seu perfil. Não tem anúncio.' : 'Se você estiver com a conta do Claude conectada, seu nome no jogo, avatar e troféus podem ser salvos online pra aparecer pros outros, e também o que você escrever no mural. O resto fica no aparelho. Não tem anúncio.'],
+    ['🔒 O jogo envia algum dado meu?', NO_SITE ? 'Só se você entrar com o Google. Aí guardamos seu progresso, e seu nome no jogo, avatar e troféus aparecem pros outros. Dá pra apagar tudo no seu perfil. Não tem anúncio.' : 'Se você estiver com a conta do Claude conectada, seu nome no jogo, avatar e troféus podem ser salvos online pra aparecer pros outros, e também o que você escrever no mural. O resto fica no aparelho. Não tem anúncio.'],
   ];
   function renderFaq(){
     faqBody.innerHTML = FAQ_ITEMS.map(([q,a])=>
@@ -10239,7 +10336,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   const closeSocial = (btn,overlayId)=> document.getElementById(btn).addEventListener('click', ()=>{ document.getElementById(overlayId).classList.remove('show'); menuOverlay.classList.add('show'); });
   openSocial('menuFriendsQuickBtn','friendsOverlay',loadFriendsTab); closeSocial('friendsBackBtn','friendsOverlay');
   openSocial('menuRankBtn','ranksOverlay',()=>{ renderRanks(); document.getElementById('ranksList').scrollTop = 0; }); closeSocial('ranksBackBtn','ranksOverlay');
-  document.getElementById('menuMuralBtn').addEventListener('click', ()=>{ menuOverlay.classList.remove('show'); openMural(); });
+  if (!MURAL_ON) document.getElementById('menuMuralBtn').remove(); else document.getElementById('menuMuralBtn').addEventListener('click', ()=>{ menuOverlay.classList.remove('show'); openMural(); });
   document.getElementById('muralBackBtn').addEventListener('click', closeMural);
   document.getElementById('muralForm').addEventListener('submit', e=>{ e.preventDefault(); sendMural(); });
   document.querySelectorAll('#menuSub i').forEach(i=> i.style.backgroundImage = symURL('chama'));
@@ -10255,7 +10352,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     renderAchievementMural();
     updateProfileChip();
     updateRankHud();
-    updateResetWarnHud();
+    updateResetWarnHud(); loadReports();
   }
   menuProfileBtn.addEventListener('click', openProfileOverlay);
   profileBackBtn.addEventListener('click', ()=>{
