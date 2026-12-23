@@ -1,4 +1,4 @@
-# Emoji em Fuga
+# Fuja do Brasão: Corre do Fogo
 
 Jogo de fuga, labirintos e nuvens. Abra o `index.html` para jogar.
 

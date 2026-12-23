@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Emoji em Fuga</title>
+<title>Fuja do Brasão: Corre do Fogo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a0c10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Emoji em Fuga">
+<meta name="apple-mobile-web-app-title" content="Fuja do Brasão">
 <link rel="icon" href="pwa-icon-192.png">
 <link rel="apple-touch-icon" href="pwa-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2163,6 +2163,7 @@
   #meuId{ display:flex; align-items:center; justify-content:center; gap:8px; margin:10px auto 2px; width:max-content; max-width:100%; padding:5px 6px 5px 14px; border-radius:14px; border:1.5px solid #e8b448; background:rgba(16,6,40,.55); } #meuId span{ font-size:13px; color:#cbb9ea; } #meuId b{ font-size:18px; letter-spacing:1px; color:#ffe6a8; -webkit-user-select:all; user-select:all; } #meuId button{ min-height:38px; padding:0 12px; border-radius:10px; border:1.5px solid #e8b448; background:linear-gradient(180deg,#a8661c,#6a360e); color:#fff2d2; font:inherit; font-size:13.5px; font-weight:700; } #meuId #meuIdAmigos{ border-color:#6d4aa8; background:linear-gradient(180deg,#4a2f86,#2c1862); }
   #muralMutedBox{ flex:none; width:100%; box-sizing:border-box; text-align:center; } #muralMutedBtn{ min-height:40px; padding:0 14px; border-radius:11px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:13.5px; } #muralMutedBtn.open{ border-color:#e8b448; } #muralMutedList{ margin-top:7px; padding:4px 12px; max-height:30vh; overflow-y:auto; border-radius:14px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.7); } #muralMutedList div{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; } #muralMutedList b{ font-size:15px; color:#fff; overflow-wrap:anywhere; text-align:left; } #muralMutedList button{ flex:none; }
   #dedoFx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
+  #menuSub{ display:inline-flex; align-items:center; gap:7px; position:relative; z-index:3; margin-top:2px; padding:5px 13px 4px; border-radius:12px; border:2px solid #ffd66b; background:linear-gradient(180deg,#d8421c,#8a1a10); color:#fff3cf; font-family:var(--logoFont); font-size:clamp(14px,4.6vw,19px); letter-spacing:1px; line-height:1.1; text-shadow:0 2px 0 rgba(60,8,0,.7); box-shadow:0 4px 0 #4a0c08, 0 8px 16px rgba(0,0,0,.4); } #menuSub i{ width:17px; height:21px; background:center/contain no-repeat; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
   #editSchemes{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; padding-top:9px; border-top:1.5px solid rgba(232,180,72,.35); } #editBar #editSchemes button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; font-size:13px; } #editSchemes svg{ width:22px; height:22px; fill:#ffe9a8; } #editBar #editSchemes button.active{ border-color:#ffe9a8; background:linear-gradient(180deg,#a8661c,#6a360e); }
   #editBar #editBarBtns{ grid-template-columns:auto 1fr auto; } #editBar #editBarBtns button{ font-size:13px; padding:0 10px; }
@@ -2244,7 +2245,7 @@
     filter:drop-shadow(0 2px 0 #7a3a0c) drop-shadow(0 4px 0 #2a0f2e) drop-shadow(0 7px 8px rgba(10,0,25,0.6));
   }
   #menuTitleTapTarget .line1 .curveChar{ font-size:clamp(27px,9.6vw,40px); }
-  #menuTitleTapTarget .line2 .curveChar{ font-size:clamp(46px,19vw,82px); }
+  #menuTitleTapTarget .line2 .curveChar{ font-size:clamp(36px,14.2vw,64px); }
   #menuOverlay .fsTitle{ margin-top:clamp(20px,11.5vh,104px); margin-bottom:auto; }
   .fullScreen:not(#menuOverlay) .fsTitle{ position:relative; padding-bottom:13px; margin-bottom:4px; }
   .fullScreen:not(#menuOverlay) .fsTitle::after{
@@ -2541,7 +2542,7 @@
   @media (max-height:760px){
     #menuOverlay .fsTitle{ margin-top:max(48px,calc(20vh - 74px)); }
     #menuTitleTapTarget .line1 .curveChar{ font-size:clamp(20px,4.6vh,34px); }
-    #menuTitleTapTarget .line2 .curveChar{ font-size:clamp(38px,8.6vh,64px); }
+    #menuTitleTapTarget .line2 .curveChar{ font-size:clamp(34px,7.4vh,56px); }
     .mascotWrap{ width:min(32vw,15.5vh); } .mascotEmoji{ font-size:min(30vw,14.5vh); }
     #menuOverlay{ gap:7px; }
   }
@@ -2558,7 +2559,7 @@
 </head>
 <body>
 <div id="app">
-  <h1>Emoji em Fuga</h1>
+  <h1>Fuja do Brasão: Corre do Fogo</h1>
   <div id="worldLoad" aria-hidden="true">
     <div class="wlPhoto"><i class="wlPic"></i></div>
     <div class="wlText"><small id="wlMode"></small><b id="wlTitle"></b><span id="wlName"></span><div id="wlCard"><i class="wlPic"></i></div></div>
@@ -2606,7 +2607,7 @@
     </div>
     <canvas id="canvas"></canvas>
     <canvas id="dedoFx" aria-hidden="true"></canvas>
-    <div id="gameWatermark">🔥 Emoji em Fuga<small>claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7</small></div>
+    <div id="gameWatermark">🔥 Fuja do Brasão<small>claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7</small></div>
 
     <div class="overlayPanel" id="overlay"></div>
 
@@ -2674,8 +2675,9 @@
       </div>
       <div class="fsTitle" id="menuTitleTapTarget">
         <span class="titleFlame tf1">🔥</span>
-        <span class="line1">EMOJI EM</span>
-        <span class="line2">FUGA</span>
+        <span class="line1">FUJA DO</span>
+        <span class="line2">BRASÃO</span>
+        <span id="menuSub"><i></i>CORRE DO FOGO<i></i></span>
         <span class="titleFlame tf4">🔥</span>
       </div>
       <div class="mascotWrap">
@@ -9486,7 +9488,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function shareRanking(){
     const base = location.href.split('#')[0].split('?')[0];
     const challengeUrl = base + '?desafio=' + Math.max(totalScore, bestScore);
-    const text = 'Venha jogar Emoji em Fuga, estou com '+Math.max(totalScore, bestScore)+' pontos... você consegue me passar? '+challengeUrl;
+    const text = 'Venha jogar Fuja do Brasão: Corre do Fogo, estou com '+Math.max(totalScore, bestScore)+' pontos... você consegue me passar? '+challengeUrl;
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(()=>{
         showToast('Texto copiado! Cole e desafie seus amigos.');
@@ -9576,7 +9578,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       cctx.textAlign = 'center';
       cctx.fillStyle = '#ffe9a8';
       cctx.font = '900 42px "Segoe UI", system-ui, sans-serif';
-      cctx.fillText('🔥 EMOJI EM FUGA', W/2, gameAreaH+62);
+      cctx.fillText('🔥 FUJA DO BRASÃO', W/2, gameAreaH+62);
 
       cctx.fillStyle = '#ffffff';
       cctx.font = '600 27px "Segoe UI", system-ui, sans-serif';
@@ -9597,7 +9599,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         const file = new File([blob], 'emoji-em-fuga.png', {type:'image/png'});
         if (navigator.canShare && navigator.canShare({files:[file]})){
           try{
-            await navigator.share({files:[file], title:'Emoji em Fuga', text:'Olha essa morte no Emoji em Fuga 💀'});
+            await navigator.share({files:[file], title:'Fuja do Brasão', text:'Olha essa morte no Fuja do Brasão 💀'});
             return;
           }catch(e){ /* cancelou ou falhou o compartilhamento — cai pro salvamento abaixo */ }
         }
@@ -9661,7 +9663,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       cctx.fillStyle = '#ffffff';
       cctx.font = '600 25px "Segoe UI", system-ui, sans-serif';
-      cctx.fillText('Emoji em Fuga — mundo '+level, W/2, gameAreaH+118);
+      cctx.fillText('Fuja do Brasão — mundo '+level, W/2, gameAreaH+118);
 
       cctx.fillStyle = 'rgba(255,255,255,0.65)';
       cctx.font = '600 19px "Segoe UI", system-ui, sans-serif';
@@ -9672,7 +9674,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         const file = new File([blob], 'emoji-em-fuga-vitoria.png', {type:'image/png'});
         if (navigator.canShare && navigator.canShare({files:[file]})){
           try{
-            await navigator.share({files:[file], title:'Emoji em Fuga', text:'Derrotei um chefão no Emoji em Fuga 👑'});
+            await navigator.share({files:[file], title:'Fuja do Brasão', text:'Derrotei um chefão no Fuja do Brasão 👑'});
             return;
           }catch(e){ /* cancelou ou falhou — cai pro salvamento abaixo */ }
         }
@@ -10240,6 +10242,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   document.getElementById('menuMuralBtn').addEventListener('click', ()=>{ menuOverlay.classList.remove('show'); openMural(); });
   document.getElementById('muralBackBtn').addEventListener('click', closeMural);
   document.getElementById('muralForm').addEventListener('submit', e=>{ e.preventDefault(); sendMural(); });
+  document.querySelectorAll('#menuSub i').forEach(i=> i.style.backgroundImage = symURL('chama'));
   document.querySelector('#contaCard i').style.backgroundImage = symURL('nuvem');
   document.querySelectorAll('.howCard i[data-sym]').forEach(i=>{ i.style.backgroundImage = symURL(i.dataset.sym); });
   document.querySelectorAll('.socialQuickBtn i[data-sym]').forEach(i=>{ const c = document.createElement('canvas'); c.width = c.height = 84; Art.sym(c.getContext('2d'), i.dataset.sym, 42, 42, 76); i.style.backgroundImage = 'url('+c.toDataURL()+')'; });
@@ -10823,13 +10826,13 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     if (!stick.on || state !== 'playing') return; const now = performance.now(), { x, y } = stick;
     if (gameMode === 'lateral'){
       if (!lat || lat.state !== 'playing') return;
-      const dir = Math.abs(x) > 0.2 ? (x > 0 ? 1 : -1) : 0, sky = !!(lat.cloud && lat.cloud.active), up = sky ? y < -0.3 : y < -0.55 && -y > Math.abs(x)*0.8; latHeld.down = sky && y > 0.4;
+      const sky = !!(lat.cloud && lat.cloud.active), dz = sky ? 0.14 : 0.2, dir = Math.abs(x) > dz ? (x > 0 ? 1 : -1) : 0, up = sky ? y < -0.2 : y < -0.55 && -y > Math.abs(x)*0.8; latHeld.down = sky && y > 0.28;
       if (dir !== stick.dir){
         if (dir){ if (now-stick.last[dir] < 330) { if (dir > 0) lat.lastRightTapAt = now-1; else lat.lastLeftTapAt = now-1; handleLateralInput(dir,0); stick.last[dir] = -1e9; } else stick.last[dir] = now; }
         stick.dir = dir;
       }
       if (lat.moveDir !== dir){ lat.moveDir = dir; updateLatMoveButtons(); }
-      lat.dragSpeedMul = dir ? 0.45+0.55*Math.min(1,(Math.abs(x)-0.2)/0.45) : 1;
+      lat.dragSpeedMul = dir ? (sky ? 0.55+0.45*Math.min(1,(Math.abs(x)-dz)/0.34) : 0.45+0.55*Math.min(1,(Math.abs(x)-0.2)/0.45)) : 1;
       if (up !== stick.up){ stick.up = up; latHeld.up = up; if (up && !sky) handleLateralInput(0,-1); }
       return;
     }
@@ -11464,7 +11467,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   // pra arrastar e SEGURAR o dedo, tipo um joystick — arrastou pro lado,
   // corre contínuo praquele lado enquanto o dedo fica lá; soltou, para.
   // Puxar o dedo pra cima pula (solto, sem precisar de botão nenhum).
-  let swipeTapAt=0, swipeStartX=0, swipeStartY=0, swipeActive=false, latSwipeJumpArmed=true, latSwipeFiredDir=0;
+  let swipeTapAt=0, swipeStartX=0, swipeStartY=0, swipeActive=false, latSwipeJumpArmed=true, latSwipeFiredDir=0, latSwipeAgain=false;
   const SWIPE_THRESHOLD = 22;
   const LAT_DRAG_DEADZONE = 16; // quanto precisa arrastar pro lado antes de valer como "correr"
   const LAT_DRAG_JUMP = 30; // quanto precisa puxar pra cima pra valer como pulo
@@ -11477,16 +11480,20 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     const t = e.changedTouches[0];
     swipeStartX = t.clientX; swipeStartY = t.clientY; swipeActive = true; swipeTapAt = e.target.closest && e.target.closest('button') ? 0 : performance.now();
     latSwipeJumpArmed = true;
-    latSwipeFiredDir = 0;
+    latSwipeFiredDir = 0; latSwipeAgain = false;
   }, {passive:true});
   stageEl.addEventListener('touchmove', (e)=>{
     if (!swipeActive || gameMode!=='lateral') return;
     if (controlScheme!=='swipe' || state!=='playing' || !lat) return;
     const t = e.changedTouches[0];
+    // nas nuvens tudo responde com um arrasto menor, e o ponto de partida
+    // acompanha o dedo: pra inverter (subir -> mergulhar) basta voltar um pouco
+    const sky = !!(lat.cloud && lat.cloud.active), DZ = sky ? 12 : LAT_DRAG_DEADZONE, FULL = sky ? 56 : LAT_DRAG_FULLSPEED;
+    if (sky){ swipeStartX = Math.max(t.clientX-62, Math.min(t.clientX+62, swipeStartX)); swipeStartY = Math.max(t.clientY-38, Math.min(t.clientY+38, swipeStartY)); }
     const dx = t.clientX - swipeStartX, dyFromStart = t.clientY - swipeStartY;
-    if (Math.hypot(dx,dyFromStart) > 13) swipeTapAt = 0; // virou arrasto, não é mais toque
+    if (Math.hypot(dx,dyFromStart) > (sky ? 12 : 13)) swipeTapAt = 0; // virou arrasto, não é mais toque
     const adx = Math.abs(dx);
-    const wantDir = dx > LAT_DRAG_DEADZONE ? 1 : dx < -LAT_DRAG_DEADZONE ? -1 : 0;
+    const wantDir = dx > DZ ? 1 : dx < -DZ ? -1 : 0;
     // só DISPARA o toggle se o arrasto for predominantemente horizontal.
     // Sem isso, um puxão pra cima pra pular (que quase sempre deriva um
     // pouco pro lado, a mão não sobe 100% reta) cruzava a zona morta
@@ -11508,18 +11515,19 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     // na primeira vez que cruza a zona morta nesse toque — continuar
     // arrastando não fica apertando de novo.
     if (wantDir !== 0 && wantDir !== latSwipeFiredDir && horizDominant){
-      handleLateralInput(wantDir, 0);
-      latSwipeFiredDir = wantDir;
+      // nas nuvens, voltar pro mesmo lado sem tirar o dedo não desliga o voo
+      if (!(sky && latSwipeAgain && lat.moveDir === wantDir)) handleLateralInput(wantDir, 0);
+      latSwipeFiredDir = wantDir; latSwipeAgain = true;
     } else if (wantDir === 0){
       latSwipeFiredDir = 0;
     }
     // continuar arrastando pro mesmo lado ainda acelera, igual antes.
-    const power = Math.max(0, Math.min(1, (adx - LAT_DRAG_DEADZONE) / (LAT_DRAG_FULLSPEED - LAT_DRAG_DEADZONE)));
+    const power = Math.max(0, Math.min(1, (adx - DZ) / (FULL - DZ)));
     lat.dragSpeedMul = 1 + power*1.4; // 1x logo após a deadzone até 2.4x (dash) no arrasto máximo
     // puxão rápido pra cima = pula. Só dispara um pulo por "puxada" — precisa
     // o dedo voltar perto do meio antes de armar outro, senão pularia sem
     // parar enquanto o dedo fica parado lá em cima.
-    latHeld.up = !!(lat.cloud && lat.cloud.active) && dyFromStart < -LAT_DRAG_JUMP; latHeld.down = !!(lat.cloud && lat.cloud.active) && dyFromStart > 40;
+    latHeld.up = sky && dyFromStart < -16; latHeld.down = sky && dyFromStart > 20;
     if (latSwipeJumpArmed && dyFromStart < -LAT_DRAG_JUMP){
       latSwipeJumpArmed = false;
       tryMovePlayer(0, -1);

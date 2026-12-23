@@ -1,7 +1,7 @@
 {
-  "name": "Emoji em Fuga",
-  "short_name": "Emoji em Fuga",
-  "description": "Jogo de fuga, labirintos e corrida com o mascote cachorrinho, em estilo cartoon de fantasia.",
+  "name": "Fuja do Brasão: Corre do Fogo",
+  "short_name": "Fuja do Brasão",
+  "description": "Fuja do Brasão pelas fases, atravesse labirintos em chamas e voe pelas nuvens.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

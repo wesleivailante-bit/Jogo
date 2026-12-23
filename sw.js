@@ -1,4 +1,4 @@
-// Service worker mínimo do Emoji em Fuga.
+// Service worker mínimo do Fuja do Brasão: Corre do Fogo.
 // Objetivo único: deixar o jogo abrir mesmo sem internet (ou com conexão
 // instável), guardando a última versão carregada da página principal.
 // Não mexe em lógica do jogo, não intercepta áudio/fontes externas além
