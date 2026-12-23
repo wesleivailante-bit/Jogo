@@ -2161,6 +2161,7 @@
   #contaEscolha{ display:none; position:fixed; inset:0; z-index:1300; place-items:center; padding:16px; background:rgba(8,3,22,.86); } #contaEscolha.show{ display:grid; } .ccBox{ width:min(100%,430px); max-height:100%; overflow-y:auto; box-sizing:border-box; padding:18px 14px; border-radius:22px; border:3px solid #e8b448; background:linear-gradient(180deg,#4a2a86,#1d0f42); text-align:center; } .ccBox > b{ font-size:20px; color:#ffe08a; } .ccBox p{ margin:8px 4px 14px; font-size:14.5px; line-height:1.4; color:#e9dcff; }
   .ccCols{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .ccCols section{ padding:10px; border-radius:15px; background:rgba(12,4,32,.5); border:1.5px solid #6d4aa8; } .ccCols h3{ margin:0 0 7px; font-size:15px; color:#ffe6a8; } .ccCols section div div{ display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:13px; color:#cbb9ea; } .ccCols section div b{ color:#fff; } .ccCols .menuBtn{ font-family:var(--logoFont); font-weight:800; border-radius:14px; width:100%; margin-top:9px; font-size:15px !important; min-height:46px; }
   #meuId{ display:flex; align-items:center; justify-content:center; gap:8px; margin:10px auto 2px; width:max-content; max-width:100%; padding:5px 6px 5px 14px; border-radius:14px; border:1.5px solid #e8b448; background:rgba(16,6,40,.55); } #meuId span{ font-size:13px; color:#cbb9ea; } #meuId b{ font-size:18px; letter-spacing:1px; color:#ffe6a8; -webkit-user-select:all; user-select:all; } #meuId button{ min-height:38px; padding:0 12px; border-radius:10px; border:1.5px solid #e8b448; background:linear-gradient(180deg,#a8661c,#6a360e); color:#fff2d2; font:inherit; font-size:13.5px; font-weight:700; } #meuId #meuIdAmigos{ border-color:#6d4aa8; background:linear-gradient(180deg,#4a2f86,#2c1862); }
+  #muralMutedBox{ flex:none; width:100%; box-sizing:border-box; text-align:center; } #muralMutedBtn{ min-height:40px; padding:0 14px; border-radius:11px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:13.5px; } #muralMutedBtn.open{ border-color:#e8b448; } #muralMutedList{ margin-top:7px; padding:4px 12px; max-height:30vh; overflow-y:auto; border-radius:14px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.7); } #muralMutedList div{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; } #muralMutedList b{ font-size:15px; color:#fff; overflow-wrap:anywhere; text-align:left; } #muralMutedList button{ flex:none; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
   #editSchemes{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; padding-top:9px; border-top:1.5px solid rgba(232,180,72,.35); } #editBar #editSchemes button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; font-size:13px; } #editSchemes svg{ width:22px; height:22px; fill:#ffe9a8; } #editBar #editSchemes button.active{ border-color:#ffe9a8; background:linear-gradient(180deg,#a8661c,#6a360e); }
   #editBar #editBarBtns{ grid-template-columns:auto 1fr auto; } #editBar #editBarBtns button{ font-size:13px; padding:0 10px; }
@@ -3053,6 +3054,7 @@
     <div class="fullScreen socialScreen" id="muralOverlay">
       <div class="fsTitle"><span class="line2">MURAL</span></div>
       <div class="muralHint">Fale com os outros jogadores. As mensagens somem depois de 24 horas.</div>
+      <div id="muralMutedBox" style="display:none"><button id="muralMutedBtn" aria-expanded="false"></button><div id="muralMutedList" style="display:none"></div></div>
       <div class="muralList" id="muralList" aria-live="polite"></div>
       <form class="muralForm" id="muralForm">
         <input type="text" id="muralInput" maxlength="140" placeholder="Escreva sua mensagem" autocomplete="off" enterkeyhint="send" aria-label="Mensagem">
@@ -8890,9 +8892,30 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   const DAY_MS = 24*60*60*1000, MURAL_KEEP = 12, MURAL_WAIT = 4000;
   let muralUnsub = null, muralDocs = [], muralLastSent = 0, muralBusy = false, muralCanMod = false, muralTimer = 0, muralLoaded = false;
   let muralMuted = []; try { muralMuted = JSON.parse(localStorage.getItem('labirintoMuralSilenciados')||'[]'); if (!Array.isArray(muralMuted)) muralMuted = []; } catch(e){ muralMuted = []; }
+  const muralMuteSave = ()=>{ try { localStorage.setItem('labirintoMuralSilenciados', JSON.stringify(muralMuted)); } catch(e){} };
+  const muralNames = {};
+  // lista de quem está silenciado, com o botão pra voltar a ver
+  function renderMuted(){
+    muralMuted = [...new Set(muralMuted)];
+    const box = document.getElementById('muralMutedBox'), btn = document.getElementById('muralMutedBtn'), list = document.getElementById('muralMutedList'), n = muralMuted.length;
+    box.style.display = n ? '' : 'none'; if (!n) list.style.display = 'none';
+    const open = list.style.display !== 'none';
+    btn.textContent = 'Silenciados ('+n+')'; btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    if (!open) return;
+    list.replaceChildren(...muralMuted.map(id=>{
+      const row = document.createElement('div'), nm = document.createElement('b'), b = document.createElement('button'), d = muralDocs.find(x=> x.id === id);
+      const show = v => { nm.textContent = cleanText(String(v||'Jogador').slice(0,14)); };
+      show(d ? d.name : muralNames[id]);
+      if (!d && !(id in muralNames) && dbApi){ muralNames[id] = ''; dbApi.doc('leaderboard/'+id).get().then(x=>{ if (x.exists){ muralNames[id] = (x.data()||{}).name; show(muralNames[id]); } }).catch(()=>{}); }
+      b.className = 'shopEquipBtnPill'; b.textContent = 'Voltar a ver';
+      b.addEventListener('click', ()=>{ muralMuted = muralMuted.filter(x=> x !== id); muralMuteSave(); renderMural(); });
+      row.append(nm, b); return row;
+    }));
+  }
   const muralFresh = (list,now) => (Array.isArray(list)?list:[]).filter(m=> m && typeof m.t==='string' && typeof m.at==='number' && now-m.at < DAY_MS && m.at < now+300000);
   const agoText = ms => ms < 60000 ? 'agora' : ms < 3600000 ? Math.floor(ms/60000)+' min' : Math.floor(ms/3600000)+' h';
   function renderMural(){
+    renderMuted();
     const el = document.getElementById('muralList'), now = Date.now();
     const all = [];
     for (const d of muralDocs) if (!muralMuted.includes(d.id)) for (const m of muralFresh(d.msgs, now)) all.push({ d, t:m.t, at:m.at });
@@ -8929,7 +8952,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const add = (label,fn)=>{ const b = document.createElement('button'); b.className = 'shopEquipBtnPill'; b.textContent = label; b.addEventListener('click', fn); acts.appendChild(b); };
     if (m.d.id !== myUid){
       add('Adicionar amigo', ()=>{ acts.remove(); requestFriend(m.d.id); });
-      add('Silenciar', ()=>{ muralMuted.push(m.d.id); try{ localStorage.setItem('labirintoMuralSilenciados', JSON.stringify(muralMuted)); }catch(e){} renderMural(); socialNote('Você não vê mais as mensagens dessa pessoa.'); });
+      add('Silenciar', ()=>{ muralMuted.push(m.d.id); muralMuteSave(); renderMural(); socialNote('Você não vê mais essa pessoa. Pra desfazer, toque em Silenciados.'); });
     }
     if (muralCanMod || m.d.id === myUid) add('Apagar', async ()=>{
       acts.remove();
@@ -8948,6 +8971,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   }
   // atualiza o "5 min" e some com as vencidas, sem fechar um menu aberto
   function renderMuralIfIdle(){ if (!document.querySelector('.muralActs')) renderMural(); }
+  document.getElementById('muralMutedBtn').addEventListener('click', ()=>{ const l = document.getElementById('muralMutedList'); l.style.display = l.style.display === 'none' ? '' : 'none'; renderMuted(); });
   function closeMural(){ clearInterval(muralTimer); if (NO_SITE && muralUnsub){ muralUnsub(); muralUnsub = null; } markMuralSeen(); document.getElementById('muralOverlay').classList.remove('show'); menuOverlay.classList.add('show'); }
   const muralNewest = ()=>{ const now = Date.now(); let t = 0; for (const d of muralDocs) if (d.id !== myUid && !muralMuted.includes(d.id)) for (const m of muralFresh(d.msgs, now)) t = Math.max(t, m.at); return t; };
   function markMuralSeen(){ try{ localStorage.setItem('labirintoMuralVisto', String(Date.now())); }catch(e){} updateMuralDot(); }
