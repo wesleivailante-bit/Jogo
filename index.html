@@ -6266,7 +6266,9 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       localStorage.setItem('labirintoCoins', String(coins));
       localStorage.setItem('labirintoUnlockedSkins', JSON.stringify(unlockedSkins));
       localStorage.setItem('labirintoEquippedSkin', equippedSkin);
+      const before = saveProgress.last, now = equippedSkin+unlockedSkins.length; saveProgress.last = now;
       localStorage.setItem('labirintoUpgrades', JSON.stringify(upgradeLevels));
+      if (before && before !== now) setTimeout(()=> Conta.soon(), 0);
     }catch(e){}
   }
   function skinFace(id){
@@ -8602,6 +8604,15 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   let dbApi = null, userApi = null, myUid = null, dbReady = false;
   let cloudWriteBlocked = false;
   function escapeAttr(s){ return String(s==null?'':s); } // usado só com textContent, nunca innerHTML
+  // O jogo aberto em duas abas: a que ficou parada ainda tem na memória o
+  // personagem e as moedas de antes, e gravaria isso por cima. Ao voltar pra
+  // ela, se outra aba foi usada nesse meio-tempo, recarrega com o que vale.
+  (function(){
+    const me = Math.random().toString(36).slice(2), mark = ()=>{ try { localStorage.setItem('efAba', me); } catch(e){} };
+    const back = ()=>{ if (document.hidden) return; let k = me; try { k = localStorage.getItem('efAba')||me; } catch(e){} if (k !== me) location.reload(); };
+    if (!document.hidden) mark(); else document.addEventListener('visibilitychange', mark, { once:true });
+    document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', e=>{ if (e.persisted) back(); });
+  })();
   // ===== Conta e salvamento na nuvem (Firebase) =====
   // Só no site do jogo. Dentro do Claude a página não deixa conectar em outros
   // servidores, e lá o ranking usa o banco do próprio artifact.
@@ -8765,12 +8776,13 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       $('meuIdAmigos').addEventListener('click', ()=>{ profileOverlay.classList.remove('show'); $('menuFriendsQuickBtn').click(); });
       document.addEventListener('visibilitychange', ()=>{
         if (document.hidden){ hiddenAt = Date.now(); if (Date.now()-lastPush > 8000) push(true); }
-        else if (user && ready && Date.now()-hiddenAt > 180000) reconcile(); // voltou depois de um tempo: pode ter jogado em outro aparelho
+        else if (user && ready && Date.now()-hiddenAt > 20000) reconcile(); // voltou depois de um tempo: pode ter jogado em outro aparelho
       });
       window.addEventListener('online', ()=>{ if (user) ready ? push(true) : reconcile(); });
       return true;
     }
-    return { start, push, uidOf, copyId, showId, get ready(){ return ready; } };
+    let soonT = 0; const soon = ()=>{ if (!user) return; clearTimeout(soonT); soonT = setTimeout(()=> push(Date.now()-lastPush > 12000), 2500); };
+    return { start, push, soon, uidOf, copyId, showId, get ready(){ return ready; } };
   })();
   async function initCloudFeatures(){
     if (NO_SITE){ await Conta.start(); updateCloudStatusUi(); return; }
