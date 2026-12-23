@@ -1169,7 +1169,7 @@
      de modo) e sem pointer-events, pra nunca atrapalhar os botões. */
   #menuOverlay{
     overflow:hidden;
-    /* mesmo céu do Mundo 21: Mundo dos Memes da Corrida do Emoji (mesmos
+    /* mesmo céu do Mundo 21: Mundo dos Memes da Corrida do Brasão (mesmos
        stops de gradiente usados em drawLateral para theme==='memes') */
     background:linear-gradient(180deg, #1a0a2e 0%, #4a1468 55%, #8a1ab8 100%);
     /* espaço reservado no topo pro chip de perfil (absoluto) não colidir
@@ -1985,7 +1985,7 @@
     transform:scale(0.92);
     box-shadow:0 0 20px 4px rgba(255,106,77,0.7) inset;
   }
-  /* Modo corrida normal ("A Fuga do Emoji"): o 👹 que persegue agora tem
+  /* Modo corrida normal ("Corrida do Brasão"): o 👹 que persegue agora tem
      vida própria, então o botão de ataque fica disponível o tempo todo
      pra atirar nele enquanto foge. */
   body.run-mode.lateral-controls #attack{
@@ -2168,6 +2168,7 @@
   #termosGate label{ display:flex; gap:11px; align-items:flex-start; margin:10px 0; padding:11px; border-radius:14px; border:1.5px solid #6d4aa8; background:rgba(12,4,32,.5); color:#fff; font-size:14.5px; line-height:1.4; text-align:left; } #termosGate input{ flex:none; width:26px; height:26px; margin:0; accent-color:#f0a01e; } #termosGate small{ display:block; margin-top:10px; font-size:13px; color:#cbb9ea; } #termosGate .menuBtn, #fichaJogador .menuBtn{ width:100%; margin:8px 0 0; } #tgOk:disabled{ filter:grayscale(1) brightness(.7); }
   .tgDocs{ display:grid; gap:8px; } .tgDocs button{ min-height:46px; border-radius:12px; border:1.5px solid #e8b448; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:15px; font-weight:700; }
   #termosGate .menuBtn, #fichaJogador .menuBtn, #leitor .menuBtn{ font-family:var(--logoFont); font-weight:800; font-size:17px; min-height:50px; border-radius:15px; } #fichaJogador .menuBtn.ghost{ border:2px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; }
+  @media (max-height:520px){ #avatarOverlay{ overflow-y:auto !important; justify-content:flex-start !important; height:100% !important; } #avatarOverlay > *{ flex-shrink:0; } #avatarOverlay .avTray{ min-height:170px; } }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -2770,7 +2771,7 @@
         <button class="schemeBtn modeBtn" data-mode="lateral">
           <span class="rankedBadge" title="Modo ranqueado"></span>
           <span class="modePreview" style="background-position:0% 0" aria-hidden="true"></span>
-          <span class="schemeText"><b>A Fuga do Emoji</b><small>Corra por um mapa cheio de armadilhas e chegue até a porta pra escapar. 100 níveis!</small><small class="continueInfo" data-mode="lateral"></small></span>
+          <span class="schemeText"><b>Corrida do Brasão</b><small>Corra por um mapa cheio de armadilhas e chegue até a porta pra escapar. 100 níveis!</small><small class="continueInfo" data-mode="lateral"></small></span>
         </button>
         <button class="schemeBtn modeBtn" data-mode="cloudTest">
           <span class="modePreview" style="background-position:25% 0" aria-hidden="true"></span>
@@ -6977,7 +6978,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       ctx.translate(cx+wdx, cy+wdy);
       if (wrot) ctx.rotate(wrot);
       ctx.scale(wsx, wsy);
-      // com o item "Emoji RGB" comprado e ligado (independente da luz dos
+      // com o item "Brilho RGB" comprado e ligado (independente da luz dos
       // controles), o personagem passa a mudar de cor sem parar, ciclando
       // o matiz inteiro. Esse filtro roda TODO frame (às vezes até várias
       // vezes no mesmo frame, tipo no rastro do dash) — por isso usa só UM
@@ -8195,7 +8196,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     highestLevel.safezone = Number.isFinite(hz) && hz>0 ? hz : 1;
     highestLevel.lateral = Number.isFinite(hlt) && hlt>0 ? hlt : 1;
   } catch(e){}
-  // Fuga do Emoji agora tem 100 níveis fixos (em vez de infinitos) — só dá
+  // Corrida do Brasão agora tem 100 níveis fixos (em vez de infinitos) — só dá
   // pra ir pro próximo depois de vencer o anterior, igual labirinto/zona
   // segura, só que sem pular de 5 em 5 (cada nível individual destrava).
   const LATERAL_MAX_LEVEL = 100;
@@ -9696,7 +9697,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       card.toBlob(async (blob)=>{
         if (!blob){ showToast('Não deu pra gerar a imagem agora.'); return; }
-        const file = new File([blob], 'emoji-em-fuga.png', {type:'image/png'});
+        const file = new File([blob], 'fuja-do-brasao.png', {type:'image/png'});
         if (navigator.canShare && navigator.canShare({files:[file]})){
           try{
             await navigator.share({files:[file], title:'Fuja do Brasão', text:'Olha essa morte no Fuja do Brasão 💀'});
@@ -9709,7 +9710,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
             showToast('Não foi possível salvar a imagem neste navegador.');
             return;
           }
-          await downloads.save({ filename: 'emoji-em-fuga.png', data: blob });
+          await downloads.save({ filename: 'fuja-do-brasao.png', data: blob });
           showToast('📸 Imagem salva! Já pode postar.');
         }catch(e){
           if (e && e.code === 'declined'){ return; }
@@ -9771,7 +9772,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       card.toBlob(async (blob)=>{
         if (!blob){ showToast('Não deu pra gerar a imagem agora.'); return; }
-        const file = new File([blob], 'emoji-em-fuga-vitoria.png', {type:'image/png'});
+        const file = new File([blob], 'fuja-do-brasao-vitoria.png', {type:'image/png'});
         if (navigator.canShare && navigator.canShare({files:[file]})){
           try{
             await navigator.share({files:[file], title:'Fuja do Brasão', text:'Derrotei um chefão no Fuja do Brasão 👑'});
@@ -9784,7 +9785,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
             showToast('Não foi possível salvar a imagem neste navegador.');
             return;
           }
-          await downloads.save({ filename: 'emoji-em-fuga-vitoria.png', data: blob });
+          await downloads.save({ filename: 'fuja-do-brasao-vitoria.png', data: blob });
           showToast('📸 Imagem salva! Já pode postar.');
         }catch(e){
           if (e && e.code === 'declined'){ return; }
@@ -10118,7 +10119,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         if (key && key.indexOf('labirinto') === 0) data[key] = localStorage.getItem(key);
       }
     }catch(e){}
-    return JSON.stringify({ v:1, game:'emoji-em-fuga', data });
+    return JSON.stringify({ v:1, game:'fuja-do-brasao', data });
   }
   if (saveTransferOpenBtn){
     saveTransferOpenBtn.addEventListener('click', ()=>{
@@ -10157,7 +10158,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       if (!raw){ showToast('Cole o texto exportado antes de importar.'); return; }
       let parsed;
       try{ parsed = JSON.parse(raw); }catch(e){ showToast('Esse texto não é um save válido.'); return; }
-      if (!parsed || parsed.game !== 'emoji-em-fuga' || !parsed.data){ showToast('Esse texto não é um save válido deste jogo.'); return; }
+      if (!parsed || !['fuja-do-brasao','emoji-em-fuga'].includes(parsed.game) || !parsed.data){ showToast('Esse texto não é um save válido deste jogo.'); return; }
       try{
         for (const key of Object.keys(parsed.data)){
           if (key.indexOf('labirinto') === 0) localStorage.setItem(key, parsed.data[key]);
@@ -10439,20 +10440,20 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     if (!el) return;
     el.innerHTML = '';
     if (rgbEmojiOwned){
-      el.appendChild(vaultRow('🌈', 'Emoji RGB', rgbEmojiOn ? 'Ligado — toque pra desligar.' : 'Desligado — toque pra ligar.', rgbEmojiOn, 'Ligado', ()=>{
+      el.appendChild(vaultRow('🌈', 'Brilho RGB', rgbEmojiOn ? 'Ligado — toque pra desligar.' : 'Desligado — toque pra ligar.', rgbEmojiOn, 'Ligado', ()=>{
         rgbEmojiOn = true;
         saveRgbEmojiProgress();
         renderVaultCosmetics();
-        showToast('🌈 Emoji RGB ligado');
+        showToast('🌈 Brilho RGB ligado');
       }));
       if (rgbEmojiOn){
         // o toque acima só liga (pra combinar com "equipado" não ter ação);
         // o jeito de desligar é esse botão separado logo abaixo.
-        el.appendChild(vaultRow('🚫', 'Desligar Emoji RGB', null, false, null, ()=>{
+        el.appendChild(vaultRow('🚫', 'Desligar Brilho RGB', null, false, null, ()=>{
           rgbEmojiOn = false;
           saveRgbEmojiProgress();
           renderVaultCosmetics();
-          showToast('Emoji RGB desligado');
+          showToast('Brilho RGB desligado');
         }));
       }
     }
@@ -11065,7 +11066,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     menuOverlay.classList.add('show');
   });
 
-  // ---------- "Emoji RGB": item comprável e independente da luz dos
+  // ---------- "Brilho RGB": item comprável e independente da luz dos
   // controles — dá pra ter (ou não ter) e, tendo, ligar/desligar à vontade ----
   const RGB_EMOJI_COST = 150;
   let rgbEmojiOwned = false;
@@ -11492,7 +11493,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   }
 
   // ---------- Loja: aba "Cosméticos" — tudo que é comprável fica na loja,
-  // igual skins e upgrades: Emoji RGB (moeda) e Coroa de Diamante
+  // igual skins e upgrades: Brilho RGB (moeda) e Coroa de Diamante
   // (diamante), cada um com comprar-uma-vez + ligar/desligar depois ----
   function updateShopWallet(){
     if (coinsLineEl) coinsLineEl.textContent = coins;
@@ -11556,7 +11557,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     if (!cosmeticOptionsEl) return;
     cosmeticOptionsEl.innerHTML = '';
 
-    // Emoji RGB continua à parte: não é um acessório de cabeça, liga/desliga
+    // Brilho RGB continua à parte: não é um acessório de cabeça, liga/desliga
     // o efeito de cor no próprio personagem.
     ACCESSORY_LIST.forEach(def => renderAccessoryRow(def, cosmeticOptionsEl));
   }
@@ -12643,7 +12644,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
       bossDoors[Math.floor(Math.random()*bossDoors.length)].golden = true;
     }
 
-    // "Corrida do Emoji": o cenário muda sozinho a cada fase — 21 mundos
+    // "Corrida do Brasão": o cenário muda sozinho a cada fase — 21 mundos
     // diferentes se revezando, sem precisar escolher mundo no menu.
     const theme = bossArenaMode
       ? LAT_THEMES[Math.floor(Math.random()*LAT_THEMES.length)]
@@ -13257,7 +13258,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     }
     const isLastLateralLevel = (!lat.bossArenaMode && !lat.chaseMode && !lat.cloudTestMode && level >= LATERAL_MAX_LEVEL);
     if (isLastLateralLevel){
-      extra += ' 🏆🎉 Você zerou os 100 níveis da Fuga do Emoji!';
+      extra += ' 🏆🎉 Você zerou os 100 níveis da Corrida do Brasão!';
       narrate('Parabéns! Você zerou o jogo!');
     }
 showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Próximo nível', { stars:endStarsFor(lat.hp, lat.maxHp), bonus,
@@ -19653,7 +19654,7 @@ if (isBoss){
     updateCoinsHud();
   }
 
-  // ---------- seleção de nível da Fuga do Emoji: 100 níveis, paginados de
+  // ---------- seleção de nível da Corrida do Brasão: 100 níveis, paginados de
   // 10 em 10, com a prévia do mundo (emoji + cor do tema) bem visível em
   // cada célula, só um cadeadinho no canto (sem tampar a prévia) nas ainda
   // não destravadas, ✔ nas já vencidas, e rolagem NATIVA do navegador (com
@@ -19784,7 +19785,7 @@ if (isBoss){
     }, { passive:true });
     window.addEventListener('resize', ()=> showLateralPage(lateralCurrentPage, true));
   })();
-  function startLateralLevel(n){ enterWorld({ id:'lateral', level:n, mode:'A Fuga do Emoji' }, ()=> openLateralLevel(n)); }
+  function startLateralLevel(n){ enterWorld({ id:'lateral', level:n, mode:'Corrida do Brasão' }, ()=> openLateralLevel(n)); }
   function openLateralLevel(n){
     lateralMapOverlay.classList.remove('show');
     document.body.classList.remove('menu-active');
@@ -19854,7 +19855,7 @@ if (isBoss){
   modeBtns.forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const chosen = btn.dataset.mode;
-      // "A Fuga do Emoji" de verdade (não as variantes de teste/arena) agora
+      // "Corrida do Brasão" de verdade (não as variantes de teste/arena) agora
       // tem 100 níveis fixos com progresso salvo — em vez de começar o jogo
       // na hora, abre a tela de seleção de nível (passados/destravados/
       // trancados com cadeado).
@@ -19864,7 +19865,7 @@ if (isBoss){
       }
       const at = chosen === 'cloudTest' ? 1 : checkpointFor(chosen);
       enterWorld(chosen === 'cloudTest' ? { id:'cloud', level:1, mode:'Mundo das Nuvens', title:'Onda 1', name:'Céu Claro' } : { id:chosen, level:at, mode:chosen === 'safezone' ? 'Zona Segura' : 'Labirinto' }, ()=>{
-      // "Arena dos Chefões" roda no mesmo motor da Corrida do Emoji — só
+      // "Arena dos Chefões" roda no mesmo motor da Corrida do Brasão — só
       // muda o mapa que é gerado (setupLateral(true) ali embaixo).
       const isBossArena = chosen === 'bossArena';
       const isChaseTest = chosen === 'bossChase';
@@ -19931,7 +19932,7 @@ if (isBoss){
           openLateralLevelSelect();
           return;
         }
-        enterWorld({ id:'lateral', level, mode:'A Fuga do Emoji' }, ()=>{ lvlEl.textContent=level; setupLateral(); startLevelBanner(); }); return;
+        enterWorld({ id:'lateral', level, mode:'Corrida do Brasão' }, ()=>{ lvlEl.textContent=level; setupLateral(); startLevelBanner(); }); return;
       }
       if (state==='lost'){ overlayReviveBtn.style.display='none'; setupLateral(); startLevelBanner(); return; }
       return;
