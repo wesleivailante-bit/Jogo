@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Tudo que não estiver liberado aqui embaixo fica bloqueado.
+    function logado() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function eu(uid) { return logado() && request.auth.uid == uid; }
+    function dono() { return logado() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function texto(v, n) { return v is string && v.size() <= n; }
+    function agora(v) { return v is number && v <= request.time.toMillis() + 86400000; } // folga pra relógio errado
+
+    // Quem modera o mural. Só dá pra adicionar pelo painel do Firebase.
+    match /admins/{uid} { allow get: if eu(uid); }
+
+    // Progresso: cada pessoa só enxerga e mexe no próprio.
+    match /saves/{uid} {
+      function saveOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['v','rev','data','at']) && d.keys().hasAll(['v','rev','data','at'])
+          && d.v == 1 && d.rev is int && texto(d.data, 200000) && d.at == request.time;
+      }
+      allow get, delete: if eu(uid);
+      allow create: if eu(uid) && saveOk() && request.resource.data.rev == 1;
+      allow update: if eu(uid) && saveOk() && request.resource.data.rev == resource.data.rev + 1;
+    }
+
+    // Ranking: todo mundo vê, cada um grava só a própria linha.
+    match /leaderboard/{uid} {
+      function linhaOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name','avatar','trophies','peakTrophies','updatedAt'])
+          && texto(d.name, 20) && texto(d.avatar, 80)
+          && d.trophies is number && d.trophies >= 0 && d.trophies <= 100000
+          && d.peakTrophies is number && d.peakTrophies >= 0 && d.peakTrophies <= 100000 && agora(d.updatedAt);
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create, update: if eu(uid) && linhaOk();
+      allow delete: if eu(uid) || dono();
+    }
+
+    // Mural: todo mundo lê, cada um escreve no próprio documento.
+    match /mural/{uid} {
+      function recadoOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name','avatar','trophies','updatedAt','msgs'])
+          && texto(d.name, 20) && texto(d.avatar, 80) && d.trophies is number
+          && d.updatedAt is number && d.updatedAt <= request.time.toMillis() + 300000
+          && d.msgs is list && d.msgs.size() <= 12;
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 200;
+      allow create, update: if eu(uid) && recadoOk();
+      allow update: if dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['msgs']);
+      allow delete: if eu(uid) || dono();
+    }
+
+    // Pedidos de amizade: só quem mandou e quem recebeu.
+    match /friendRequests/{id} {
+      function pedidoOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['from','to','fromName','fromAvatar','toName','toAvatar','status','createdAt'])
+          && d.from == request.auth.uid && d.to is string && d.to != d.from && id == d.to + '__' + d.from && d.status == 'pending'
+          && texto(d.fromName, 20) && texto(d.fromAvatar, 80) && texto(d.toName, 20) && texto(d.toAvatar, 80) && agora(d.createdAt);
+      }
+      allow read, delete: if logado() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if logado() && pedidoOk();
+      allow update: if logado() && (pedidoOk() || (resource.data.to == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','acceptedAt'])
+        && request.resource.data.status in ['accepted','declined']));
+    }
+
+    // Lista de amigos. Quem apaga a conta também sai da lista dos outros.
+    match /data/users/{uid}/profile/friends/{amigo} {
+      allow read: if eu(uid);
+      allow create, update: if eu(uid) && request.resource.data.keys().hasOnly(['name','avatar','since'])
+        && texto(request.resource.data.name, 20) && texto(request.resource.data.avatar, 80);
+      allow delete: if eu(uid) || eu(amigo);
+    }
+  }
+}

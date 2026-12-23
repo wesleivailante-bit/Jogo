@@ -2154,6 +2154,12 @@
   #howRows i{ flex:none; width:38px; height:38px; border-radius:11px; background:#1b0e3a center/72% no-repeat; display:grid; place-items:center; } #howRows svg{ width:24px; height:24px; fill:none; stroke:#ffd66b; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; } #howRows b{ display:block; font-size:15px; color:#ffe6a8; }
   #levelInstructionsOkBtn{ flex:none; margin:6px 0 0; width:100%; min-height:56px; }
   @media (max-height:640px){ #levelInstructionsOverlay.show{ gap:7px; } #howRows button{ min-height:44px; font-size:12.5px; } #howRows i{ width:32px; height:32px; } #howStage{ min-height:110px; } }
+  #contaCard{ margin:10px 6px 4px; padding:12px; border-radius:16px; border:2px solid #e8b448; background:linear-gradient(160deg,#4a2a86,#27154e); text-align:left; } .ccTop{ display:flex; align-items:center; gap:11px; } .ccTop i{ flex:none; width:44px; height:44px; background:center/contain no-repeat; } .ccTop b{ display:block; font-size:16px; color:#ffe6a8; } .ccTop span{ display:block; font-size:13.5px; line-height:1.35; color:#e9dcff; } .ccTop small{ display:block; font-size:12.5px; color:#b9a5dd; overflow-wrap:anywhere; }
+  .gBtn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:48px; margin-top:11px; border:0; border-radius:13px; background:#fff; color:#1f1f1f; font:inherit; font-size:16px; font-weight:700; box-shadow:0 4px 0 #b9a5dd; } .gBtn svg{ width:21px; height:21px; } .gBtn:active{ transform:translateY(2px); box-shadow:0 2px 0 #b9a5dd; }
+  .ccRow{ display:flex; gap:8px; margin-top:9px; align-items:center; } .ccRow button, .ccRow a{ flex:1; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:11px; border:1.5px solid #6d4aa8; background:rgba(20,8,46,.5); color:#e2d5f8; font:inherit; font-size:13px; text-decoration:none; text-align:center; }
+  #tutLoginBtn{ width:100%; min-height:44px; border:0; background:none; color:#ffe08a; font:inherit; font-size:14.5px; text-decoration:underline; text-underline-offset:3px; }
+  #contaEscolha{ display:none; position:fixed; inset:0; z-index:1300; place-items:center; padding:16px; background:rgba(8,3,22,.86); } #contaEscolha.show{ display:grid; } .ccBox{ width:min(100%,430px); max-height:100%; overflow-y:auto; box-sizing:border-box; padding:18px 14px; border-radius:22px; border:3px solid #e8b448; background:linear-gradient(180deg,#4a2a86,#1d0f42); text-align:center; } .ccBox > b{ font-size:20px; color:#ffe08a; } .ccBox p{ margin:8px 4px 14px; font-size:14.5px; line-height:1.4; color:#e9dcff; }
+  .ccCols{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .ccCols section{ padding:10px; border-radius:15px; background:rgba(12,4,32,.5); border:1.5px solid #6d4aa8; } .ccCols h3{ margin:0 0 7px; font-size:15px; color:#ffe6a8; } .ccCols section div div{ display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:13px; color:#cbb9ea; } .ccCols section div b{ color:#fff; } .ccCols .menuBtn{ font-family:var(--logoFont); font-weight:800; border-radius:14px; width:100%; margin-top:9px; font-size:15px !important; min-height:46px; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
   #editSchemes{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; padding-top:9px; border-top:1.5px solid rgba(232,180,72,.35); } #editBar #editSchemes button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; font-size:13px; } #editSchemes svg{ width:22px; height:22px; fill:#ffe9a8; } #editBar #editSchemes button.active{ border-color:#ffe9a8; background:linear-gradient(180deg,#a8661c,#6a360e); }
   #editBar #editBarBtns{ grid-template-columns:auto 1fr auto; } #editBar #editBarBtns button{ font-size:13px; padding:0 10px; }
@@ -3134,6 +3140,9 @@
           <input type="text" id="profileNameInput" maxlength="14" placeholder="Seu nome" autocomplete="off">
         </div>
         <div id="lvlCard"><b id="profileLevelNum">1</b><div><div id="profileLevelLine">Nível 1</div><div class="xpBarOuter"><div class="xpBarInner profileFill" id="profileBarFill"></div></div><div id="profileNextLine"></div></div></div>
+        <div id="contaCard" style="display:none"><div class="ccTop"><i></i><div><b id="contaTitle">Salve seu progresso</b><span id="contaLine"></span><small id="contaMail"></small></div></div>
+          <button class="gBtn" id="contaIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.500 12.300c0-.8-.1-1.500-.2-2.300H12v4.300h5.900a5 5 0 0 1-2.200 3.300v2.800h3.600c2.100-1.900 3.200-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.200 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.200v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.300V7.100H2.200a11 11 0 0 0 0 9.900z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z"/></svg>Entrar com Google</button>
+          <div class="ccRow"><button id="contaOut">Sair</button><button id="contaDel">Apagar conta</button><a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></div></div>
         <div class="achTitle">Mural de Conquistas</div>
         <div id="achInfo"></div>
         <div id="achievementMural"></div>
@@ -3194,6 +3203,7 @@
       <div class="fsButtons">
         <button class="menuBtn start" id="tutStartBtn">COMEÇAR O TREINO</button>
         <button class="menuBtn ghost" id="tutorialCloseBtn">JÁ SEI JOGAR</button>
+        <button id="tutLoginBtn" style="display:none">Já tenho conta: entrar com Google</button>
       </div>
     </div>
   </div>
@@ -3207,6 +3217,8 @@
     </div>
   </div>
 
+  <div id="contaEscolha" role="dialog" aria-modal="true" aria-labelledby="ccT"><div class="ccBox"><b id="ccT">Qual progresso você quer usar?</b><p>Este aparelho e a sua conta têm progressos diferentes. O outro será apagado.</p>
+    <div class="ccCols"><section><h3>Neste aparelho</h3><div id="ccAqui"></div><button class="menuBtn ghost" id="ccAquiBtn">Usar este</button></section><section><h3>Na conta</h3><div id="ccConta"></div><button class="menuBtn start" id="ccContaBtn">Usar este</button></section></div></div></div>
   <div class="fullScreen" id="levelInstructionsOverlay">
     <div id="howHead"><b id="levelInstructionsTitle">Como jogar</b><span id="levelInstructionsText"></span></div>
     <canvas id="howStage" aria-hidden="true"></canvas>
@@ -8586,7 +8598,153 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   let dbApi = null, userApi = null, myUid = null, dbReady = false;
   let cloudWriteBlocked = false;
   function escapeAttr(s){ return String(s==null?'':s); } // usado só com textContent, nunca innerHTML
+  // ===== Conta e salvamento na nuvem (Firebase) =====
+  // Só no site do jogo. Dentro do Claude a página não deixa conectar em outros
+  // servidores, e lá o ranking usa o banco do próprio artifact.
+  // A apiKey do Firebase é pública de propósito: quem protege os dados são as
+  // regras (firestore.rules), não a chave.
+  const NO_SITE = !/claude/i.test(location.hostname) && typeof claude === 'undefined';
+  const FB_CONFIG = { apiKey:'AIzaSyDon3sIXNBJmbg6kcWBsrOVdxsNYGCPwOQ', authDomain:'emoji-em-fuga.firebaseapp.com', projectId:'emoji-em-fuga', storageBucket:'emoji-em-fuga.firebasestorage.app', messagingSenderId:'263949835834', appId:'1:263949835834:web:e6e23cfe21b942d4209f03' };
+  const FB_SDK = 'https://www.gstatic.com/firebasejs/12.11.0/firebase-';
+  const Conta = (function(){
+    const META = 'efNuvem', $ = id => document.getElementById(id);
+    // ajustes que são deste aparelho e não viajam com a conta
+    const LOCAL = /^labirinto(Pos[A-Z].*|ControlsScale|ControlsOpacity|ControlSchemes?|ControlesNoJogo|LayoutReversed|SoundOn|MusicOn|HapticsOn|BigText|LastVersion|MuralVisto|NuvemDeslizar)$/;
+    let auth = null, db = null, user = null, st = 'carregando', ready = false, busy = false, frozen = false, lastPush = 0, savedAt = 0, hiddenAt = 0, choice = null;
+    const mine = k => !!k && k.indexOf('labirinto') === 0 && !LOCAL.test(k);
+    const keys = ()=> Object.keys(localStorage).filter(mine).sort();
+    const snap = ()=>{ const o = {}; for (const k of keys()) o[k] = localStorage.getItem(k); return JSON.stringify(o); };
+    const hash = t => { let a = 5381, b = 52711; for (let i=0;i<t.length;i++){ const c = t.charCodeAt(i); a = (a*33)^c; b = (b*31)^c; } return (a>>>0).toString(36)+(b>>>0).toString(36)+t.length.toString(36); };
+    const meta = ()=>{ try { return JSON.parse(localStorage.getItem(META)||'null') || {}; } catch(e){ return {}; } };
+    const setMeta = m => localStorage.setItem(META, JSON.stringify(m));
+    const num = (o,k)=> parseInt(o['labirinto'+k]||'0',10)||0;
+    const blank = o => num(o,'ProfileXP') <= 0 && num(o,'Trophies') <= 0 && num(o,'HighestLateral') <= 1 && num(o,'Coins') <= 400;
+    const ref = ()=> db.doc('saves/'+user.uid);
+    function set(s){ st = s; render(); }
+    function wipe(){ frozen = true; for (const k of keys()) localStorage.removeItem(k); localStorage.removeItem(META); }
+    // troca o progresso deste aparelho pelo da conta e recarrega o jogo
+    function apply(c){
+      let o = null; try { o = JSON.parse(c.data); } catch(e){}
+      if (!o || typeof o !== 'object') return set('erro');
+      frozen = true; const old = {}; for (const k of keys()) old[k] = localStorage.getItem(k);
+      try {
+        for (const k in old) localStorage.removeItem(k);
+        for (const k in o) if (mine(k) && typeof o[k] === 'string') localStorage.setItem(k, o[k]);
+        setMeta({ uid:user.uid, rev:c.rev, sum:hash(snap()) });
+      } catch(e){ for (const k of keys()) localStorage.removeItem(k); for (const k in old) localStorage.setItem(k, old[k]); frozen = false; return set('erro'); }
+      location.reload();
+    }
+    const calm = ()=> new Promise(r=>{ (function f(){ if (state === 'menu' && !worldLoading) r(); else setTimeout(f, 700); })(); }); // nunca troca nada no meio de uma partida
+    // compara o que está aqui com o que está na conta
+    async function reconcile(){
+      if (!user || busy || frozen) return;
+      busy = true; ready = false; set('carregando');
+      try {
+        const d = await ref().get({ source:'server' }), here = snap(), m = meta(), same = m.uid === user.uid;
+        if (!d.exists){ busy = false; setMeta({ uid:user.uid, rev:0, sum:'' }); ready = true; return push(true); }
+        const c = d.data();
+        if (c.data === here || (same && m.rev === c.rev)){ setMeta({ uid:user.uid, rev:c.rev, sum:hash(c.data) }); savedAt = Date.now(); ready = true; busy = false; set('ok'); return push(); }
+        await calm();
+        const o = JSON.parse(snap());
+        if (same ? hash(snap()) === m.sum : blank(o)) return apply(c);
+        ask(c); set('escolher');
+      } catch(e){ busy = false; set(navigator.onLine === false || (e && e.code === 'unavailable') ? 'semrede' : 'erro'); setTimeout(()=>{ if (user && !ready && !choice) reconcile(); }, 60000); }
+    }
+    async function push(now){
+      if (!user || !ready || busy || frozen) return false;
+      const data = snap(), m = meta();
+      if (hash(data) === m.sum){ if (st !== 'ok') set('ok'); return true; }
+      if (!now && Date.now()-lastPush < 90000) return false;
+      if (data.length > 190000){ set('erro'); return false; }
+      busy = true; lastPush = Date.now(); set('salvando');
+      try {
+        const rev = await db.runTransaction(async t=>{
+          const d = await t.get(ref()), cur = d.exists ? d.data().rev : 0;
+          if (cur !== (m.rev|0)) throw { code:'outro-aparelho' };
+          t.set(ref(), { v:1, rev:cur+1, data, at:firebase.firestore.FieldValue.serverTimestamp() }); return cur+1;
+        });
+        setMeta({ uid:user.uid, rev, sum:hash(data) }); savedAt = Date.now(); busy = false; set('ok'); return true;
+      } catch(e){
+        busy = false;
+        if (e && e.code === 'outro-aparelho'){ reconcile(); return false; }
+        set(navigator.onLine === false || (e && e.code === 'unavailable') ? 'semrede' : 'erro'); return false;
+      }
+    }
+    function resume(o){
+      const lv = profileLevelForXP(num(o,'ProfileXP')); let sk = 1; try { sk = JSON.parse(o.labirintoUnlockedSkins||'[1]').length; } catch(e){}
+      return [['Nível', lv], ['Fase da Fuga', Math.max(1,num(o,'HighestLateral'))], ['Moedas', num(o,'Coins').toLocaleString('pt-BR')], ['Diamantes', num(o,'Diamonds').toLocaleString('pt-BR')], ['Skins', sk], ['Troféus', num(o,'Trophies')]];
+    }
+    // os dois lados têm progresso diferente: quem decide é a pessoa
+    function ask(c){
+      choice = c; let o = {}; try { o = JSON.parse(c.data); } catch(e){}
+      for (const [id,q] of [['ccAqui',JSON.parse(snap())],['ccConta',o]]) $(id).replaceChildren(...resume(q).map(([a,b])=>{ const r = document.createElement('div'), x = document.createElement('span'), y = document.createElement('b'); x.textContent = a; y.textContent = b; r.append(x,y); return r; }));
+      $('contaEscolha').classList.add('show');
+    }
+    function pick(cloud){
+      const c = choice; if (!c) return; choice = null; $('contaEscolha').classList.remove('show'); busy = false;
+      if (cloud) return apply(c);
+      setMeta({ uid:user.uid, rev:c.rev, sum:'' }); ready = true; push(true);
+    }
+    const ERR = { 'auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere os pop-ups e tente de novo.', 'auth/network-request-failed':'Sem internet agora. Tente de novo.', 'auth/unauthorized-domain':'Este endereço ainda não foi liberado no Firebase.', 'auth/operation-not-allowed':'O login com Google não está ativado no Firebase.', 'auth/web-storage-unsupported':'O navegador está bloqueando os dados do site. Tente fora da guia anônima.' };
+    async function login(){
+      if (!auth){ socialNote(st === 'carregando' ? 'Ainda conectando. Tente em alguns segundos.' : 'Não consegui conectar. Confira a internet e abra o jogo de novo.'); return; }
+      try { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt:'select_account' }); await auth.signInWithPopup(p); }
+      catch(e){ if (!/popup-closed|cancelled-popup/.test(e && e.code)) socialNote(ERR[e && e.code] || 'Não consegui entrar. Abra o jogo no Chrome ou no Safari e tente de novo.'); }
+    }
+    async function logout(){
+      if (!ready || !await push(true)){ socialNote('Não deu pra salvar agora, então não vou sair pra você não perder nada. Tente com internet.'); return; }
+      wipe(); try { await auth.signOut(); } catch(e){} location.reload();
+    }
+    async function erase(){
+      const u = user; if (!u) return;
+      try {
+        await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+        frozen = true; dbReady = false; set('apagando');
+        const fr = await db.collection('data/users/'+u.uid+'/profile/friends').get();
+        for (const d of fr.docs){ await d.ref.delete(); await db.doc('data/users/'+d.id+'/profile/friends/'+u.uid).delete().catch(()=>{}); }
+        for (const f of ['from','to']){ const q = await db.collection('friendRequests').where(f,'==',u.uid).get(); for (const d of q.docs) await d.ref.delete(); }
+        for (const p of ['mural','leaderboard','saves']) await db.doc(p+'/'+u.uid).delete();
+        await u.delete(); wipe(); location.reload();
+      } catch(e){ frozen = false; dbReady = !!user; set('ok'); if (!/popup-closed|cancelled-popup/.test(e && e.code)) socialNote('Não consegui apagar tudo. Confira a internet e tente de novo.'); }
+    }
+    const TXT = { carregando:'Conectando…', salvando:'Salvando…', semrede:'Sem internet. Salvo só neste aparelho por enquanto.', erro:'Não consegui salvar na conta. Vou tentar de novo.', escolher:'Escolha qual progresso usar.', apagando:'Apagando…' };
+    let armed = 0;
+    function render(){
+      const box = $('contaCard'); if (!box || !NO_SITE) return; box.style.display = '';
+      const on = !!user; box.classList.toggle('on', on); $('contaTitle').textContent = on ? 'Progresso salvo na conta' : 'Salve seu progresso';
+      $('contaLine').textContent = on ? (st === 'ok' ? 'Salvo na nuvem'+(savedAt && Date.now()-savedAt > 90000 ? ' há '+Math.round((Date.now()-savedAt)/60000)+' min' : '')+'.' : TXT[st]||'') : 'Entre com o Google pra não perder nada e jogar em outro aparelho.';
+      $('contaMail').textContent = on ? (user.email||'') : '';
+      $('contaIn').style.display = on ? 'none' : ''; $('contaOut').style.display = $('contaDel').style.display = on ? '' : 'none';
+      const t = $('tutLoginBtn'); if (t) t.style.display = on ? 'none' : '';
+    }
+    async function start(){
+      if (!NO_SITE) return false;
+      render();
+      $('contaIn').addEventListener('click', login); $('tutLoginBtn').addEventListener('click', login);
+      $('contaOut').addEventListener('click', logout);
+      $('contaDel').addEventListener('click', e=>{ const b = e.currentTarget; if (Date.now()-armed < 5000){ armed = 0; b.textContent = 'Apagar conta'; return erase(); } armed = Date.now(); b.textContent = 'Toque de novo: apaga tudo'; setTimeout(()=>{ b.textContent = 'Apagar conta'; }, 5000); });
+      $('ccAquiBtn').addEventListener('click', ()=> pick(false)); $('ccContaBtn').addEventListener('click', ()=> pick(true));
+      try {
+        for (const n of ['app','auth','firestore']) await new Promise((ok,no)=>{ const e = document.createElement('script'); e.src = FB_SDK+n+'-compat.js'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+        firebase.initializeApp(FB_CONFIG); auth = firebase.auth(); auth.languageCode = 'pt'; db = firebase.firestore();
+      } catch(e){ st = 'semrede'; return false; }
+      dbApi = db; userApi = { canEdit: async()=> !!user && (await db.doc('admins/'+user.uid).get()).exists, can: async()=> true };
+      auth.onAuthStateChanged(u=>{
+        user = u && !u.isAnonymous ? u : null; myUid = user ? user.uid : null; dbReady = !!user; ready = false; render(); updateCloudStatusUi();
+        if (user){ const t = $('tutorialOverlay'); if (t.classList.contains('show')){ t.classList.remove('show'); menuOverlay.classList.add('show'); markTutorialSeen(); } reconcile().then(()=>{ if (dbReady && !frozen) scheduleLeaderboardSync(); }); }
+      });
+      setInterval(()=>{ push(); if (profileOverlay.classList.contains('show')) render(); }, 30000);
+      document.addEventListener('visibilitychange', ()=>{
+        if (document.hidden){ hiddenAt = Date.now(); if (Date.now()-lastPush > 8000) push(true); }
+        else if (user && ready && Date.now()-hiddenAt > 180000) reconcile(); // voltou depois de um tempo: pode ter jogado em outro aparelho
+      });
+      window.addEventListener('online', ()=>{ if (user) ready ? push(true) : reconcile(); });
+      return true;
+    }
+    return { start, push, get ready(){ return ready; } };
+  })();
   async function initCloudFeatures(){
+    if (NO_SITE){ await Conta.start(); updateCloudStatusUi(); return; }
     try {
       if (typeof claude === 'undefined' || !claude.use) return;
       userApi = await claude.use('user');
@@ -8604,10 +8762,12 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function scheduleLeaderboardSync(){
     if (!dbReady) return;
     if (_lbSyncTimer) clearTimeout(_lbSyncTimer);
-    _lbSyncTimer = setTimeout(syncMyLeaderboardEntry, 1200);
+    _lbSyncTimer = setTimeout(syncMyLeaderboardEntry, NO_SITE ? 20000 : 1200);
   }
+  let _lbSent = '';
   async function syncMyLeaderboardEntry(){
     if (!dbReady) return;
+    const lbNow = [myUid,playerName,playerAvatarNow(),trophies,peakTrophies].join('|'); if (NO_SITE && (lbNow === _lbSent || !Conta.ready)) return;
     try {
       await dbApi.doc('leaderboard/'+myUid).set({
         name: playerName || 'Jogador',
@@ -8616,7 +8776,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         peakTrophies: peakTrophies,
         updatedAt: Date.now()
       });
-      cloudWriteBlocked = false; document.body.classList.add('onlineOk');
+      _lbSent = lbNow; cloudWriteBlocked = false; document.body.classList.add('onlineOk');
     } catch(e){
       cloudWriteBlocked = true; document.body.classList.remove('onlineOk');
     }
@@ -8754,27 +8914,29 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const el = document.getElementById('muralList'); delete el.dataset.seen;
     document.getElementById('muralOverlay').classList.add('show');
     markMuralSeen();
-    if (!dbReady){ cloudEmptyMsg(el, 'Entre na sua conta do Claude e abra o jogo pelo link pra usar o mural.'); return; }
+    if (!dbReady && !(NO_SITE && dbApi)){ cloudEmptyMsg(el, NO_SITE ? 'Sem conexão agora. Confira a internet.' : 'Entre na sua conta do Claude e abra o jogo pelo link pra usar o mural.'); return; }
+    if (NO_SITE) startMural();
     renderMural(); el.scrollTop = el.scrollHeight;
     clearInterval(muralTimer); muralTimer = setInterval(renderMuralIfIdle, 60000);
   }
   // atualiza o "5 min" e some com as vencidas, sem fechar um menu aberto
   function renderMuralIfIdle(){ if (!document.querySelector('.muralActs')) renderMural(); }
-  function closeMural(){ clearInterval(muralTimer); markMuralSeen(); document.getElementById('muralOverlay').classList.remove('show'); menuOverlay.classList.add('show'); }
+  function closeMural(){ clearInterval(muralTimer); if (NO_SITE && muralUnsub){ muralUnsub(); muralUnsub = null; } markMuralSeen(); document.getElementById('muralOverlay').classList.remove('show'); menuOverlay.classList.add('show'); }
   const muralNewest = ()=>{ const now = Date.now(); let t = 0; for (const d of muralDocs) if (d.id !== myUid && !muralMuted.includes(d.id)) for (const m of muralFresh(d.msgs, now)) t = Math.max(t, m.at); return t; };
   function markMuralSeen(){ try{ localStorage.setItem('labirintoMuralVisto', String(Date.now())); }catch(e){} updateMuralDot(); }
   function updateMuralDot(){ let seen = 0; try{ seen = +localStorage.getItem('labirintoMuralVisto')||0; }catch(e){} document.getElementById('muralDot').classList.toggle('show', muralNewest() > seen); }
   async function startMural(){
-    if (!dbReady || muralUnsub) return;
+    if (!dbApi || (!dbReady && !NO_SITE) || muralUnsub) return;
     try { muralCanMod = !!(userApi && await userApi.canEdit()); } catch(e){}
     try { if (userApi && await userApi.can('data.write') === false) lockMuralInput(); } catch(e){}
     const slow = setTimeout(()=>{ if (!muralLoaded && muralOpen()) cloudEmptyMsg(document.getElementById('muralList'), 'O mural está demorando pra responder. Confira sua internet.'); }, 10000);
-    muralUnsub = dbApi.collection('mural').where('updatedAt','>',Date.now()-DAY_MS).orderBy('updatedAt','desc').limit(100).onSnapshot(snap=>{
+    muralUnsub = dbApi.collection('mural').where('updatedAt','>',Date.now()-DAY_MS).orderBy('updatedAt','desc').limit(NO_SITE ? 40 : 100).onSnapshot(snap=>{
       if (!snap.metadata || !snap.metadata.fromCache || snap.docs.length){ muralLoaded = true; clearTimeout(slow); }
       muralDocs = snap.docs.map(d=> Object.assign({}, d.data()||{}, { id:d.id }));
       if (muralOpen()){ renderMural(); markMuralSeen(); } else updateMuralDot();
     }, ()=>{ clearTimeout(slow); muralUnsub = null; if (muralOpen()) cloudEmptyMsg(document.getElementById('muralList'), 'Não consegui abrir o mural agora. Tente de novo mais tarde.'); });
     // limpeza de verdade: o meu documento vencido, e o de todo mundo quando quem abre é o dono
+    if (NO_SITE && !muralCanMod) return;
     try {
       const old = await dbApi.collection('mural').where('updatedAt','<=',Date.now()-DAY_MS).limit(200).get();
       for (const d of old.docs) if (muralCanMod || d.id === myUid) await dbApi.doc('mural/'+d.id).delete();
@@ -8785,7 +8947,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   async function sendMural(){
     const input = document.getElementById('muralInput'), text = cleanMsg(input.value).replace(/\s+/g,' ').trim().slice(0,140);
     if (!text || muralBusy) return;
-    if (!dbReady){ socialNote('Entre na sua conta do Claude pra enviar.'); return; }
+    if (!dbReady){ socialNote(NO_SITE ? 'Entre com o Google no seu perfil pra enviar.' : 'Entre na sua conta do Claude pra enviar.'); return; }
     if (Date.now()-muralLastSent < MURAL_WAIT){ socialNote('Calma aí, espera uns segundos pra mandar outra.'); return; }
     muralBusy = true;
     try {
@@ -8818,6 +8980,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function updateCloudStatusUi(){
     const el = document.getElementById('cloudStatusLine');
     if (!el) return;
+    if (NO_SITE){ el.textContent = !dbApi ? 'Sem conexão com o ranking agora.' : !myUid ? 'Entre com o Google no seu perfil pra aparecer aqui.' : 'Conectado: você aparece no ranking global.'; return; }
     if (!dbApi && !userApi){
       el.textContent = '🔌 Função online indisponível aqui (abra pelo link do jogo).';
     } else if (!myUid){
@@ -8845,7 +9008,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   async function loadGlobalLeaderboard(){
     const el = document.getElementById('leaderboardListGlobal');
     if (!el) return;
-    if (!dbReady){ cloudEmptyMsg(el, 'Função online indisponível aqui.'); return; }
+    if (!dbReady && !(NO_SITE && dbApi)){ cloudEmptyMsg(el, NO_SITE ? 'Sem conexão agora. Confira a internet.' : 'Função online indisponível aqui.'); return; }
     cloudEmptyMsg(el, 'Carregando...');
     try {
       const snap = await dbApi.collection('leaderboard').orderBy('trophies','desc').limit(50).get();
@@ -8887,7 +9050,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     if (code && await requestFriend(code)) input.value = '';
   }
   async function requestFriend(targetCode){
-    if (!dbReady){ socialNote('Função online indisponível aqui.'); return false; }
+    if (!dbReady){ socialNote((NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Função online indisponível aqui.')); return false; }
     if (targetCode === myUid){ socialNote('Esse é o seu próprio código 😅'); return false; }
     try {
       const targetDoc = await dbApi.doc('leaderboard/'+targetCode).get();
@@ -8944,7 +9107,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const reqListEl = document.getElementById('friendRequestsList');
     const friendsListEl = document.getElementById('friendsList');
     if (!dbReady){
-      if (reqListEl) cloudEmptyMsg(reqListEl, 'Função online indisponível aqui.');
+      if (reqListEl) cloudEmptyMsg(reqListEl, (NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Função online indisponível aqui.'));
       if (friendsListEl) cloudEmptyMsg(friendsListEl, '');
       return;
     }
@@ -9359,7 +9522,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       cctx.fillStyle = 'rgba(255,255,255,0.65)';
       cctx.font = '600 19px "Segoe UI", system-ui, sans-serif';
-      cctx.fillText('Jogue também: claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7', W/2, H-34);
+      cctx.fillText('Jogue também: '+(NO_SITE ? location.host+location.pathname.replace(/index\.html$/,'') : 'claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7'), W/2, H-34);
 
       card.toBlob(async (blob)=>{
         if (!blob){ showToast('Não deu pra gerar a imagem agora.'); return; }
@@ -9434,7 +9597,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       cctx.fillStyle = 'rgba(255,255,255,0.65)';
       cctx.font = '600 19px "Segoe UI", system-ui, sans-serif';
-      cctx.fillText('Jogue também: claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7', W/2, H-34);
+      cctx.fillText('Jogue também: '+(NO_SITE ? location.host+location.pathname.replace(/index\.html$/,'') : 'claude.ai/artifact/Wxa1mxq1bUnvFneFLkpNy7'), W/2, H-34);
 
       card.toBlob(async (blob)=>{
         if (!blob){ showToast('Não deu pra gerar a imagem agora.'); return; }
@@ -9671,7 +9834,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   });
   const copyFriendCodeBtn = document.getElementById('copyFriendCodeBtn');
   if (copyFriendCodeBtn) copyFriendCodeBtn.addEventListener('click', ()=>{
-    if (!myUid) { socialNote('Função online indisponível aqui.'); return; }
+    if (!myUid) { socialNote((NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Função online indisponível aqui.')); return; }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(myUid).then(()=> socialNote('Código copiado! Envie pro seu amigo.'))
         .catch(()=> socialNote('Não deu pra copiar automaticamente.'));
@@ -9880,8 +10043,8 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     ['🐾 Os pets fazem alguma coisa?', 'Alguns têm um poder que funciona nos labirintos: está escrito no cartão de cada um. Nos outros modos eles só fazem companhia. Chapéus e skins são só visual.'],
     ['🌱 Pra que serve o Modo Relax?', 'No labirinto dá mais vida e menos armadilhas. Na Fuga você não morre nem tem prazo. É bom pra treinar uma fase difícil.'],
     ['🎁 De quanto em quanto tempo tem presente?', 'Um por dia, no botão de presente do menu. Entrar todo dia aumenta a sequência e o prêmio.'],
-    ['💾 Onde fica meu progresso?', 'Neste aparelho. Se você limpar os dados do navegador ou trocar de celular, ele não vai junto. Pra levar, use o Backup do save, nas Configurações.'],
-    ['🔒 O jogo envia algum dado meu?', 'Se você estiver com a conta do Claude conectada, seu nome no jogo, avatar e troféus podem ser salvos online pra aparecer pros outros, e também o que você escrever no mural. O resto fica no aparelho. Não tem anúncio.'],
+    ['💾 Onde fica meu progresso?', NO_SITE ? 'Se você entrar com o Google no seu perfil, ele fica na sua conta e aparece em qualquer aparelho. Sem entrar, fica só neste aparelho.' : 'Neste aparelho. Se você limpar os dados do navegador ou trocar de celular, ele não vai junto. Pra levar, use o Backup do save, nas Configurações.'],
+    ['🔒 O jogo envia algum dado meu?', NO_SITE ? 'Só se você entrar com o Google. Aí guardamos seu progresso, e seu nome no jogo, avatar, troféus e o que você escrever no mural aparecem pros outros. Dá pra apagar tudo no seu perfil. Não tem anúncio.' : 'Se você estiver com a conta do Claude conectada, seu nome no jogo, avatar e troféus podem ser salvos online pra aparecer pros outros, e também o que você escrever no mural. O resto fica no aparelho. Não tem anúncio.'],
   ];
   function renderFaq(){
     faqBody.innerHTML = FAQ_ITEMS.map(([q,a])=>
@@ -10008,6 +10171,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   document.getElementById('menuMuralBtn').addEventListener('click', ()=>{ menuOverlay.classList.remove('show'); openMural(); });
   document.getElementById('muralBackBtn').addEventListener('click', closeMural);
   document.getElementById('muralForm').addEventListener('submit', e=>{ e.preventDefault(); sendMural(); });
+  document.querySelector('#contaCard i').style.backgroundImage = symURL('nuvem');
   document.querySelectorAll('.howCard i[data-sym]').forEach(i=>{ i.style.backgroundImage = symURL(i.dataset.sym); });
   document.querySelectorAll('.socialQuickBtn i[data-sym]').forEach(i=>{ const c = document.createElement('canvas'); c.width = c.height = 84; Art.sym(c.getContext('2d'), i.dataset.sym, 42, 42, 76); i.style.backgroundImage = 'url('+c.toDataURL()+')'; });
   if (menuGlobalQuickBtn) menuGlobalQuickBtn.addEventListener('click', ()=> openLeaderboardAtTab('global'));

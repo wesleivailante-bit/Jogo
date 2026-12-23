@@ -34,6 +34,8 @@ self.addEventListener('activate', (event) => {
 // de verdade (sem internet). Só se aplica à navegação da página principal.
 self.addEventListener('fetch', (event) => {
   if (event.request.mode !== 'navigate') return;
+  const url = new URL(event.request.url);
+  if (!/\/(index\.html)?$/.test(url.pathname)) return; // outras páginas (privacidade) seguem normais
 
   event.respondWith(
     fetch(event.request)
