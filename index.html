@@ -8792,7 +8792,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       } catch(e){ st = 'semrede'; return false; }
       dbApi = db; userApi = { canEdit: async()=> !!user && (await db.doc('admins/'+user.uid).get()).exists, can: async()=> true };
       auth.onAuthStateChanged(u=>{
-        user = u && !u.isAnonymous ? u : null; myUid = user ? user.uid : null; dbReady = !!user; ready = false; render(); updateCloudStatusUi(); claimId();
+        user = u && !u.isAnonymous ? u : null; myUid = user ? user.uid : null; dbReady = !!user; ready = false; render(); updateCloudStatusUi(); claimId(); loadReports();
         if (user){ const t = $('tutorialOverlay'); if (t.classList.contains('show')){ t.classList.remove('show'); menuOverlay.classList.add('show'); markTutorialSeen(); } reconcile().then(()=>{ if (dbReady && !frozen) scheduleLeaderboardSync(); }); }
       });
       setInterval(()=>{ push(); if (profileOverlay.classList.contains('show')){ render(); claimId(); } }, 30000);
@@ -8861,8 +8861,11 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   // só pra quem está em admins/<uid> no Firebase: ver as denúncias e agir
   async function loadReports(){
     const box = document.getElementById('denunciasBox'), list = document.getElementById('denunciasList');
-    if (!NO_SITE || !dbReady){ box.style.display = 'none'; return; }
-    try { if (!await userApi.canEdit()){ box.style.display = 'none'; return; } } catch(e){ box.style.display = 'none'; return; }
+    // abrindo o site com ?dono, o painel aparece sempre e diz o que falta
+    const ver = NO_SITE && /[?&]dono/.test(location.search), no = (t)=>{ box.style.display = ver ? '' : 'none'; if (ver){ cloudEmptyMsg(list, t); list.style.userSelect = list.style.webkitUserSelect = 'text'; list.style.overflowWrap = 'anywhere'; } };
+    if (!NO_SITE || !dbReady) return no('Entre com sua conta do Google aqui em cima.');
+    try { if (!await userApi.canEdit()) return no('Esta conta ainda não é dona. Em admins, o ID do documento tem que ser: '+myUid); }
+    catch(e){ return no(/permission/.test(e && e.code) ? 'O Firebase recusou. As regras novas não foram publicadas.' : 'Sem conexão com o Firebase. Tente de novo.'); }
     box.style.display = '';
     try {
       const s = await dbApi.collection('reports').orderBy('at','desc').limit(50).get();
