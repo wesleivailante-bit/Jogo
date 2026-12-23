@@ -2160,6 +2160,7 @@
   #tutLoginBtn{ width:100%; min-height:44px; border:0; background:none; color:#ffe08a; font:inherit; font-size:14.5px; text-decoration:underline; text-underline-offset:3px; }
   #contaEscolha{ display:none; position:fixed; inset:0; z-index:1300; place-items:center; padding:16px; background:rgba(8,3,22,.86); } #contaEscolha.show{ display:grid; } .ccBox{ width:min(100%,430px); max-height:100%; overflow-y:auto; box-sizing:border-box; padding:18px 14px; border-radius:22px; border:3px solid #e8b448; background:linear-gradient(180deg,#4a2a86,#1d0f42); text-align:center; } .ccBox > b{ font-size:20px; color:#ffe08a; } .ccBox p{ margin:8px 4px 14px; font-size:14.5px; line-height:1.4; color:#e9dcff; }
   .ccCols{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .ccCols section{ padding:10px; border-radius:15px; background:rgba(12,4,32,.5); border:1.5px solid #6d4aa8; } .ccCols h3{ margin:0 0 7px; font-size:15px; color:#ffe6a8; } .ccCols section div div{ display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:13px; color:#cbb9ea; } .ccCols section div b{ color:#fff; } .ccCols .menuBtn{ font-family:var(--logoFont); font-weight:800; border-radius:14px; width:100%; margin-top:9px; font-size:15px !important; min-height:46px; }
+  #meuId{ display:flex; align-items:center; justify-content:center; gap:8px; margin:10px auto 2px; width:max-content; max-width:100%; padding:5px 6px 5px 14px; border-radius:14px; border:1.5px solid #e8b448; background:rgba(16,6,40,.55); } #meuId span{ font-size:13px; color:#cbb9ea; } #meuId b{ font-size:18px; letter-spacing:1px; color:#ffe6a8; -webkit-user-select:all; user-select:all; } #meuId button{ min-height:38px; padding:0 12px; border-radius:10px; border:1.5px solid #e8b448; background:linear-gradient(180deg,#a8661c,#6a360e); color:#fff2d2; font:inherit; font-size:13.5px; font-weight:700; } #meuId #meuIdAmigos{ border-color:#6d4aa8; background:linear-gradient(180deg,#4a2f86,#2c1862); }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
   #editSchemes{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; padding-top:9px; border-top:1.5px solid rgba(232,180,72,.35); } #editBar #editSchemes button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; font-size:13px; } #editSchemes svg{ width:22px; height:22px; fill:#ffe9a8; } #editBar #editSchemes button.active{ border-color:#ffe9a8; background:linear-gradient(180deg,#a8661c,#6a360e); }
   #editBar #editBarBtns{ grid-template-columns:auto 1fr auto; } #editBar #editBarBtns button{ font-size:13px; padding:0 10px; }
@@ -3036,10 +3037,10 @@
         <div class="socialHead">Adicionar amigo</div>
         <div class="friendCodeBox">
           <div class="friendAddRow">
-            <input type="text" id="friendCodeInput" placeholder="Cole o código do seu amigo" autocomplete="off">
+            <input type="text" id="friendCodeInput" placeholder="ID do seu amigo" autocapitalize="characters" spellcheck="false" autocomplete="off">
             <button class="shopEquipBtnPill" id="sendFriendRequestBtn">Adicionar</button>
           </div>
-          <div class="shopFlavor" style="margin-top:12px;">Seu código, pra mandar pro seu amigo:</div>
+          <div class="shopFlavor" style="margin-top:12px;">Seu ID, pra mandar pro seu amigo:</div>
           <div class="friendCodeRow" style="margin-bottom:0;">
             <span id="myFriendCode" class="friendCodeText">—</span>
             <button class="shopEquipBtnPill" id="copyFriendCodeBtn">Copiar</button>
@@ -3138,6 +3139,7 @@
         <div style="text-align:center;">
           <button id="profileAvatarBtn" aria-label="Personalizar avatar"><span id="profileAvatarBig"></span><span class="avEdit"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16.5 3.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19z"/></svg> Personalizar</span></button>
           <input type="text" id="profileNameInput" maxlength="14" placeholder="Seu nome" autocomplete="off">
+          <div id="meuId" style="display:none"><span>Seu ID</span><b id="meuIdTxt">...</b><button id="meuIdBtn" aria-label="Copiar seu ID">Copiar</button><button id="meuIdAmigos">Amigos</button></div>
         </div>
         <div id="lvlCard"><b id="profileLevelNum">1</b><div><div id="profileLevelLine">Nível 1</div><div class="xpBarOuter"><div class="xpBarInner profileFill" id="profileBarFill"></div></div><div id="profileNextLine"></div></div></div>
         <div id="contaCard" style="display:none"><div class="ccTop"><i></i><div><b id="contaTitle">Salve seu progresso</b><span id="contaLine"></span><small id="contaMail"></small></div></div>
@@ -8621,7 +8623,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const blank = o => num(o,'ProfileXP') <= 0 && num(o,'Trophies') <= 0 && num(o,'HighestLateral') <= 1 && num(o,'Coins') <= 400;
     const ref = ()=> db.doc('saves/'+user.uid);
     function set(s){ st = s; render(); }
-    function wipe(){ frozen = true; for (const k of keys()) localStorage.removeItem(k); localStorage.removeItem(META); }
+    function wipe(){ frozen = true; localStorage.removeItem('efId'); for (const k of keys()) localStorage.removeItem(k); localStorage.removeItem(META); }
     // troca o progresso deste aparelho pelo da conta e recarrega o jogo
     function apply(c){
       let o = null; try { o = JSON.parse(c.data); } catch(e){}
@@ -8703,9 +8705,33 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
         const fr = await db.collection('data/users/'+u.uid+'/profile/friends').get();
         for (const d of fr.docs){ await d.ref.delete(); await db.doc('data/users/'+d.id+'/profile/friends/'+u.uid).delete().catch(()=>{}); }
         for (const f of ['from','to']){ const q = await db.collection('friendRequests').where(f,'==',u.uid).get(); for (const d of q.docs) await d.ref.delete(); }
+        if (idSaved()) await db.doc('codes/'+idSaved()).delete();
         for (const p of ['mural','leaderboard','saves']) await db.doc(p+'/'+u.uid).delete();
         await u.delete(); wipe(); location.reload();
       } catch(e){ frozen = false; dbReady = !!user; set('ok'); if (!/popup-closed|cancelled-popup/.test(e && e.code)) socialNote('Não consegui apagar tudo. Confira a internet e tente de novo.'); }
+    }
+    const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sem I, L, O, 0 e 1, que confundem
+    function makeId(uid, n){ let a = 2166136261, b = 40503+n*7919, o = ''; for (const c of uid+'#'+n){ const k = c.charCodeAt(0); a = Math.imul(a^k,16777619); b = Math.imul(b^k,2246822519)^(b>>>13); } for (let i=0;i<6;i++){ const v = i%2 ? (b = Math.imul(b^(b>>>15),2246822519))>>>0 : (a = Math.imul(a^(a>>>16),3266489909))>>>0; o += ABC[(v>>>7)%ABC.length]; } return o; }
+    const idSaved = ()=>{ try { const o = JSON.parse(localStorage.getItem('efId')||'null'); return o && user && o.uid === user.uid ? o.id : ''; } catch(e){ return ''; } };
+    let idBusy = false;
+    async function claimId(){
+      if (!user || idBusy || idSaved()) return showId();
+      idBusy = true; const u = user.uid;
+      try { for (let n=0;n<8;n++){ const id = makeId(u,n), rf = db.doc('codes/'+id), d = await rf.get(); if (d.exists && d.data().uid !== u) continue; if (!d.exists) await rf.set({ uid:u }); localStorage.setItem('efId', JSON.stringify({ uid:u, id })); break; } } catch(e){}
+      idBusy = false; showId();
+    }
+    const pretty = id => id ? id.slice(0,3)+'-'+id.slice(3) : '';
+    function showId(){ const id = pretty(idSaved()), b = $('meuId'); b.style.display = user ? '' : 'none'; $('meuIdTxt').textContent = id || (user ? user.uid.slice(0,6)+'…' : ''); if ($('myFriendCode') && user) $('myFriendCode').textContent = id || user.uid; }
+    async function uidOf(text){ // aceita com ou sem traço, maiúscula ou minúscula, e o código comprido antigo
+      const raw = String(text||'').trim(), id = raw.toUpperCase().replace(/^ID\b[:\s]*/,'').replace(/[^A-Z0-9]/g,'');
+      if (id.length !== 6) return raw.length > 15 && /^[A-Za-z0-9]+$/.test(raw) ? raw : '';
+      if (id === idSaved()) return user.uid;
+      const d = await db.doc('codes/'+id).get(); return d.exists ? d.data().uid : '';
+    }
+    async function copyId(){
+      const t = pretty(idSaved()) || (user ? user.uid : ''); if (!t) return;
+      let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch(e){}
+      const l = $('meuIdBtn'); l.textContent = ok ? 'Copiado!' : 'Segure pra copiar'; clearTimeout(copyId.t); copyId.t = setTimeout(()=>{ l.textContent = 'Copiar'; }, 1800); return ok;
     }
     const TXT = { carregando:'Conectando…', salvando:'Salvando…', semrede:'Sem internet. Salvo só neste aparelho por enquanto.', erro:'Não consegui salvar na conta. Vou tentar de novo.', escolher:'Escolha qual progresso usar.', apagando:'Apagando…' };
     let armed = 0;
@@ -8721,7 +8747,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       if (!NO_SITE) return false;
       render();
       $('contaIn').addEventListener('click', login); $('tutLoginBtn').addEventListener('click', login);
-      $('contaOut').addEventListener('click', logout);
+      $('contaOut').addEventListener('click', logout); $('meuIdBtn').addEventListener('click', copyId);
       $('contaDel').addEventListener('click', e=>{ const b = e.currentTarget; if (Date.now()-armed < 5000){ armed = 0; b.textContent = 'Apagar conta'; return erase(); } armed = Date.now(); b.textContent = 'Toque de novo: apaga tudo'; setTimeout(()=>{ b.textContent = 'Apagar conta'; }, 5000); });
       $('ccAquiBtn').addEventListener('click', ()=> pick(false)); $('ccContaBtn').addEventListener('click', ()=> pick(true));
       try {
@@ -8730,10 +8756,11 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       } catch(e){ st = 'semrede'; return false; }
       dbApi = db; userApi = { canEdit: async()=> !!user && (await db.doc('admins/'+user.uid).get()).exists, can: async()=> true };
       auth.onAuthStateChanged(u=>{
-        user = u && !u.isAnonymous ? u : null; myUid = user ? user.uid : null; dbReady = !!user; ready = false; render(); updateCloudStatusUi();
+        user = u && !u.isAnonymous ? u : null; myUid = user ? user.uid : null; dbReady = !!user; ready = false; render(); updateCloudStatusUi(); claimId();
         if (user){ const t = $('tutorialOverlay'); if (t.classList.contains('show')){ t.classList.remove('show'); menuOverlay.classList.add('show'); markTutorialSeen(); } reconcile().then(()=>{ if (dbReady && !frozen) scheduleLeaderboardSync(); }); }
       });
-      setInterval(()=>{ push(); if (profileOverlay.classList.contains('show')) render(); }, 30000);
+      setInterval(()=>{ push(); if (profileOverlay.classList.contains('show')){ render(); claimId(); } }, 30000);
+      $('meuIdAmigos').addEventListener('click', ()=>{ profileOverlay.classList.remove('show'); $('menuFriendsQuickBtn').click(); });
       document.addEventListener('visibilitychange', ()=>{
         if (document.hidden){ hiddenAt = Date.now(); if (Date.now()-lastPush > 8000) push(true); }
         else if (user && ready && Date.now()-hiddenAt > 180000) reconcile(); // voltou depois de um tempo: pode ter jogado em outro aparelho
@@ -8741,7 +8768,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       window.addEventListener('online', ()=>{ if (user) ready ? push(true) : reconcile(); });
       return true;
     }
-    return { start, push, get ready(){ return ready; } };
+    return { start, push, uidOf, copyId, showId, get ready(){ return ready; } };
   })();
   async function initCloudFeatures(){
     if (NO_SITE){ await Conta.start(); updateCloudStatusUi(); return; }
@@ -9051,10 +9078,12 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   }
   async function requestFriend(targetCode){
     if (!dbReady){ socialNote((NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Função online indisponível aqui.')); return false; }
-    if (targetCode === myUid){ socialNote('Esse é o seu próprio código 😅'); return false; }
     try {
+      if (NO_SITE) targetCode = await Conta.uidOf(targetCode);
+      if (!targetCode){ socialNote('Não achei ninguém com esse ID. Confira as letras.'); return false; }
+      if (targetCode === myUid){ socialNote('Esse é o seu próprio ID.'); return false; }
       const targetDoc = await dbApi.doc('leaderboard/'+targetCode).get();
-      if (!targetDoc.exists){ socialNote('Código não encontrado. Seu amigo precisa abrir o jogo pelo menos uma vez antes.'); return false; }
+      if (!targetDoc.exists){ socialNote('Não achei essa pessoa. Ela precisa entrar com o Google e abrir o jogo pelo menos uma vez.'); return false; }
       const t = targetDoc.data() || {};
       await dbApi.doc('friendRequests/'+targetCode+'__'+myUid).set({
         from: myUid, to: targetCode,
@@ -9104,6 +9133,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   async function loadFriendsTab(){
     const codeEl = document.getElementById('myFriendCode');
     if (codeEl) codeEl.textContent = myUid || '—';
+    if (NO_SITE) Conta.showId();
     const reqListEl = document.getElementById('friendRequestsList');
     const friendsListEl = document.getElementById('friendsList');
     if (!dbReady){
@@ -9147,7 +9177,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
 
       if (friendsListEl){
         if (!freshFriendsSnap.docs.length){
-          cloudEmptyMsg(friendsListEl, 'Você ainda não tem amigos aqui. Mande seu código ou cole o de alguém aqui embaixo.');
+          cloudEmptyMsg(friendsListEl, 'Você ainda não tem amigos aqui. Mande seu ID ou escreva o de alguém aqui embaixo.');
         } else {
           friendsListEl.innerHTML = '';
           // tabela do maior pro menor pontuador: inclui você mesmo + cada
@@ -9834,6 +9864,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   });
   const copyFriendCodeBtn = document.getElementById('copyFriendCodeBtn');
   if (copyFriendCodeBtn) copyFriendCodeBtn.addEventListener('click', ()=>{
+    if (NO_SITE && myUid){ Conta.copyId().then(ok=> socialNote(ok ? 'ID copiado! Mande pro seu amigo.' : 'Não deu pra copiar. Segure o dedo no ID.')); return; }
     if (!myUid) { socialNote((NO_SITE ? 'Entre com o Google no seu perfil pra usar.' : 'Função online indisponível aqui.')); return; }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(myUid).then(()=> socialNote('Código copiado! Envie pro seu amigo.'))

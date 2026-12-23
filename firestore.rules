@@ -23,6 +23,13 @@ service cloud.firestore {
       allow update: if eu(uid) && saveOk() && request.resource.data.rev == resource.data.rev + 1;
     }
 
+    // ID curto de cada pessoa, pra adicionar amigos.
+    match /codes/{id} {
+      allow get: if logado();
+      allow create: if logado() && id.matches('[A-Z2-9]{6}') && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+      allow delete: if logado() && resource.data.uid == request.auth.uid;
+    }
+
     // Ranking: todo mundo vê, cada um grava só a própria linha.
     match /leaderboard/{uid} {
       function linhaOk() {
