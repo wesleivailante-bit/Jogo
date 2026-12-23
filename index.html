@@ -10794,7 +10794,8 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     if (old === 'thumb') old = 'stick'; controlSchemes = { lateral:old, cloud:old, maze:old, safezone:old };
   }
   try { if (!localStorage.getItem('labirintoNuvemDeslizar')){ controlSchemes.cloud = 'swipe'; localStorage.setItem('labirintoNuvemDeslizar','1'); localStorage.setItem('labirintoControlSchemes', JSON.stringify(controlSchemes)); } } catch(e){ controlSchemes.cloud = 'swipe'; }
-  const controlModeKey = ()=> gameMode === 'lateral' ? (lat && lat.cloudTestMode ? 'cloud' : 'lateral') : gameMode === 'safezone' ? 'safezone' : 'maze';
+  // nas nuvens vale o controle das nuvens, mesmo chegando lá de foguete no meio da Fuga
+  const controlModeKey = ()=> gameMode === 'lateral' ? (lat && (lat.cloudTestMode || (lat.cloud && lat.cloud.active)) ? 'cloud' : 'lateral') : gameMode === 'safezone' ? 'safezone' : 'maze';
   function applyControlScheme(){
     const v = controlSchemes[controlModeKey()]; controlScheme = SCHEMES.includes(v) ? v : 'classic'; stickReset();
     if (!document.body.classList.contains('scheme-'+controlScheme)){ SCHEMES.forEach(x=> document.body.classList.toggle('scheme-'+x, x === controlScheme)); resizeViewport(); }
@@ -19250,7 +19251,7 @@ if (isBoss){
   let sessionStartDiamonds = diamonds;
   // ---- tela de como jogar: só na primeira vez em cada modo. Mostra o herói
   // fazendo cada movimento, com o controle que a pessoa está usando.
-  const howMode = ()=> gameMode === 'lateral' ? (lat && lat.cloudTestMode ? 'cloud' : 'lateral') : gameMode === 'safezone' ? 'safezone' : 'maze';
+  const howMode = ()=> controlModeKey();
   let howSeenList = {};
   try { howSeenList = JSON.parse(localStorage.getItem('labirintoComoJogar')||'{}') || {}; } catch(e){}
   const howSeen = m => !!howSeenList[m];
@@ -19382,6 +19383,7 @@ if (isBoss){
     // só começa a contar o banner "FASE X" (e a fase de verdade) depois que
     // as instruções somem, senão a fase corre escondida atrás da tela.
     introStart = performance.now();
+    if (howResume){ startTime += performance.now()-howResume; howResume = 0; state = 'playing'; if (lat) lat.invulnUntil = performance.now()+1500; }
   }
   levelInstructionsOkBtn.addEventListener('click', hideLevelInstructions);
 
@@ -19988,6 +19990,14 @@ if (isBoss){
   });
   refreshAppearanceButtons();
 
+  // Fuga <-> nuvens no meio da partida: solta tudo que estava apertado, troca pro
+  // controle daquele modo e, na primeira vez nas nuvens, mostra como joga parado.
+  let howResume = 0;
+  function swapControls(sky){
+    lat.moveDir = 0; lat.dragSpeedMul = 1; latHeld.left = latHeld.right = latHeld.up = latHeld.down = false; swipeActive = false; swipeTapAt = 0;
+    applyControlScheme(); updateLatMoveButtons(); allPieces.forEach(p=> p.setMode(sky ? 'cloud' : 'lateral'));
+    if (sky && state === 'playing' && !howSeen('cloud')){ howResume = performance.now(); state = 'paused'; showLevelInstructions(); }
+  }
   function loop(ts){
     if (!loop.last) loop.last = ts;
     const rawDt = Math.min((ts-loop.last)/1000, 0.1);
@@ -20029,7 +20039,7 @@ if (isBoss){
         // combo esfria sozinho se passar tempo demais sem pegar nada
         if (comboMult > 1 && performance.now() > comboResetAt) comboBreak();
       }
-      if (lat){ const sky = !!(lat.cloud && lat.cloud.active); if (sky !== skyMode){ skyMode = sky; if (sky || lat.state !== 'lost') document.body.classList.toggle('sky-mode', sky); if (!sky) latHeld.up = latHeld.down = false; } drawLateral(); }
+      if (lat){ const sky = !!(lat.cloud && lat.cloud.active); if (sky !== skyMode){ skyMode = sky; if (sky || lat.state !== 'lost') document.body.classList.toggle('sky-mode', sky); if (!sky) latHeld.up = latHeld.down = false; if (!lat.cloudTestMode && lat.state !== 'lost') swapControls(sky); } drawLateral(); }
       requestAnimationFrame(loop);
       return;
     }
