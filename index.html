@@ -17857,6 +17857,9 @@ if (isBoss){
     // nunca cresce muito, nem em níveis avançados, pra cada tentativa durar
     // segundos e não minutos.
     if (chaosMode){ c = Math.min(c, 13); r = Math.min(r, 10); }
+    if (gameMode === 'safezone'){ c = 10; r = 8; } // sempre pequeno: já tem 3 chaves pra achar e a saída
+    // tela em pé: o mesmo labirinto deitado vira em pé e ocupa bem mais a tela
+    if (c > r && viewW < viewH-216){ const t = c; c = r; r = t; }
     cols=c; rows=r;
     maze = buildMaze(cols,rows);
     player = {x:0,y:0,px:0,py:0};
@@ -17938,7 +17941,8 @@ if (isBoss){
     updateKeysHud();
 
     envTraps = new Set();
-    const trapCount = Math.floor(cols*rows*0.02*(cfg ? cfg.trapMul : 1)*(chaosMode?2.2:1)*((relaxMode && !chaosMode)?0.55:1));
+    const few = n => gameMode === 'safezone' ? Math.min(n, 6) : n; // mapa pequeno não pode virar campo minado
+    const trapCount = few(Math.floor(cols*rows*0.02*(cfg ? cfg.trapMul : 1)*(chaosMode?2.2:1)*((relaxMode && !chaosMode)?0.55:1)));
     let guard = 0;
     while (envTraps.size < trapCount && guard < trapCount*20){
       guard++;
@@ -17952,7 +17956,7 @@ if (isBoss){
     }
 
     waterLakes = new Set();
-    const lakeCount = Math.floor(cols*rows*0.02*(cfg ? cfg.lakeMul : 1)*(chaosMode?1.6:1));
+    const lakeCount = few(Math.floor(cols*rows*0.02*(cfg ? cfg.lakeMul : 1)*(chaosMode?1.6:1)));
     guard = 0;
     while (waterLakes.size < lakeCount && guard < lakeCount*20){
       guard++;
@@ -18339,6 +18343,62 @@ if (isBoss){
     openingCard(now, t, { title:boss.type.name, small:true, ribbon:'DUELO DE CHEFÃO', red:true, line:boss.type.warn, color:'#ff5a4a', dim:0, y:0.26, solo:true, dur });
   }
 
+  // Fundo do labirinto: em vez do vazio preto, o labirinto é uma ilha de pedra
+  // flutuando no céu daquele mundo. O que não mexe é pintado uma vez só.
+  const MazeBg = (function(){
+    const FAM = [
+      { sky:['#1c2a66','#4a63ae','#8f86c4','#f2b48c'], halo:'255,232,180', orb:'#fff0c8', far:'#3d4a8c', near:'#25336a', rock:['#8a7c74','#5a4c58','#2c2440'], top:['#a4ea62','#3f9440'], bit:'214,255,140', kind:'pinheiro' },
+      { sky:['#10265a','#2b62a8','#7db8de','#e2f5ff'], halo:'210,240,255', orb:'#f4fcff', far:'#5a93c8', near:'#2f5f9c', rock:['#a8c4dc','#5f86b4','#2a3f76'], top:['#ffffff','#b4d8f2'], bit:'255,255,255', kind:'gelo' },
+      { sky:['#43275e','#a34a62','#ee8a58','#ffd890'], halo:'255,226,150', orb:'#fff2c0', far:'#b8604e', near:'#7c3a48', rock:['#e0b070','#a86a42','#53283c'], top:['#ffe0a0','#d89a50'], bit:'255,226,160', kind:'duna' },
+      { sky:['#1a0a20','#54122c','#b02e26','#ff8a3a'], halo:'255,150,70', orb:'#ffd08a', far:'#701c2c', near:'#35101e', rock:['#7a5258','#472a38','#1c0e1c'], top:['#ffb04a','#d8401c'], bit:'255,170,70', kind:'vulcao' } ];
+    const famOf = l => { const i = (Math.max(1,l)-1) % WORLDS.length; return FAM[i < 15 ? 0 : i < 30 ? 1 : i < 40 ? 2 : 3]; };
+    let key = '', cv = null;
+    const rnd = s => ()=> (s = (s*16807)%2147483647)/2147483647;
+    function paint(F, W, H, R){
+      const c = document.createElement('canvas'), k = Math.min(2,dpr||1); c.width = Math.ceil((W+40)*k); c.height = Math.ceil((H+40)*k); const q = c.getContext('2d'); q.scale(k,k); q.translate(20,20); q.lineJoin = q.lineCap = 'round';
+      const r = rnd(91+F.kind.length*17), lin = (y0,y1,...cs)=>{ const g = q.createLinearGradient(0,y0,0,y1); cs.forEach((x,i)=> g.addColorStop(i/(cs.length-1),x)); return g; };
+      q.fillStyle = lin(0,H,...F.sky); q.fillRect(-20,-20,W+40,H+40);
+      for (let i=0;i<46;i++){ q.globalAlpha = 0.25+r()*0.6; q.fillStyle = '#fff'; q.beginPath(); q.arc(r()*W, r()*H*0.55, 0.6+r()*1.1, 0, 7); q.fill(); } q.globalAlpha = 1;
+      const ox = W*0.8, oy = Math.min(R.y*0.72, H*0.2)+8, or = Math.min(W,H)*0.12, hg = q.createRadialGradient(ox,oy,or*0.5,ox,oy,or*4); hg.addColorStop(0,'rgba('+F.halo+',0.6)'); hg.addColorStop(1,'rgba('+F.halo+',0)'); q.fillStyle = hg; q.fillRect(-20,-20,W+40,H+40);
+      q.fillStyle = F.orb; q.beginPath(); q.arc(ox,oy,or,0,7); q.fill();
+      // horizonte embaixo, em duas camadas
+      for (const [col,base,sz] of [[F.far,0.86,1],[F.near,0.95,1.35]]){
+        const y = H*base; q.fillStyle = col;
+        if (F.kind === 'duna'){ q.beginPath(); q.moveTo(-20,H+20); q.lineTo(-20,y); for (let i=0;i<3;i++){ const w = W/2.4, a = -20+i*w; q.quadraticCurveTo(a+w*0.55,y-52*sz*(i%2 ? 0.7 : 1),a+w,y); } q.lineTo(W+20,H+20); q.fill(); }
+        else for (let i=-1;i<9;i++){
+          const x = i*W/7+r()*18, h = (F.kind === 'pinheiro' ? 62 : 84)*sz*(0.7+r()*0.5), w = (F.kind === 'pinheiro' ? 20 : 52)*sz;
+          q.beginPath(); if (F.kind === 'pinheiro'){ for (let t=0;t<3;t++){ const yy = y+20-h*(t*0.27), ww = w*(1-t*0.24); q.moveTo(x-ww,yy); q.lineTo(x,yy-h*0.5); q.lineTo(x+ww,yy); } } else { q.moveTo(x-w,y+26); q.lineTo(x-w*0.18,y-h*0.66); q.lineTo(x+w*0.2,y-h*(F.kind === 'gelo' ? 0.86 : 0.62)); q.lineTo(x+w,y+26); } q.fill();
+          if (F.kind === 'gelo'){ q.fillStyle = 'rgba(255,255,255,0.55)'; q.beginPath(); q.moveTo(x+w*0.2,y-h*0.86); q.lineTo(x-w*0.18,y-h*0.66); q.lineTo(x-w*0.06,y-h*0.46); q.lineTo(x+w*0.16,y-h*0.56); q.lineTo(x+w*0.4,y-h*0.54); q.fill(); q.fillStyle = col; }
+          if (F.kind === 'vulcao' && i%2){ q.strokeStyle = '#ff7a2a'; q.lineWidth = 2.6; q.beginPath(); q.moveTo(x,y-h*0.62); q.lineTo(x+4,y-h*0.36); q.lineTo(x-3,y-h*0.14); q.lineTo(x+5,y+8); q.stroke(); }
+        }
+        q.fillStyle = col; q.fillRect(-20,y+18,W+40,H-y+20);
+      }
+      // a ilha: pedra pendurada embaixo do labirinto
+      const b = 7, X0 = R.x-b, X1 = R.x+R.w+b, Y0 = R.y-b, Y1 = R.y+R.h+b, D = Math.min(120, Math.max(34, H-Y1-14)), n = 13, pts = [];
+      for (let i=0;i<=n;i++){ const f = i/n, m = Math.sin(f*Math.PI); pts.push([X0+(X1-X0)*f, Y1+14+D*Math.pow(m,0.8)*(0.5+0.5*r())*(i%2 ? 1 : 0.66)]); }
+      q.save(); q.shadowColor = 'rgba(10,4,30,0.55)'; q.shadowBlur = 22*k; q.shadowOffsetY = 10*k;
+      q.beginPath(); q.moveTo(X0,Y1-6); pts.forEach(p=> q.lineTo(p[0],p[1])); q.lineTo(X1,Y1-6); q.closePath(); q.fillStyle = lin(Y1,Y1+D,...F.rock); q.fill(); q.restore();
+      q.save(); q.clip(); for (let i=0;i<pts.length-1;i++){ const [ax,ay] = pts[i], [bx,by] = pts[i+1], mx2 = (ax+bx)/2; q.fillStyle = i%2 ? 'rgba(255,255,255,0.13)' : 'rgba(10,2,30,0.2)'; q.beginPath(); q.moveTo(ax,Y1); q.lineTo(bx,Y1); q.lineTo(mx2+(r()-0.5)*14,Math.max(ay,by)); q.fill(); } q.restore();
+      q.lineWidth = 2.6; q.strokeStyle = F.rock[2]; q.stroke();
+      if (F.kind === 'vulcao'){ q.strokeStyle = '#ff8a3a'; q.lineWidth = 2.4; for (let i=2;i<n-1;i+=3){ q.beginPath(); q.moveTo(pts[i][0],Y1+14); q.lineTo(pts[i][0]+6,Y1+14+(pts[i][1]-Y1-14)*0.45); q.lineTo(pts[i][0]-2,Y1+14+(pts[i][1]-Y1-14)*0.8); q.stroke(); } }
+      // moldura: beirada de tijolo embaixo e borda de pedra em volta
+      q.fillStyle = F.rock[1]; q.strokeStyle = F.rock[2]; q.lineWidth = 2.6; q.beginPath(); q.roundRect(X0,Y0,X1-X0,Y1-Y0+14,8); q.fill(); q.stroke();
+      q.lineWidth = 1.6; q.fillStyle = F.rock[0]; const bw = 30, bn = Math.ceil((X1-X0)/bw); for (let i=0;i<bn;i++){ const a = X0+3+i*(X1-X0-6)/bn, w = (X1-X0-6)/bn-2; q.beginPath(); q.roundRect(a,Y1-1,w,12,3); q.fill(); q.stroke(); }
+      // cobertura do tema escorrendo na beirada (grama, neve, areia, lava)
+      const fringe = (y,s)=>{ q.beginPath(); q.moveTo(X0-3,y-4); q.lineTo(X1+3,y-4); q.lineTo(X1+3,y+3); const N = Math.round((X1-X0)/13); for (let i=N;i>0;i--){ const w = (X1-X0+6)/N, a = X0-3+i*w; q.quadraticCurveTo(a-w/2,y+3+(5+r()*9)*s,a-w,y+3); } q.closePath(); q.fillStyle = lin(y-4,y+13,...F.top); q.fill(); q.lineWidth = 2; q.strokeStyle = F.rock[2]; q.stroke(); };
+      fringe(Y0,0.45); fringe(Y1,1);
+      return c;
+    }
+    return { draw(now, W, H, R){
+      const F = famOf(level), k2 = [F.kind,W,H,Math.round(R.x),Math.round(R.y),Math.round(R.w),Math.round(R.h)].join();
+      if (k2 !== key){ key = k2; cv = paint(F,W,H,R); }
+      ctx.drawImage(cv,-20,-20,W+40,H+40);
+      const T = reducedMotion ? 0 : now, dark = F.kind === 'vulcao';
+      if (!dark) for (let i=0;i<5;i++){ const s = 70+(i*37)%50, sp = W+s*2, x = ((i*0.37*sp+T/(70+i*14))%sp)-s, low = i > 1; Paint.cloud(ctx, x, low ? H*(0.8+(i-2)*0.075) : Math.max(74,R.y*0.55+i*16), s, i, low ? 0.8 : 0.6); }
+      // vaga-lumes, neve, areia ou brasas
+      ctx.save(); for (let i=0;i<18;i++){ const s = i*97.3, up = F.kind === 'pinheiro' || dark, v = (T/(26+(i%5)*9)+s*7)%(H+40), y = up ? H+20-v : v-20, x = F.kind === 'duna' ? (s*5+T/14)%(W+40)-20 : (s*5)%W+Math.sin(T/900+i)*12; if (x > R.x-9 && x < R.x+R.w+9 && y > R.y-9 && y < R.y+R.h+20) continue; ctx.globalAlpha = 0.45+0.4*Math.sin(T/300+i*2); ctx.fillStyle = 'rgb('+F.bit+')'; ctx.beginPath(); ctx.arc(x,y,1.2+(i%3)*0.8,0,7); ctx.fill(); } ctx.restore();
+    } };
+  })();
   function draw(){
     const now = performance.now();
     let {fx, fy, zoom, halfVisW, halfVisH, offY} = computeView();
@@ -18358,14 +18418,13 @@ if (isBoss){
     // tremida de tela aplicada aqui, em pixels de tela puros (antes do
     // zoom/câmera), pra nunca revelar nada atrás do canvas nas bordas.
     ctx.translate(shakeX, shakeY);
+    MazeBg.draw(now, viewW, viewH, { x:viewW/2-fx*zoom, y:viewH/2+Math.round(offY)-fy*zoom, w:cols*CELL*zoom, h:rows*CELL*zoom });
     ctx.translate(viewW/2, viewH/2+Math.round(offY));
     ctx.scale(zoom, zoom);
     ctx.translate(-fx, -fy);
 
     const world = (gameMode==='standard' || gameMode==='safezone' || gameMode==='daily') ? worldForLevel(level) : WORLDS[0];
 
-    ctx.fillStyle = world.void;
-    ctx.fillRect(camX-CELL*2, camY-CELL*2, visW+CELL*4, visH+CELL*4);
 
     const x0 = Math.max(0, Math.floor(camX/CELL)-1);
     const x1 = Math.min(cols, Math.ceil((camX+visW)/CELL)+1);
