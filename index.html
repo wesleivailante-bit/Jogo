@@ -17858,6 +17858,7 @@ if (isBoss){
     // segundos e não minutos.
     if (chaosMode){ c = Math.min(c, 13); r = Math.min(r, 10); }
     if (gameMode === 'safezone'){ c = 10; r = 8; } // sempre pequeno: já tem 3 chaves pra achar e a saída
+    else { c = Math.min(c, 13); r = Math.min(r, 10); } // cresce só até a fase 4: depois disso, mapa maior só deixava arrastado
     // tela em pé: o mesmo labirinto deitado vira em pé e ocupa bem mais a tela
     if (c > r && viewW < viewH-216){ const t = c; c = r; r = t; }
     cols=c; rows=r;
@@ -17941,7 +17942,7 @@ if (isBoss){
     updateKeysHud();
 
     envTraps = new Set();
-    const few = n => gameMode === 'safezone' ? Math.min(n, 6) : n; // mapa pequeno não pode virar campo minado
+    const few = n => Math.min(n, Math.round(cols*rows*0.077)); // mapa pequeno não pode virar campo minado
     const trapCount = few(Math.floor(cols*rows*0.02*(cfg ? cfg.trapMul : 1)*(chaosMode?2.2:1)*((relaxMode && !chaosMode)?0.55:1)));
     let guard = 0;
     while (envTraps.size < trapCount && guard < trapCount*20){
