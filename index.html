@@ -20038,7 +20038,11 @@ if (isBoss){
     W:[0,-1], S:[0,1], A:[-1,0], D:[1,0]
   };
   let keysHeld = {};
+  const typing = e => !!(e.target && e.target.closest && e.target.closest('input:not([type=range]),textarea,select'));
+  window.addEventListener('blur', ()=>{ keysHeld = {}; });
   window.addEventListener('keydown', (e)=>{
+    if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; // escrevendo no mural ou no nome: as letras são texto
+    if ((e.key === ' ' || e.key === 'f' || e.key === 'F') && state === 'playing' && gameMode === 'lateral'){ e.preventDefault(); if (!e.repeat) heroAttack(true); return; } // atirar
     const mv = keyMap[e.key];
     if (mv){
       e.preventDefault();
