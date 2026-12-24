@@ -2175,6 +2175,10 @@
   #lateralMapOverlay.sq .lateralLevelCell .llcName{ padding:13px 5px 5px 31px; font-size:9.5px; white-space:normal; text-wrap:balance; display:flex; align-items:center; min-height:34px; box-sizing:border-box; }
   #lateralMapOverlay .lateralLevelCell.boss{ border-color:#ff7a5a; } #lateralMapOverlay .lateralLevelCell.boss .llcNum{ color:#fff; background:linear-gradient(180deg,#ff8a6a,#d8342a 60%,#98141e); border-color:#4a0a14; }
   @media (max-height:640px){ #lateralMapOverlay.sq .lateralLevelCell .llcName{ font-size:8px; letter-spacing:-0.25px; padding-left:24px; padding-right:1px; } #lateralMapOverlay.sq .lateralLevelCell .llcNum{ min-width:19px; height:18px; font-size:10.5px; padding:0 3px; left:3px; } }
+  #donoBox{ margin:12px 6px; text-align:left; } .donoLin{ margin:8px 0 0; padding:10px 11px 11px; border-radius:14px; background:rgba(20,8,50,.5); border:1.5px solid rgba(234,178,74,.5); }
+  .donoLin > div:first-child{ display:flex; justify-content:space-between; gap:8px; font:800 14px/1.2 var(--logoFont); color:#f4ecff; margin-bottom:8px; } .donoLin > div:first-child b{ color:#ffd66b; font-variant-numeric:tabular-nums; }
+  .donoBts{ display:flex; gap:6px; } .donoBts button{ flex:1 1 0; min-width:0; min-height:42px; padding:4px 3px; border-radius:11px; border:1.5px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; font:800 12.5px/1.1 var(--logoFont); cursor:pointer; }
+  .donoBts button.on{ background:linear-gradient(180deg,#fff0b8,#eab24a 60%,#c98a2a); border-color:#5a2f0e; color:#3b1606; } .donoBts button:active{ transform:scale(.95); } .donoBts button:disabled{ opacity:.45; }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -3165,6 +3169,7 @@
           <button class="gBtn" id="contaIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.500 12.300c0-.8-.1-1.500-.2-2.300H12v4.300h5.900a5 5 0 0 1-2.200 3.300v2.800h3.600c2.100-1.900 3.200-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.200 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.200v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.300V7.100H2.200a11 11 0 0 0 0 9.900z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z"/></svg>Entrar com Google</button>
           <div class="ccRow"><button id="contaOut">Sair</button><button id="contaDel">Apagar conta</button></div></div>
         <div class="ccRow" style="margin:9px 6px 4px"><button data-doc="termos">Termos de uso</button><button data-doc="privacidade">Privacidade</button></div>
+        <div id="donoBox" style="display:none"><div class="socialHead">Painel do dono</div><div id="donoLinhas"></div></div>
         <div id="denunciasBox" style="display:none"><div class="socialHead">Denúncias</div><div class="shopList" id="denunciasList"></div></div>
         <div class="achTitle">Mural de Conquistas</div>
         <div id="achInfo"></div>
@@ -8867,14 +8872,50 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   }
   function refreshPeople(){ renderMuted(); if (document.getElementById('friendsOverlay').classList.contains('show')) loadFriendsTab(); if (document.getElementById('leaderboardOverlay').classList.contains('show')) loadGlobalLeaderboard(); }
   // só pra quem está em admins/<uid> no Firebase: ver as denúncias e agir
+  // ---- painel do dono: só aparece pra conta que está em admins/{uid}. Mexe
+  // só no save desta conta; troféu fica de fora porque conta no ranking. ----
+  function renderDono(){
+    const box = document.getElementById('donoBox'), el = document.getElementById('donoLinhas'), num = v => Number(v).toLocaleString('pt-PT', { useGrouping:'always' });
+    box.style.display = ''; el.replaceChildren();
+    const linha = (nome, valor, bts)=>{
+      const l = document.createElement('div'), t = document.createElement('div'), b = document.createElement('div'), v = document.createElement('b');
+      l.className = 'donoLin'; b.className = 'donoBts'; t.textContent = nome; v.textContent = valor; t.appendChild(v);
+      for (const [txt, fn, on, confirma] of bts){
+        const x = document.createElement('button'); x.textContent = txt; x.classList.toggle('on', !!on); x.disabled = !fn;
+        x.addEventListener('click', ()=>{ if (confirma && !x.dataset.ok){ x.dataset.ok = '1'; x.textContent = 'Confirmar?'; setTimeout(()=>{ if (x.isConnected){ delete x.dataset.ok; x.textContent = txt; } }, 3000); return; } fn(); Conta.soon(); renderDono(); });
+        b.appendChild(x);
+      }
+      l.append(t, b); el.appendChild(l);
+    };
+    const TETO = 99999999;
+    const moe = n => ()=>{ coins = n === null ? 0 : Math.min(TETO, coins+n); saveProgress(); updateCoinsHud(); };
+    const dia = n => ()=>{ diamonds = n === null ? 0 : Math.min(TETO, diamonds+n); try{ localStorage.setItem('labirintoDiamonds', String(diamonds)); }catch(e){} updateDiamondsHud(); };
+    linha('Moedas', num(coins), [['+1 mil', moe(1000)], ['+10 mil', moe(10000)], ['+100 mil', moe(100000)], ['Zerar', moe(null), false, true]]);
+    linha('Diamantes', num(diamonds), [['+100', dia(100)], ['+1 mil', dia(1000)], ['+10 mil', dia(10000)], ['Zerar', dia(null), false, true]]);
+    let antes = null; try { antes = JSON.parse(localStorage.getItem('labirintoDonoAntes')); } catch(e){}
+    const gravaItens = ()=>{ saveProgress(); saveAccessoryProgress(); try { localStorage.setItem('labirintoEquippedHeadAccessory', equippedHeadAccessory); } catch(e){} savePetProgress(); };
+    linha('Skins, bichos e acessórios', antes ? 'tudo liberado' : '', [
+      ['Liberar tudo', antes ? null : ()=>{
+        try { localStorage.setItem('labirintoDonoAntes', JSON.stringify({ s:unlockedSkins, a:unlockedAccessories, p:unlockedPets })); } catch(e){ return; }
+        unlockedSkins = [...new Set(unlockedSkins.concat(SKIN_LIST.map(x=>x.id)))]; unlockedAccessories = [...new Set(unlockedAccessories.concat(ACCESSORY_LIST.map(x=>x.id)))].filter(x=> x !== 'none'); unlockedPets = [...new Set(unlockedPets.concat(PET_LIST.concat(WEEKLY_PETS).map(x=>x.id)))];
+        gravaItens();
+      }],
+      ['Voltar como era', antes ? ()=>{
+        unlockedSkins = antes.s; unlockedAccessories = antes.a; unlockedPets = antes.p;
+        if (!unlockedSkins.includes(equippedSkin)) equippedSkin = 'biscoito'; if (!unlockedAccessories.includes(equippedHeadAccessory)) equippedHeadAccessory = 'none'; if (!unlockedPets.includes(equippedPet)) equippedPet = 'none';
+        gravaItens(); try { localStorage.removeItem('labirintoDonoAntes'); } catch(e){}
+      } : null, false, true]]);
+    const fase = v => ()=>{ try { localStorage.setItem('labirintoDonoFases', v); } catch(e){} }, ab = fasesAbertas();
+    linha('Fases, só para você', '', [['Todas abertas', fase('abertas'), ab], ['Como jogador', fase('trancadas'), !ab]]);
+  }
   async function loadReports(){
     const box = document.getElementById('denunciasBox'), list = document.getElementById('denunciasList');
     // abrindo o site com ?dono, o painel aparece sempre e diz o que falta
-    const ver = NO_SITE && /[?&]dono/.test(location.search), no = (t)=>{ box.style.display = ver ? '' : 'none'; if (ver){ cloudEmptyMsg(list, t); list.style.userSelect = list.style.webkitUserSelect = 'text'; list.style.overflowWrap = 'anywhere'; } };
+    const ver = NO_SITE && /[?&]dono/.test(location.search), no = (t)=>{ document.getElementById('donoBox').style.display = 'none'; box.style.display = ver ? '' : 'none'; if (ver){ cloudEmptyMsg(list, t); list.style.userSelect = list.style.webkitUserSelect = 'text'; list.style.overflowWrap = 'anywhere'; } };
     if (!NO_SITE || !dbReady) return no('Entre com sua conta do Google aqui em cima.');
     try { if (!await userApi.canEdit()) return no('Esta conta ainda não é dona. Em admins, o ID do documento tem que ser: '+myUid); }
     catch(e){ return no(/permission/.test(e && e.code) ? 'O Firebase recusou. As regras novas não foram publicadas.' : 'Sem conexão com o Firebase. Tente de novo.'); }
-    box.style.display = '';
+    box.style.display = ''; renderDono();
     try {
       const s = await dbApi.collection('reports').orderBy('at','desc').limit(50).get();
       if (!s.docs.length){ cloudEmptyMsg(list, 'Nenhuma denúncia.'); return; }
@@ -19695,6 +19736,8 @@ if (isBoss){
   // nível direto, como se tivesse zerado tudo. Pra voltar ao normal depois,
   // é só trocar esse "true" por "false".
   const LATERAL_UNLOCK_ALL_FOR_TESTING = true;
+  // o dono pode escolher, no painel dele, ver as fases abertas ou como jogador
+  function fasesAbertas(){ let v = null; try { v = localStorage.getItem('labirintoDonoFases'); } catch(e){} return v ? v === 'abertas' : LATERAL_UNLOCK_ALL_FOR_TESTING; }
   // A mesma tela serve pros quatro modos. Nuvens e labirintos não têm fim: a
   // grade mostra 'total' fases e cresce sozinha se a pessoa passar disso.
   const PICK = {
@@ -19712,7 +19755,7 @@ if (isBoss){
   const pickTotal = ()=>{ const c = PICK[pickMode]; return pickMode === 'lateral' ? c.total : Math.ceil(Math.max(c.total, highestLevel[pickMode]||1)/c.per)*c.per; };
   function renderLateralLevelGrid(){
     if (!lateralCarouselTrack || !lateralPageDots) return;
-    const run = pickMode === 'lateral', per = PICK[pickMode].per, total = pickTotal(), hl = Math.min(total, highestLevel[pickMode]||1);
+    const abertas = fasesAbertas(), run = pickMode === 'lateral', per = PICK[pickMode].per, total = pickTotal(), hl = Math.min(total, highestLevel[pickMode]||1);
     lateralMapOverlay.classList.toggle('sq', !run);
     lateralCarouselTrack.innerHTML = '';
     lateralPageDots.innerHTML = '';
@@ -19723,9 +19766,9 @@ if (isBoss){
       const from = p*per + 1;
       const to = Math.min(total, from+per-1);
       for (let n=from; n<=to; n++){
-        const passed = !LATERAL_UNLOCK_ALL_FOR_TESTING && n < hl;
-        const current = !LATERAL_UNLOCK_ALL_FOR_TESTING && n === hl;
-        const locked = !LATERAL_UNLOCK_ALL_FOR_TESTING && n > hl;
+        const passed = !abertas && n < hl;
+        const current = !abertas && n === hl;
+        const locked = !abertas && n > hl;
         const theme = lateralThemeForLevel(n), boss = pickMode === 'cloud' && pickBossOf(n);
         const info = LAT_THEME_INFO[theme] || LAT_THEME_INFO.normal;
         // foto do mapa de verdade (tirada do próprio jogo): 10 por arquivo,
@@ -19755,7 +19798,7 @@ if (isBoss){
     // enquanto o teste 'destrava tudo' estiver ligado, sempre abre no
     // Mundo 1 (página 0) pra poder escolher livremente, em vez de pular
     // direto pra página do nível mais avançado.
-    const frontierPage = LATERAL_UNLOCK_ALL_FOR_TESTING && run ? 0 : Math.floor((hl-1)/per);
+    const frontierPage = abertas && run ? 0 : Math.floor((hl-1)/per);
     showLateralPage(Math.min(frontierPage, pageCount-1), true);
   }
   function updateLateralPageUi(){
@@ -19764,7 +19807,7 @@ if (isBoss){
     }
     const per = PICK[pickMode].per, total = pickTotal(), from = lateralCurrentPage*per+1;
     const to = Math.min(total, from+per-1);
-    if (lateralPageLabel) lateralPageLabel.textContent = (PICK[pickMode].label || 'Níveis')+' '+from+'–'+to+(LATERAL_UNLOCK_ALL_FOR_TESTING ? (pickMode === 'cloud' ? ': escolha qualquer uma.' : ': escolha qualquer um.') : (pickMode === 'cloud' ? ': vença uma pra abrir a próxima.' : ': vença um pra abrir o próximo.'));
+    if (lateralPageLabel) lateralPageLabel.textContent = (PICK[pickMode].label || 'Níveis')+' '+from+'–'+to+(fasesAbertas() ? (pickMode === 'cloud' ? ': escolha qualquer uma.' : ': escolha qualquer um.') : (pickMode === 'cloud' ? ': vença uma pra abrir a próxima.' : ': vença um pra abrir o próximo.'));
     const pageCount = lateralCarouselTrack ? lateralCarouselTrack.children.length : 1;
     if (lateralPagePrevBtn) lateralPagePrevBtn.disabled = lateralCurrentPage===0;
     if (lateralPageNextBtn) lateralPageNextBtn.disabled = lateralCurrentPage===pageCount-1;
