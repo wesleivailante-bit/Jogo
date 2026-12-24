@@ -2179,6 +2179,7 @@
   .donoLin > div:first-child{ display:flex; justify-content:space-between; gap:8px; font:800 14px/1.2 var(--logoFont); color:#f4ecff; margin-bottom:8px; } .donoLin > div:first-child b{ color:#ffd66b; font-variant-numeric:tabular-nums; }
   .donoBts{ display:flex; gap:6px; } .donoBts button{ flex:1 1 0; min-width:0; min-height:42px; padding:4px 3px; border-radius:11px; border:1.5px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; font:800 12.5px/1.1 var(--logoFont); cursor:pointer; }
   .donoBts button.on{ background:linear-gradient(180deg,#fff0b8,#eab24a 60%,#c98a2a); border-color:#5a2f0e; color:#3b1606; } .donoBts button:active{ transform:scale(.95); } .donoBts button:disabled{ opacity:.45; }
+  #contaMail{ display:block; max-width:100%; margin:0; padding:5px 0; border:0; background:none; text-align:left; font:inherit; font-size:12px; color:#b7a3dc; overflow-wrap:anywhere; cursor:pointer; } #contaMail.fechado::after{ content:'Mostrar'; margin-left:9px; color:#ffd66b; font-weight:700; }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -3165,7 +3166,7 @@
           <div id="meuId" style="display:none"><span>Seu ID</span><b id="meuIdTxt">...</b><button id="meuIdBtn" aria-label="Copiar seu ID">Copiar</button><button id="meuIdAmigos">Amigos</button></div>
         </div>
         <div id="lvlCard"><b id="profileLevelNum">1</b><div><div id="profileLevelLine">Nível 1</div><div class="xpBarOuter"><div class="xpBarInner profileFill" id="profileBarFill"></div></div><div id="profileNextLine"></div></div></div>
-        <div id="contaCard" style="display:none"><div class="ccTop"><i></i><div><b id="contaTitle">Salve seu progresso</b><span id="contaLine"></span><small id="contaMail"></small></div></div>
+        <div id="contaCard" style="display:none"><div class="ccTop"><i></i><div><b id="contaTitle">Salve seu progresso</b><span id="contaLine"></span><button id="contaMail" type="button" aria-label="Mostrar ou esconder o e-mail"></button></div></div>
           <button class="gBtn" id="contaIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.500 12.300c0-.8-.1-1.500-.2-2.300H12v4.300h5.900a5 5 0 0 1-2.200 3.300v2.800h3.600c2.100-1.900 3.200-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.200 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.200v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.300V7.100H2.200a11 11 0 0 0 0 9.900z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z"/></svg>Entrar com Google</button>
           <div class="ccRow"><button id="contaOut">Sair</button><button id="contaDel">Apagar conta</button></div></div>
         <div class="ccRow" style="margin:9px 6px 4px"><button data-doc="termos">Termos de uso</button><button data-doc="privacidade">Privacidade</button></div>
@@ -8657,6 +8658,14 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   const FB_SDK = 'https://www.gstatic.com/firebasejs/12.11.0/firebase-';
   const Conta = (function(){
     const META = 'efNuvem', $ = id => document.getElementById(id);
+    // o e-mail fica escondido (live, print, alguém olhando): tocar mostra por 5 s
+    let mailAberto = false, mailT = 0;
+    function pintaMail(){
+      const m = (user && user.email)||'', el = $('contaMail'), i = m.lastIndexOf('@'); clearTimeout(mailT);
+      el.style.display = m ? '' : 'none'; el.textContent = mailAberto ? m : m.slice(0,1)+'••••••'+(i > 0 ? m.slice(i) : ''); el.classList.toggle('fechado', !mailAberto);
+      if (mailAberto) mailT = setTimeout(()=>{ mailAberto = false; pintaMail(); }, 5000);
+    }
+    $('contaMail').addEventListener('click', ()=>{ mailAberto = !mailAberto; pintaMail(); });
     // ajustes que são deste aparelho e não viajam com a conta
     const LOCAL = /^labirinto(Pos[A-Z].*|ControlsScale|ControlsOpacity|ControlSchemes?|ControlesNoJogo|LayoutReversed|SoundOn|MusicOn|HapticsOn|BigText|LastVersion|MuralVisto|NuvemDeslizar)$/;
     let auth = null, db = null, user = null, st = 'carregando', ready = false, busy = false, frozen = false, lastPush = 0, savedAt = 0, hiddenAt = 0, choice = null;
@@ -8788,7 +8797,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       const box = $('contaCard'); if (!box || !NO_SITE) return; box.style.display = '';
       const on = !!user; box.classList.toggle('on', on); $('contaTitle').textContent = on ? 'Progresso salvo na conta' : 'Salve seu progresso';
       $('contaLine').textContent = on ? (st === 'ok' ? 'Salvo na nuvem'+(savedAt && Date.now()-savedAt > 90000 ? ' há '+Math.round((Date.now()-savedAt)/60000)+' min' : '')+'.' : TXT[st]||'') : 'Entre com o Google pra não perder nada e jogar em outro aparelho.';
-      $('contaMail').textContent = on ? (user.email||'') : '';
+      mailAberto = false; pintaMail();
       $('contaIn').style.display = on ? 'none' : ''; $('contaOut').style.display = $('contaDel').style.display = on ? '' : 'none';
       const t = $('tutLoginBtn'); if (t) t.style.display = on ? 'none' : '';
     }
