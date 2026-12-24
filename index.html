@@ -2169,6 +2169,12 @@
   .tgDocs{ display:grid; gap:8px; } .tgDocs button{ min-height:46px; border-radius:12px; border:1.5px solid #e8b448; background:rgba(20,8,46,.55); color:#ffe6a8; font:inherit; font-size:15px; font-weight:700; }
   #termosGate .menuBtn, #fichaJogador .menuBtn, #leitor .menuBtn{ font-family:var(--logoFont); font-weight:800; font-size:17px; min-height:50px; border-radius:15px; } #fichaJogador .menuBtn.ghost{ border:2px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; }
   @media (max-height:520px){ #avatarOverlay{ overflow-y:auto !important; justify-content:flex-start !important; height:100% !important; } #avatarOverlay > *{ flex-shrink:0; } #avatarOverlay .avTray{ min-height:170px; } }
+  #lateralMapOverlay.sq .lateralCarouselWrap{ width:min(100%, calc((100vh - 264px)*0.74), 440px) !important; }
+  #lateralMapOverlay.sq .lateralLevelPage{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  #lateralMapOverlay.sq .lateralLevelCell{ aspect-ratio:1; }
+  #lateralMapOverlay.sq .lateralLevelCell .llcName{ padding:13px 5px 5px 31px; font-size:9.5px; white-space:normal; text-wrap:balance; display:flex; align-items:center; min-height:34px; box-sizing:border-box; }
+  #lateralMapOverlay .lateralLevelCell.boss{ border-color:#ff7a5a; } #lateralMapOverlay .lateralLevelCell.boss .llcNum{ color:#fff; background:linear-gradient(180deg,#ff8a6a,#d8342a 60%,#98141e); border-color:#4a0a14; }
+  @media (max-height:640px){ #lateralMapOverlay.sq .lateralLevelCell .llcName{ font-size:8px; letter-spacing:-0.25px; padding-left:24px; padding-right:1px; } #lateralMapOverlay.sq .lateralLevelCell .llcNum{ min-width:19px; height:18px; font-size:10.5px; padding:0 3px; left:3px; } }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -8187,7 +8193,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     }
   }
 
-  let highestLevel = { standard: 1, safezone: 1, lateral: 1 };
+  let highestLevel = { standard: 1, safezone: 1, lateral: 1, cloud: 1 };
   try {
     const hs = parseInt(localStorage.getItem('labirintoHighestStandard')||'1',10);
     const hz = parseInt(localStorage.getItem('labirintoHighestSafezone')||'1',10);
@@ -8195,12 +8201,13 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     highestLevel.standard = Number.isFinite(hs) && hs>0 ? hs : 1;
     highestLevel.safezone = Number.isFinite(hz) && hz>0 ? hz : 1;
     highestLevel.lateral = Number.isFinite(hlt) && hlt>0 ? hlt : 1;
+    highestLevel.cloud = Math.max(1, parseInt(localStorage.getItem('labirintoHighestCloud')||'1',10)||1);
   } catch(e){}
   // Corrida do Brasão agora tem 100 níveis fixos (em vez de infinitos) — só dá
   // pra ir pro próximo depois de vencer o anterior, igual labirinto/zona
   // segura, só que sem pular de 5 em 5 (cada nível individual destrava).
   const LATERAL_MAX_LEVEL = 100;
-  const HIGHEST_LEVEL_KEY = { standard:'labirintoHighestStandard', safezone:'labirintoHighestSafezone', lateral:'labirintoHighestLateral' };
+  const HIGHEST_LEVEL_KEY = { standard:'labirintoHighestStandard', safezone:'labirintoHighestSafezone', lateral:'labirintoHighestLateral', cloud:'labirintoHighestCloud' };
   function saveHighestLevel(mode, lvl){
     if (!HIGHEST_LEVEL_KEY[mode]) return;
     if (lvl > highestLevel[mode]){
@@ -13173,7 +13180,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     setTimeout(()=>{
       const dt = deathText(reason);
       const onda = lat && lat.cloudTestMode;
-      showOverlayMsg(dt.title, onda ? 'Você chegou na onda '+level+(cloudRunGain > 0 ? ' e ganhou '+cloudRunGain+' 🏆 nesta subida.' : '. Limpe a primeira onda pra ganhar troféus.') : dt.text+comboLine+deathStreakLine(), 'Tentar novamente');
+      showOverlayMsg(dt.title, onda ? 'Você chegou na onda '+level+(cloudRunGain > 0 ? ' e ganhou '+cloudRunGain+' 🏆 nesta subida.' : '. Limpe a onda pra ganhar troféus.') : dt.text+comboLine+deathStreakLine(), 'Tentar novamente');
       const cost = reviveCost();
       if (diamonds >= cost){
         overlayReviveBtn.textContent = '💎 Continuar daqui por '+cost;
@@ -14675,16 +14682,9 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
     { id:'reitrovao', name:'SENHOR DO TROVÃO',  glow:'#ffe45a', special:'lightning', warn:'Cuidado com os raios!' },
     { id:'polvo',     name:'POLVO CÓSMICO',     glow:'#6fd6ff', special:'spread',    warn:'Cuidado com o leque de tiros!' },
   ];
-  // cada partida começa num mundo diferente, pra ninguém ver sempre o mesmo céu
-  let cloudStart = 0, cloudStartAt = -1e9; try { cloudStart = parseInt(localStorage.getItem('labirintoCloudStart'),10)||0; } catch(e){}
-  function nextCloudStart(now){
-    if (now-cloudStartAt < 4000) return; cloudStartAt = now;
-    let n = 0; try { n = parseInt(localStorage.getItem('labirintoCloudRuns'),10)||0; localStorage.setItem('labirintoCloudRuns', String(n+1)); } catch(e){}
-    cloudStart = n % CLOUD_WORLDS.length; try { localStorage.setItem('labirintoCloudStart', String(cloudStart)); } catch(e){}
-  }
   function cloudWorldForLevel(lv){
     const waveInWorld = ((lv-1) % CLOUD_WAVES_PER_WORLD) + 1;
-    const worldIndex = (cloudStart+Math.floor((lv-1) / CLOUD_WAVES_PER_WORLD)) % CLOUD_WORLDS.length;
+    const worldIndex = Math.floor((lv-1) / CLOUD_WAVES_PER_WORLD) % CLOUD_WORLDS.length;
     return { worldIndex, world: CLOUD_WORLDS[worldIndex], waveInWorld, isBossWave: waveInWorld === CLOUD_WAVES_PER_WORLD };
   }
 
@@ -14734,7 +14734,6 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
     // mundo atual (muda a cada 5 ondas) e se essa é a onda de chefe — só
     // no Teste: Mundo das Nuvens, o bônus rápido da pista normal continua
     // sempre igual, do jeito que já era.
-    if (isTest && lv === 1) nextCloudStart(now);
     const wi = Math.floor(Math.random()*CLOUD_WORLDS.length); // no foguete: um mundo sorteado
     const cw = isTest ? cloudWorldForLevel(lv) : { worldIndex:wi, world:CLOUD_WORLDS[wi], waveInWorld:1, isBossWave:false };
     // as ondas pares são das abelhas 🐝 (bombas de mel) e as ímpares dos
@@ -14931,7 +14930,7 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
         triggerHypeMoment(10);
       } else {
       }
-      level++; lvlEl.textContent = String(level);
+      level++; lvlEl.textContent = String(level); saveHighestLevel('cloud', level);
       setupLateral(false, false, true);
       startLevelBanner();
     } else {
@@ -19575,11 +19574,10 @@ if (isBoss){
     const info = lateral ? (LAT_THEME_INFO[lateralThemeForLevel(n)] || LAT_THEME_INFO.normal) : null, k = (n-1) % 10;
     $('wlMode').textContent = kind.mode;
     $('wlTitle').textContent = kind.title || 'Nível '+n;
-    $('wlName').textContent = kind.name || (info ? info.label.replace(/^MUNDO \d+:\s*/i,'').replace(/\s*\(.*$/,'').toLowerCase().replace(/(^|\s)(?!d[aeo]s?\s|e\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()) : worldForLevel(n).name);
+    $('wlName').textContent = kind.name || (!lateral ? pickName(kind.id, n) : info ? info.label.replace(/^MUNDO \d+:\s*/i,'').replace(/\s*\(.*$/,'').toLowerCase().replace(/(^|\s)(?!d[aeo]s?\s|e\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()) : worldForLevel(n).name);
     // a foto do mundo da fase (a mesma do mapa), ou a do modo; 400x236 cada
-    const slot = { cloud:1, standard:2, safezone:3 }[kind.id] || 2;
     box.classList.toggle('square', !lateral);
-    box.querySelectorAll('.wlPic').forEach(e=>{ e.style.background = lateral ? 'url(assets/maps/p'+(Math.floor((n-1)/10)+1)+'.webp) '+(k%2*100)+'% '+((k>>1)*25)+'%/200% 500% no-repeat' : 'url(assets/modes/modos.webp) '+(slot*25)+'% 0/500% 100% no-repeat'; });
+    box.querySelectorAll('.wlPic').forEach(e=>{ e.style.background = lateral ? 'url(assets/maps/p'+(Math.floor((n-1)/10)+1)+'.webp) '+(k%2*100)+'% '+((k>>1)*25)+'%/200% 500% no-repeat' : pickPhoto(kind.id, n); });
     const tips = WL_TIPS[kind.id] || WL_TIPS.maze; $('wlTip').textContent = tips[wlTipN++ % tips.length];
     $('wlFill').style.transform = 'scaleX(0)';
     worldLoading = true; box.classList.add('show');
@@ -19659,7 +19657,6 @@ if (isBoss){
   // cada célula, só um cadeadinho no canto (sem tampar a prévia) nas ainda
   // não destravadas, ✔ nas já vencidas, e rolagem NATIVA do navegador (com
   // "encaixe" em cada página) pra trocar de página arrastando. ----------
-  const LATERAL_LEVELS_PER_PAGE = 10;
   let lateralCurrentPage = 0;
   (function injectLateralCarouselStyles(){
     const old = document.getElementById('lateralCarouselStyles');
@@ -19698,38 +19695,54 @@ if (isBoss){
   // nível direto, como se tivesse zerado tudo. Pra voltar ao normal depois,
   // é só trocar esse "true" por "false".
   const LATERAL_UNLOCK_ALL_FOR_TESTING = true;
+  // A mesma tela serve pros quatro modos. Nuvens e labirintos não têm fim: a
+  // grade mostra 'total' fases e cresce sozinha se a pessoa passar disso.
+  const PICK = {
+    lateral:  { total:LATERAL_MAX_LEVEL, per:10 },
+    cloud:    { total:24, per:12, photos:24, label:'Ondas' },
+    standard: { total:48, per:12, photos:46 },
+    safezone: { total:48, per:12, photos:46 } };
+  let pickMode = 'lateral';
+  const pickBossOf = n => { const w = cloudWorldForLevel(n); return w.isBossWave ? CLOUD_BOSS_TYPES.find(b=>b.id === w.world.boss) : null; };
+  function pickName(id, n){
+    if (id !== 'cloud') return worldForLevel(n).name;
+    const b = pickBossOf(n); return b ? b.name.toLowerCase().replace(/(^|[\s-])(?!d[aeo]s?\s)(\S)/g, (m,a,c)=> a+c.toUpperCase()) : cloudWorldForLevel(n).world.name;
+  }
+  function pickPhoto(id, n){ const f = PICK[id] ? id : 'standard', k = (n-1) % PICK[f].photos, i = k % 12; return 'url(assets/maps/'+f+(Math.floor(k/12)+1)+'.webp) '+(i%3*50)+'% '+(Math.floor(i/3)*100/3)+'%/300% 400% no-repeat'; }
+  const pickTotal = ()=>{ const c = PICK[pickMode]; return pickMode === 'lateral' ? c.total : Math.ceil(Math.max(c.total, highestLevel[pickMode]||1)/c.per)*c.per; };
   function renderLateralLevelGrid(){
     if (!lateralCarouselTrack || !lateralPageDots) return;
-    const hl = Math.min(LATERAL_MAX_LEVEL, highestLevel.lateral||1);
+    const run = pickMode === 'lateral', per = PICK[pickMode].per, total = pickTotal(), hl = Math.min(total, highestLevel[pickMode]||1);
+    lateralMapOverlay.classList.toggle('sq', !run);
     lateralCarouselTrack.innerHTML = '';
     lateralPageDots.innerHTML = '';
-    const pageCount = Math.ceil(LATERAL_MAX_LEVEL / LATERAL_LEVELS_PER_PAGE);
+    const pageCount = Math.ceil(total / per);
     for (let p=0; p<pageCount; p++){
       const page = document.createElement('div');
       page.className = 'lateralLevelPage';
-      const from = p*LATERAL_LEVELS_PER_PAGE + 1;
-      const to = Math.min(LATERAL_MAX_LEVEL, from+LATERAL_LEVELS_PER_PAGE-1);
+      const from = p*per + 1;
+      const to = Math.min(total, from+per-1);
       for (let n=from; n<=to; n++){
         const passed = !LATERAL_UNLOCK_ALL_FOR_TESTING && n < hl;
         const current = !LATERAL_UNLOCK_ALL_FOR_TESTING && n === hl;
         const locked = !LATERAL_UNLOCK_ALL_FOR_TESTING && n > hl;
-        const theme = lateralThemeForLevel(n);
+        const theme = lateralThemeForLevel(n), boss = pickMode === 'cloud' && pickBossOf(n);
         const info = LAT_THEME_INFO[theme] || LAT_THEME_INFO.normal;
         // foto do mapa de verdade (tirada do próprio jogo): 10 por arquivo,
         // em 2 colunas; a cor do céu aparece enquanto a imagem carrega
         const preview = worldPreviewVisuals(theme), k = (n-1) % 10;
         const cell = document.createElement('button');
-        cell.className = 'lateralLevelCell' + (locked?' locked':'') + (current?' current':'');
-        cell.style.background = 'url(assets/maps/p'+(p+1)+'.webp) '+(k%2*100)+'% '+((k>>1)*25)+'%/200% 500% no-repeat, linear-gradient(to bottom, '+preview.sky0+', '+preview.sky1+' 60%, '+preview.ground+' 90%)';
-        const nome = info.label.replace(/^MUNDO \d+:\s*/i, '').replace(/\s*\(.*$/, '').toLowerCase().replace(/(^|\s)(?!d[aeo]s?\s|e\s)\S/g, c=>c.toUpperCase());
-        cell.setAttribute('aria-label', 'Nível '+n+': '+nome);
+        cell.className = 'lateralLevelCell' + (locked?' locked':'') + (current?' current':'')+(boss?' boss':'');
+        cell.style.background = !run ? pickPhoto(pickMode, n)+', #2a1650' : 'url(assets/maps/p'+(p+1)+'.webp) '+(k%2*100)+'% '+((k>>1)*25)+'%/200% 500% no-repeat, linear-gradient(to bottom, '+preview.sky0+', '+preview.sky1+' 60%, '+preview.ground+' 90%)';
+        const nome = !run ? pickName(pickMode, n) : info.label.replace(/^MUNDO \d+:\s*/i, '').replace(/\s*\(.*$/, '').toLowerCase().replace(/(^|\s)(?!d[aeo]s?\s|e\s)\S/g, c=>c.toUpperCase());
+        cell.setAttribute('aria-label', (pickMode === 'cloud' ? 'Onda ' : 'Nível ')+n+': '+nome);
         cell.innerHTML =
-          '<span class="llcName">'+nome+'</span>'+
+          '<span class="llcName"><span>'+nome+'</span></span>'+
           '<span class="llcNum">'+n+'</span>'+
           (passed ? '<span class="llcCheck">✔</span>' : '')+
           (locked ? '<span class="llcLock">🔒</span>' : '');
         if (locked){ cell.disabled = true; }
-        else { cell.addEventListener('click', ()=> startLateralLevel(n)); }
+        else { cell.addEventListener('click', ()=> run ? startLateralLevel(n) : startPickedLevel(pickMode, n)); }
         page.appendChild(cell);
       }
       lateralCarouselTrack.appendChild(page);
@@ -19742,16 +19755,16 @@ if (isBoss){
     // enquanto o teste 'destrava tudo' estiver ligado, sempre abre no
     // Mundo 1 (página 0) pra poder escolher livremente, em vez de pular
     // direto pra página do nível mais avançado.
-    const frontierPage = LATERAL_UNLOCK_ALL_FOR_TESTING ? 0 : Math.floor((hl-1)/LATERAL_LEVELS_PER_PAGE);
+    const frontierPage = LATERAL_UNLOCK_ALL_FOR_TESTING && run ? 0 : Math.floor((hl-1)/per);
     showLateralPage(Math.min(frontierPage, pageCount-1), true);
   }
   function updateLateralPageUi(){
     if (lateralPageDots){
       Array.from(lateralPageDots.children).forEach((d,i)=> d.classList.toggle('active', i===lateralCurrentPage));
     }
-    const from = lateralCurrentPage*LATERAL_LEVELS_PER_PAGE+1;
-    const to = Math.min(LATERAL_MAX_LEVEL, from+LATERAL_LEVELS_PER_PAGE-1);
-    if (lateralPageLabel) lateralPageLabel.textContent = 'Níveis '+from+'–'+to+(LATERAL_UNLOCK_ALL_FOR_TESTING ? ': escolha qualquer um.' : ': vença um pra abrir o próximo.');
+    const per = PICK[pickMode].per, total = pickTotal(), from = lateralCurrentPage*per+1;
+    const to = Math.min(total, from+per-1);
+    if (lateralPageLabel) lateralPageLabel.textContent = (PICK[pickMode].label || 'Níveis')+' '+from+'–'+to+(LATERAL_UNLOCK_ALL_FOR_TESTING ? (pickMode === 'cloud' ? ': escolha qualquer uma.' : ': escolha qualquer um.') : (pickMode === 'cloud' ? ': vença uma pra abrir a próxima.' : ': vença um pra abrir o próximo.'));
     const pageCount = lateralCarouselTrack ? lateralCarouselTrack.children.length : 1;
     if (lateralPagePrevBtn) lateralPagePrevBtn.disabled = lateralCurrentPage===0;
     if (lateralPageNextBtn) lateralPageNextBtn.disabled = lateralCurrentPage===pageCount-1;
@@ -19802,7 +19815,26 @@ if (isBoss){
     resizeViewport();
     startLevelBanner();
   }
-  function openLateralLevelSelect(){
+  // começa uma onda das Nuvens ou um nível dos labirintos escolhido na grade
+  function startPickedLevel(id, n){
+    enterWorld({ id, level:n, mode:id === 'cloud' ? 'Mundo das Nuvens' : id === 'safezone' ? 'Zona Segura' : 'Labirinto', title:id === 'cloud' ? 'Onda '+n : '' }, ()=>{
+      lateralMapOverlay.classList.remove('show');
+      document.body.classList.remove('menu-active');
+      chaosMode = false;
+      gameMode = id === 'cloud' ? 'lateral' : id;
+      level = n; lvlEl.textContent = String(level);
+      totalScore = 0; scoreEl.textContent = '0'; cloudRunGain = 0;
+      applyModeUi();
+      levelInstructionsShownThisSession = false;
+      sessionStartCoins = coins;
+      sessionStartDiamonds = diamonds;
+      if (id === 'cloud') setupLateral(false, false, true); else setupLevel();
+      resizeViewport();
+      startLevelBanner();
+    });
+  }
+  function openLateralLevelSelect(id){
+    pickMode = id || 'lateral';
     modeOverlay.classList.remove('show');
     lateralMapOverlay.classList.add('show');
     renderLateralLevelGrid();
@@ -19863,6 +19895,7 @@ if (isBoss){
         openLateralLevelSelect();
         return;
       }
+      if (chosen === 'cloudTest' || chosen === 'standard' || chosen === 'safezone'){ openLateralLevelSelect(chosen === 'cloudTest' ? 'cloud' : chosen); return; }
       const at = chosen === 'cloudTest' ? 1 : checkpointFor(chosen);
       enterWorld(chosen === 'cloudTest' ? { id:'cloud', level:1, mode:'Mundo das Nuvens', title:'Onda 1', name:'Céu Claro' } : { id:chosen, level:at, mode:chosen === 'safezone' ? 'Zona Segura' : 'Labirinto' }, ()=>{
       // "Arena dos Chefões" roda no mesmo motor da Corrida do Brasão — só
@@ -19914,9 +19947,9 @@ if (isBoss){
     if (gameMode === 'lateral' && lat && lat.cloudTestMode){
       // "Teste: Mundo das Nuvens": só existe a tela de derrota aqui (ganhar
       // uma onda já gera a próxima sozinho, sem passar por esta tela) —
-      // perder sempre volta pra onda 1.
+      // perder repete a mesma onda, igual aos outros modos.
       overlayReviveBtn.style.display='none';
-      level = 1; lvlEl.textContent = '1'; cloudRunGain = 0;
+      cloudRunGain = 0;
       setupLateral(false, false, true);
       startLevelBanner();
       return;
