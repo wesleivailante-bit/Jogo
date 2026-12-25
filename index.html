@@ -2186,6 +2186,7 @@
   .rkBadge, .rkBadge .artIc{ flex:none; display:block; width:40px; height:40px; } #leaderboardListGlobal .shopMid{ min-width:0; } #leaderboardListGlobal .shopFlavor{ font-family:inherit; letter-spacing:0; font-size:12.5px; color:#cdbcf0; }
   #leaderboardOverlay{ justify-content:flex-start; } #leaderboardOverlay .fsTitle{ margin-top:max(12px,3vh); } #leaderboardOverlay #rkScroll{ flex:1 1 0; min-height:120px; max-height:none; }
   .rkPos{ flex:0 0 30px; height:30px; display:grid; place-items:center; border-radius:50%; font-size:14px; font-weight:800; color:#cdbcf0; font-variant-numeric:tabular-nums; } .rkPos.p1,.rkPos.p2,.rkPos.p3{ border:2px solid #2a1030; color:#3b1606; font-size:15px; box-shadow:0 2px 0 rgba(10,4,26,.7); } .rkPos.p1{ background:linear-gradient(180deg,#fff3bd,#f3c14e 55%,#b8741f); } .rkPos.p2{ background:linear-gradient(180deg,#fff,#c3cde4 55%,#7c88a8); } .rkPos.p3{ background:linear-gradient(180deg,#ffd9b0,#cf8348 55%,#8a4a20); }
+  .llcStars{ position:absolute; top:4px; left:50%; transform:translateX(-50%); display:flex; gap:1px; padding:2px 5px; border-radius:9px; background:rgba(20,8,46,.72); } .llcStars i{ width:15px; height:15px; background:var(--st0) center/contain no-repeat; } .llcStars i:not(.on){ filter:brightness(2.4) saturate(.7); } .llcStars i.on{ background-image:var(--st1); }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -3111,7 +3112,7 @@
 
     <div class="fullScreen socialScreen" id="seasonOverlay">
       <div class="fsTitle"><span class="line2">TEMPORADA</span></div>
-      <div class="socialBody"><div class="rankHero" id="seasonRank"></div><div class="seasonGains" id="seasonGains"></div><div class="muralHint">A temporada acabou e os troféus voltaram a 0. O que você liberou na loja continua seu.</div></div>
+      <div class="socialBody"><div class="rankHero" id="seasonRank"></div><div class="seasonGains" id="seasonGains"></div><div class="muralHint">A temporada acabou e seus troféus baixaram 20%. O que você liberou na loja continua seu.</div></div>
       <div class="fsButtons"><button class="menuBtn start" id="seasonClaimBtn">COLETAR PRÊMIO</button></div>
     </div>
     <div id="socialNote" role="status"></div>
@@ -3167,7 +3168,6 @@
           <div id="rankNextLine" class="shopFlavor">150 🏆 pra Prata</div>
           <div id="peakRankLine" class="shopFlavor">Pico: 🥉 Bronze</div>
           <button class="menuBtn ghost" id="rankHistoryOpenBtn" style="width:100%; margin-top:8px;">📜 HISTÓRICO DE PARTIDAS</button>
-          <div id="resetWarnLine" style="margin-top:8px;"></div>
         </div>
       </div>
       <div class="fsButtons">
@@ -3523,7 +3523,7 @@
   const WHATS_NEW_HTML = `
     <div style="margin-bottom:10px;"><b>👹 Brasão, o novo perseguidor</b><br>Ele muda de forma a cada 10 fases e aprende golpes novos.</div>
     <div style="margin-bottom:10px;"><b>🎯 Controles dentro do jogo</b><br>O mapa ocupa a tela inteira. Dá pra mudar a posição nas Configurações.</div>
-    <div><b>🎁 Missões diárias e Trilha do Tesouro</b><br>Três missões por dia, e uma trilha no menu com uma skin nova por semana. Sem sorteio: você avança com moedas e a skin é sua no fim.</div>`;
+    <div><b>🎁 Missões diárias e Trilha do Tesouro</b><br>Três missões por dia, e uma trilha no menu com uma skin nova por mês. Sem sorteio: você avança com moedas e a skin é sua no fim.</div>`;
   let lastSeenVersion = null;
   try { lastSeenVersion = localStorage.getItem('labirintoLastVersion'); } catch(e){}
   function markVersionSeen(){ try{ localStorage.setItem('labirintoLastVersion', GAME_VERSION); }catch(e){} }
@@ -5839,7 +5839,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     {id:'nilo', emoji:'\uE10C', name:'Nilo, o Espírito da Água', cost:12000, rarity:'mythic', flavor:'Rei das marés. Feito de água e teimosia.' },
     {id:'axel', emoji:'\uE10D', name:'Axel, o Axolote', cost:900, rarity:'rare', flavor:'Explorador de bússola no peito e mochila nas costas.' },
   ];
-  // skins da Trilha do Tesouro: uma nova por semana
+  // skins da Trilha do Tesouro: uma nova por mês
   const TRK_SKINS = [{id:'rei_leao', emoji:'\uE1D0', name:'Rei Leonel', flavor:'Fugiu do castelo e levou a coroa.'},
     {id:'rainha_rosa', emoji:'\uE1D1', name:'Rainha Rosália', flavor:'Governa, dança e corre de salto.'},
     {id:'biscoito_ouro', emoji:'\uE1D2', name:'Biscoito de Ouro', flavor:'Polido até a ponta do rabo.'},
@@ -8209,6 +8209,17 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     }
   }
 
+  // ---------- estrelas de cada fase: um dígito por fase (0 a 3), guarda a melhor ----------
+  let phaseStars = {}; try { const v = JSON.parse(localStorage.getItem('labirintoEstrelas')||'{}'); if (v && typeof v === 'object' && !Array.isArray(v)) phaseStars = v; } catch(e){}
+  const starsOf = (mode, n) => Math.min(3, parseInt(String(phaseStars[mode]||'')[n-1], 10)||0);
+  function phaseDone(mode, n, stars, next){
+    if (stars > starsOf(mode, n)){
+      const a = String(phaseStars[mode]||'').padEnd(n, '0').split(''); a[n-1] = String(stars); phaseStars[mode] = a.join('');
+      try{ localStorage.setItem('labirintoEstrelas', JSON.stringify(phaseStars)); }catch(e){}
+    }
+    saveHighestLevel(mode, next);
+  }
+
   // ---------- checkpoint a cada 5 níveis (labirinto clássico e zona segura) ----------
   // O jogador só "salva" de verdade nos marcos 1, 5, 10, 15... Se perder antes
   // do próximo marco, volta pro último checkpoint em vez de continuar do nível
@@ -8219,26 +8230,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     return Math.floor(hl/5)*5;
   }
 
-  // ---------- reinício semanal de progresso: a cada 7 dias o nível volta pro
-  // começo nos modos labirinto, como se fosse zerado ----------
   const WEEK_MS = 7*24*60*60*1000;
-  (function weeklyProgressReset(){
-    try{
-      const startedAt = parseInt(localStorage.getItem('labirintoProgressResetAt')||'0',10);
-      const now = Date.now();
-      if (!startedAt){
-        localStorage.setItem('labirintoProgressResetAt', String(now));
-        return;
-      }
-      if (now - startedAt >= WEEK_MS){
-        highestLevel.standard = 1;
-        highestLevel.safezone = 1;
-        localStorage.setItem('labirintoHighestStandard', '1');
-        localStorage.setItem('labirintoHighestSafezone', '1');
-        localStorage.setItem('labirintoProgressResetAt', String(now));
-      }
-    }catch(e){}
-  })();
 
   // ---------- ranqueada (troféus) e nível de perfil ----------
   // Troféus medem "o quanto você joga bem agora": sobem quando você vence
@@ -8295,7 +8287,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     if (streakBonus > 0) showToast('🔥 Sequência de '+winStreak+' vitórias: +'+streakBonus+' 🏆 de bônus!');
     if (n > 0){
     }
-    if (trophies > seasonPeak){ seasonPeak = trophies; saveSeasonPeak(); }
+    if (n > 0 && trophies > seasonPeak){ seasonPeak = trophies; saveSeasonPeak(); }
     if (trophies > peakTrophies){
       peakTrophies = trophies;
       savePeakTrophies();
@@ -8328,6 +8320,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   }
   // pagou pra continuar: a derrota não conta, então devolve o que tirou
   function giveBackLoss(){
+    if (gameMode === 'lateral' && lat) lat.revived = true; else mazeRevived = true;
     if (lastLoss <= 0) return;
     trophies += lastLoss; saveTrophies(); rankedHistory.shift(); saveRankedHistory();
     popTrophies(lastLoss); lastLoss = 0;
@@ -8353,8 +8346,11 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const st = rankFor(t), k = 1+0.2*(RANK_STEPS.filter(x=>x.tier===st.tier).indexOf(st));
     const [c,d,f] = SEASON_PRIZE[st.tier]; return { rank:st, coins:Math.round(c*k/10)*10, diamonds:Math.round(d*k), shards:Math.round(f*k/5)*5 };
   }
+  // melhor marca DESTA temporada: começa em 0 e só conta depois da primeira
+  // vitória, senão quem não jogou o mês inteiro levaria prêmio de novo
   let seasonPeak = trophies;
-  try { seasonPeak = Math.max(trophies, parseInt(localStorage.getItem('labirintoSeasonPeak')||'0',10)||0); } catch(e){}
+  try { const v = localStorage.getItem('labirintoSeasonPeak'); if (v !== null) seasonPeak = Math.max(0, parseInt(v,10)||0); } catch(e){}
+  const SEASON_KEEP = 0.8;
   function saveSeasonPeak(){ try{ localStorage.setItem('labirintoSeasonPeak', String(seasonPeak)); }catch(e){} }
   // o prêmio fica guardado até a pessoa tocar em "Coletar"
   function showSeasonPrize(){
@@ -8380,9 +8376,9 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       try { localStorage.setItem('labirintoSeasonKey', nowKey); } catch(e){}
       return;
     }
-    if (savedKey !== nowKey && seasonPeak > 0){
-      try { localStorage.setItem('labirintoSeasonPending', String(seasonPeak)); localStorage.setItem('labirintoSeasonKey', nowKey); } catch(e){}
-      trophies = 0; seasonPeak = 0;
+    if (savedKey !== nowKey && (seasonPeak > 0 || trophies > 0)){
+      try { if (seasonPeak > 0) localStorage.setItem('labirintoSeasonPending', String(seasonPeak)); localStorage.setItem('labirintoSeasonKey', nowKey); } catch(e){}
+      trophies = Math.round(trophies*SEASON_KEEP); seasonPeak = 0;
       saveTrophies(); saveSeasonPeak();
       updateRankHud(); scheduleLeaderboardSync();
     } else if (savedKey !== nowKey){
@@ -8393,7 +8389,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const el = document.getElementById('seasonCountdownLine');
     if (!el) return;
     const d = daysLeftInSeason();
-    el.textContent = '🏆 Faltam '+d+(d===1?' dia':' dias')+' pra resetar a temporada de troféus';
+    el.textContent = '🏆 Faltam '+d+(d===1?' dia':' dias')+' pra acabar a temporada';
   }
 
   let profileXP = 0;
@@ -8487,18 +8483,6 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       document.getElementById('menuRankFill').style.width = (nextRank ? Math.min(100, 100*(trophies-rank.min)/(nextRank.min-rank.min)) : 100)+'%';
       badge.setAttribute('aria-label', 'Sua patente: '+rank.name);
     }
-  }
-
-  // ---------- aviso do reset semanal (mostrado dentro do Perfil) ----------
-  function updateResetWarnHud(){
-    const el = document.getElementById('resetWarnLine');
-    if (!el) return;
-    try{
-      const startedAt = parseInt(localStorage.getItem('labirintoProgressResetAt')||'0',10);
-      if (!startedAt) return;
-      const daysLeft = Math.max(0, Math.ceil((WEEK_MS - (Date.now()-startedAt)) / (24*60*60*1000)));
-      el.textContent = '⏳ Progresso do labirinto reinicia em '+daysLeft+(daysLeft===1?' dia':' dias');
-    }catch(e){}
   }
 
   // ---------- perfil: nome e avatar escolhidos pela pessoa ----------
@@ -8903,14 +8887,16 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const fase = v => ()=>{ try { localStorage.setItem('labirintoDonoFases', v); } catch(e){} }, ab = fasesAbertas();
     linha('Fases, só para você', '', [['Todas abertas', fase('abertas'), ab], ['Como jogador', fase('trancadas'), !ab]]);
   }
+  function souDono(){ try { if (!localStorage.getItem('labirintoDonoFases')) localStorage.setItem('labirintoDonoFases', 'abertas'); } catch(e){} renderDono(); }
   async function loadReports(){
     const box = document.getElementById('denunciasBox'), list = document.getElementById('denunciasList');
     // abrindo o site com ?dono, o painel aparece sempre e diz o que falta
     const ver = NO_SITE && /[?&]dono/.test(location.search), no = (t)=>{ document.getElementById('donoBox').style.display = 'none'; box.style.display = ver ? '' : 'none'; if (ver){ cloudEmptyMsg(list, t); list.style.userSelect = list.style.webkitUserSelect = 'text'; list.style.overflowWrap = 'anywhere'; } };
-    if (!NO_SITE || !dbReady) return no('Entre com sua conta do Google aqui em cima.');
+    if (!NO_SITE){ no(); try { if (userApi && await userApi.canEdit()) souDono(); } catch(e){} return; }
+    if (!dbReady) return no('Entre com sua conta do Google aqui em cima.');
     try { if (!await userApi.canEdit()) return no('Esta conta ainda não é dona. Em admins, o ID do documento tem que ser: '+myUid); }
     catch(e){ return no(/permission/.test(e && e.code) ? 'O Firebase recusou. As regras novas não foram publicadas.' : 'Sem conexão com o Firebase. Tente de novo.'); }
-    box.style.display = ''; renderDono();
+    box.style.display = ''; souDono();
     try {
       const s = await dbApi.collection('reports').orderBy('at','desc').limit(50).get();
       if (!s.docs.length){ cloudEmptyMsg(list, 'Nenhuma denúncia.'); return; }
@@ -9166,8 +9152,8 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   // ===== lista de patentes =====
   function renderRanks(){
     const el = document.getElementById('ranksList'), cur = rankFor(trophies), next = RANK_STEPS[RANK_STEPS.indexOf(cur)+1];
-    const pz = seasonPrize(seasonPeak), dl = daysLeftInSeason(), fx = t=>{ const a = seasonPrize(t.div[0]), b = seasonPrize(t.div[t.div.length-1]); const f = (x,y)=> x===y ? x : x+' a '+y; return f(a.coins,b.coins)+' 🪙  ·  '+f(a.diamonds,b.diamonds)+' 💎'; };
-    el.innerHTML = '<div class="rankHero"><span class="rkBig">'+cur.icon+'</span><b>'+cur.name+'</b><small>'+trophies+' 🏆'+(next ? ' · faltam '+(next.min-trophies)+' pra '+next.name : ' · patente máxima!')+'</small><div class="rankPrize"><b>Seu prêmio da temporada até agora</b><span>'+pz.coins+' 🪙</span><span>'+pz.diamonds+' 💎</span><small>'+(dl > 0 ? 'Termina em '+dl+(dl===1?' dia':' dias') : 'Termina hoje')+'. Vale sua melhor patente, mesmo se você cair. Depois os troféus voltam a 0.</small></div></div>'+
+    const pz = seasonPeak > 0 ? seasonPrize(seasonPeak) : { coins:0, diamonds:0 }, dl = daysLeftInSeason(), fx = t=>{ const a = seasonPrize(t.div[0]), b = seasonPrize(t.div[t.div.length-1]); const f = (x,y)=> x===y ? x : x+' a '+y; return f(a.coins,b.coins)+' 🪙  ·  '+f(a.diamonds,b.diamonds)+' 💎'; };
+    el.innerHTML = '<div class="rankHero"><span class="rkBig">'+cur.icon+'</span><b>'+cur.name+'</b><small>'+trophies+' 🏆'+(next ? ' · faltam '+(next.min-trophies)+' pra '+next.name : ' · patente máxima!')+'</small><div class="rankPrize"><b>Seu prêmio da temporada até agora</b><span>'+pz.coins+' 🪙</span><span>'+pz.diamonds+' 💎</span><small>'+(dl > 0 ? 'Termina em '+dl+(dl===1?' dia':' dias') : 'Termina hoje')+'. Vale sua melhor patente, mesmo se você cair. Depois seus troféus baixam 20%.</small></div></div>'+
       RANKS.map((t,ti)=>'<div class="rankTier'+(ti===cur.tier?' now':'')+'"><b>'+t.name+'</b><div>'+RANK_STEPS.filter(x=>x.tier===ti).map(x=>'<span class="rkStep'+(x===cur?' cur':'')+(peakTrophies >= x.min ? '' : ' off')+'"><i>'+x.icon+'</i><small>'+x.name.replace(t.name,'').trim()+'</small><small>'+x.min+' 🏆</small></span>').join('')+'</div><small class="tierPrize">Prêmio: '+fx(t)+'</small></div>').join('');
   }
   function cloudEmptyMsg(el, msg){
@@ -9484,7 +9470,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   // e dano total levado na fase. ----
   let optimalPathLen = 0;
   let stepsTakenThisRun = 0;
-  let damageTakenThisRun = 0;
+  let damageTakenThisRun = 0, mazeRevived = false;
   // contador de derrotas seguidas (zera a cada vitória) — só da sessão
   // atual, pra gerar aquele comentário de "quantas vezes vai tentar".
   let deathStreak = 0;
@@ -10337,7 +10323,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     renderAchievementMural();
     updateProfileChip();
     updateRankHud();
-    updateResetWarnHud(); loadReports();
+    loadReports();
   }
   menuProfileBtn.addEventListener('click', openProfileOverlay);
   profileBackBtn.addEventListener('click', ()=>{
@@ -11311,16 +11297,16 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   let trkPos = {}; try { const v = JSON.parse(localStorage.getItem('labirintoTrilhas')||'{}'); if (v && typeof v === 'object' && !Array.isArray(v)) trkPos = v; } catch(e){}
   const trkSave = ()=>{ try { localStorage.setItem('labirintoTrilhas', JSON.stringify(trkPos)); } catch(e){} };
   const trkAt = id => unlockedSkins.includes(id) ? TRK_N : Math.max(0, Math.min(TRK_N-1, trkPos[id]|0));
-  const TRK_FIRST = 2973; // semana de 21/12/2026
-  const trkWeek = ()=>{ const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7); };
-  const trkCount = ()=> Math.max(1, Math.min(TRK_SKINS.length, trkWeek()-TRK_FIRST+1));
+  const TRK_FIRST = 2027*12; // a primeira skin fica até o fim de janeiro de 2027; depois troca todo dia 1
+  const trkMonth = ()=>{ const d = new Date(); return d.getFullYear()*12+d.getMonth(); };
+  const trkCount = ()=> Math.max(1, Math.min(TRK_SKINS.length, trkMonth()-TRK_FIRST+1));
   let trkSel = trkCount()-1, trkBusy = false, trkHop = null;
   const trkSkin = ()=> TRK_SKINS[Math.min(trkSel, trkCount()-1)];
   // quem já tinha gasto ouro no sistema antigo começa com as casas equivalentes
   try { const old = parseInt(localStorage.getItem('labirintoWheelMiss'),10)||0; if (old > 0){ const id = trkSkin().id; trkPos[id] = Math.min(TRK_N-1, Math.max(trkPos[id]|0, Math.ceil(old*300/TRK_COST))); trkSave(); } localStorage.removeItem('labirintoWheelMiss'); } catch(e){}
   const trkFaces = {};
   function trkFace(id){ if (!trkFaces[id]){ const c = trkFaces[id] = document.createElement('canvas'); c.width = c.height = 150; Art.hero(c.getContext('2d'), id, 73, 92, 114, { m:'animado', t:900 }); } return trkFaces[id]; }
-  function trkNext(){ const d = new Date(), n = 7-(d.getDay()+6)%7; return trkCount() < TRK_SKINS.length ? 'Próxima skin em '+n+(n === 1 ? ' dia' : ' dias') : ''; }
+  function trkNext(){ const d = new Date(), v = TRK_FIRST+trkCount(), n = Math.round((Date.UTC(Math.floor(v/12), v%12, 1)-Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))/864e5); return trkCount() < TRK_SKINS.length ? 'Próxima skin em '+n+(n === 1 ? ' dia' : ' dias') : ''; }
   function trkXY(n){ if (n <= 0) return [36,398]; const r = Math.floor((n-1)/6), c = (n-1)%6; return [104+(r%2 ? 5-c : c)*101, 398-r*76]; }
   function trkBoard(){
     const c = document.getElementById('trkMap'), g = c.getContext('2d'), W = c.width, H = c.height, w = trkSkin(), pos = trkAt(w.id);
@@ -13122,7 +13108,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
     // upgrade "Segunda Chance": a primeira queda de cada fase vira um
     // revive automático e de graça — nem chega a mostrar a tela de derrota.
     if ((upgradeLevels.segundaChance||0) >= 1 && lat && !lat.usedFreeRevive){
-      lat.usedFreeRevive = true;
+      lat.usedFreeRevive = true; lat.revived = true;
       if (lat.cloud) lat.cloud.active = true; // caiu nas nuvens: volta pras nuvens, não pra pista
       lat.hp = lat.maxHp;
       lat.invulnUntil = performance.now() + 2200;
@@ -13237,12 +13223,14 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
       challengeBeaten = true;
       extra += ' 🎯 Você passou da pontuação do seu amigo ('+challengeScore+')! Manda um print!';
     }
+    const fim = endStarsFor(lat.hp, lat.maxHp, lat.revived);
+    if (!lat.bossArenaMode && !lat.chaseMode && !lat.cloudTestMode) phaseDone('lateral', level, fim, Math.min(LATERAL_MAX_LEVEL, level+1));
     const isLastLateralLevel = (!lat.bossArenaMode && !lat.chaseMode && !lat.cloudTestMode && level >= LATERAL_MAX_LEVEL);
     if (isLastLateralLevel){
       extra += ' 🏆🎉 Você zerou os 100 níveis da Corrida do Brasão!';
       narrate('Parabéns! Você zerou o jogo!');
     }
-showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Próximo nível', { stars:endStarsFor(lat.hp, lat.maxHp), bonus,
+showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Próximo nível', { stars:fim, bonus,
       tiles:[['cronometro','Tempo',elapsed,'s'],['estrela','Pontos',earned],['🪙','Moedas',coinReward],['trofeu','Troféus',trophyChange]] });
   }
 
@@ -14904,7 +14892,8 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
         triggerHypeMoment(10);
       } else {
       }
-      level++; lvlEl.textContent = String(level); saveHighestLevel('cloud', level);
+      phaseDone('cloud', level, endStarsFor(lat.hp, lat.maxHp, lat.revived), level+1);
+      level++; lvlEl.textContent = String(level);
       setupLateral(false, false, true);
       startLevelBanner();
     } else {
@@ -17954,7 +17943,7 @@ if (isBoss){
     hp = MAX_HP;
     tookDamageThisRun = false;
     stepsTakenThisRun = 0;
-    damageTakenThisRun = 0;
+    damageTakenThisRun = 0; mazeRevived = false;
     monsterHp = MONSTER_MAX_HP;
     // raposa começa com uma carga extra de 🪵/💧
     waterCharges = WATER_START + ((equippedPet==='toco' && !chaosMode) ? 1 : 0);
@@ -19188,7 +19177,9 @@ if (isBoss){
 
       const tiles = [['cronometro','Tempo',elapsed,'s'],['estrela','Pontos',earned],['🪙','Moedas',coinReward]];
       tiles.push(isRanked ? ['trofeu','Troféus',trophyChange] : ['medalhao','Total',totalScore]);
-      showOverlayMsg('Portal aberto!', msg, 'Próximo nível', { stars:tookDamageThisRun ? endStarsFor(hp, MAX_HP) : 3, bonus, tiles });
+      const fim = tookDamageThisRun ? endStarsFor(hp, MAX_HP, mazeRevived) : 3;
+      if (!chaosMode && (gameMode==='standard' || gameMode==='safezone')) phaseDone(gameMode, level, fim, level+1);
+      showOverlayMsg('Portal aberto!', msg, 'Próximo nível', { stars:fim, bonus, tiles });
     }
   }
 
@@ -19363,7 +19354,8 @@ if (isBoss){
   // quem estava apertando os botões de correr/pular não pode escolher sem querer
   overlay.addEventListener('click', e=>{ if (performance.now()-endShownAt < 700){ e.stopPropagation(); e.preventDefault(); } }, true);
   // estrelas pela vida que sobrou: inteira = 3, metade ou mais = 2
-  const endStarsFor = (hp,max) => hp >= max ? 3 : hp >= max/2 ? 2 : 1;
+  // vida cheia = 3, metade ou mais = 2, menos = 1; quem reviveu na fase fica em no máximo 2
+  const endStarsFor = (hp,max,revived) => Math.min(revived ? 2 : 3, hp >= max ? 3 : hp >= max/2 ? 2 : 1);
   const endConfetti = Array.from({length:34},(_,i)=>({ x:Math.random(), v:0.16+Math.random()*0.2, p:Math.random(), w:4+Math.random()*4, s:Math.random()*6.3, c:['#ffd24a','#ff6a8a','#5fe0ff','#8af08a','#c58aff'][i%5] }));
   let endRaf = 0;
   function drawEndStage(){
@@ -19668,9 +19660,8 @@ if (isBoss){
   // TESTE TEMPORÁRIO: deixa todo mundo destravado pra jogar qualquer
   // nível direto, como se tivesse zerado tudo. Pra voltar ao normal depois,
   // é só trocar esse "true" por "false".
-  const LATERAL_UNLOCK_ALL_FOR_TESTING = true;
   // o dono pode escolher, no painel dele, ver as fases abertas ou como jogador
-  function fasesAbertas(){ let v = null; try { v = localStorage.getItem('labirintoDonoFases'); } catch(e){} return v ? v === 'abertas' : LATERAL_UNLOCK_ALL_FOR_TESTING; }
+  function fasesAbertas(){ let v = null; try { v = localStorage.getItem('labirintoDonoFases'); } catch(e){} return v === 'abertas'; }
   // A mesma tela serve pros quatro modos. Nuvens e labirintos não têm fim: a
   // grade mostra 'total' fases e cresce sozinha se a pessoa passar disso.
   const PICK = {
@@ -19690,6 +19681,7 @@ if (isBoss){
     if (!lateralCarouselTrack || !lateralPageDots) return;
     const abertas = fasesAbertas(), run = pickMode === 'lateral', per = PICK[pickMode].per, total = pickTotal(), hl = Math.min(total, highestLevel[pickMode]||1);
     lateralMapOverlay.classList.toggle('sq', !run);
+    if (!lateralMapOverlay.style.getPropertyValue('--st1')){ lateralMapOverlay.style.setProperty('--st1', symURL('estrela')); lateralMapOverlay.style.setProperty('--st0', symURL('vaga')); }
     lateralCarouselTrack.innerHTML = '';
     lateralPageDots.innerHTML = '';
     const pageCount = Math.ceil(total / per);
@@ -19699,7 +19691,7 @@ if (isBoss){
       const from = p*per + 1;
       const to = Math.min(total, from+per-1);
       for (let n=from; n<=to; n++){
-        const passed = !abertas && n < hl;
+        const st = starsOf(pickMode, n);
         const current = !abertas && n === hl;
         const locked = !abertas && n > hl;
         const theme = lateralThemeForLevel(n), boss = pickMode === 'cloud' && pickBossOf(n);
@@ -19711,11 +19703,11 @@ if (isBoss){
         cell.className = 'lateralLevelCell' + (locked?' locked':'') + (current?' current':'')+(boss?' boss':'');
         cell.style.background = !run ? pickPhoto(pickMode, n)+', #2a1650' : 'url(assets/maps/p'+(p+1)+'.webp) '+(k%2*100)+'% '+((k>>1)*25)+'%/200% 500% no-repeat, linear-gradient(to bottom, '+preview.sky0+', '+preview.sky1+' 60%, '+preview.ground+' 90%)';
         const nome = !run ? pickName(pickMode, n) : info.label.replace(/^MUNDO \d+:\s*/i, '').replace(/\s*\(.*$/, '').toLowerCase().replace(/(^|\s)(?!d[aeo]s?\s|e\s)\S/g, c=>c.toUpperCase());
-        cell.setAttribute('aria-label', (pickMode === 'cloud' ? 'Onda ' : 'Nível ')+n+': '+nome);
+        cell.setAttribute('aria-label', (pickMode === 'cloud' ? 'Onda ' : 'Nível ')+n+': '+nome+(st ? ', '+st+(st > 1 ? ' estrelas' : ' estrela') : ''));
         cell.innerHTML =
           '<span class="llcName"><span>'+nome+'</span></span>'+
           '<span class="llcNum">'+n+'</span>'+
-          (passed ? '<span class="llcCheck">✔</span>' : '')+
+          (n <= hl || st ? '<span class="llcStars" aria-hidden="true">'+[1,2,3].map(k=>'<i'+(k <= st ? ' class="on"' : '')+'></i>').join('')+'</span>' : '')+
           (locked ? '<span class="llcLock">🔒</span>' : '');
         if (locked){ cell.disabled = true; }
         else { cell.addEventListener('click', ()=> run ? startLateralLevel(n) : startPickedLevel(pickMode, n)); }
@@ -20038,7 +20030,6 @@ if (isBoss){
     menuOverlay.classList.add('show');
     updateModeCardsInfo();
     updateRankHud();
-    updateResetWarnHud();
     // o resumo some por cima da tela de menu (não da tela de jogo) —
     // quando fecha, já tá tudo pronto, não precisa fazer mais nada.
     if (!finished) showSessionSummary(()=>{});
@@ -20456,7 +20447,6 @@ if (isBoss){
   renderAchievements();
   renderLeaderboard();
   updateRankHud();
-  updateResetWarnHud();
   updateProfileChip();
   updateChestBadge();
   updateChestCountdown();
