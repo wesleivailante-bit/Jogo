@@ -13380,6 +13380,7 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
       if (now >= lat.invulnUntil && Math.abs(w.x-lat.player.x) < 20 && lat.player.h > -5 && lat.player.h < 24){ lat.waves.splice(i,1); lateralHitHazard('O fogo do Brasão te queimou!', 1); if (lat.state !== 'playing') return; }
     }
   }
+  const BOMB_REACH_H = 34; // altura que a explosão da bomba do Brasão alcança
   function lateralThrow(){
     // no modo corrida normal o 👹 voltou a jogar bomba de verdade (dá dano
     // de verdade); na Arena dos Chefões continua só fumaça, pra não
@@ -13593,7 +13594,7 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
         sfxNoise(0.22, 2400, 0.28);
         sfxExplosion();
         screenShake(8);
-        if (Math.abs(sb.x-lat.player.x) < 40 && Math.abs(sb.floorH-lat.player.h) < 44 && now>=lat.invulnUntil){
+        if (Math.abs(sb.x-lat.player.x) < 40 && Math.abs(sb.floorH-lat.player.h) < BOMB_REACH_H && now>=lat.invulnUntil){
           lateralHitHazard('Uma bomba caiu em você!', 1);
           if (lat.state!=='playing') return;
         }
@@ -14021,7 +14022,8 @@ showOverlayMsg('Você escapou!', extra, isLastLateralLevel ? 'Ver níveis' : 'Pr
         if (f.type === 'bomb'){
           sfxExplosion();
           screenShake(6);
-          if (now >= lat.invulnUntil && Math.abs(f.x - lat.player.x) < (f.rad||55)){
+          // explode no chão: quem está no ar ou em cima de uma plataforma escapa
+          if (now >= lat.invulnUntil && Math.abs(f.x - lat.player.x) < (f.rad||55) && lat.player.h > -5 && lat.player.h < BOMB_REACH_H){
             lat.fireballs.splice(i,1);
             lateralHitHazard('A bomba te acertou!', 1);
             if (lat.state!=='playing') return;
