@@ -2180,6 +2180,10 @@
   .donoBts{ display:flex; gap:6px; } .donoBts button{ flex:1 1 0; min-width:0; min-height:42px; padding:4px 3px; border-radius:11px; border:1.5px solid #7d5fc0; background:linear-gradient(180deg,#54379a,#301c68); color:#f4ecff; font:800 12.5px/1.1 var(--logoFont); cursor:pointer; }
   .donoBts button.on{ background:linear-gradient(180deg,#fff0b8,#eab24a 60%,#c98a2a); border-color:#5a2f0e; color:#3b1606; } .donoBts button:active{ transform:scale(.95); } .donoBts button:disabled{ opacity:.45; }
   #contaMail{ display:block; max-width:100%; margin:0; padding:5px 0; border:0; background:none; text-align:left; font:inherit; font-size:12px; color:#b7a3dc; overflow-wrap:anywhere; cursor:pointer; } #contaMail.fechado::after{ content:'Mostrar'; margin-left:9px; color:#ffd66b; font-weight:700; }
+  .socialLin{ display:flex; gap:7px; }
+  #cloudStatusLine{ padding:0 14px 10px; text-align:center; font-size:13px; line-height:1.35; color:#cdbcf0; } #rkScroll{ max-height:62vh; overflow-y:auto; }
+  #leaderboardListGlobal .shopRow{ gap:9px; padding:7px 12px 7px 9px; } #leaderboardListGlobal .shopAvatarWrap{ width:44px; height:44px; } #leaderboardListGlobal .shopNameLine{ display:flex; flex-wrap:nowrap; align-items:center; } #leaderboardListGlobal .shopNameLine b{ min-width:0; font-size:15px; overflow-wrap:anywhere; } #leaderboardListGlobal .shopNameLine::after{ flex:none; } #leaderboardListGlobal .shopRight b{ white-space:nowrap; font-size:15px; font-weight:800; color:#ffd66b; font-variant-numeric:tabular-nums; }
+  .rkPos{ flex:0 0 30px; height:30px; display:grid; place-items:center; border-radius:50%; font-size:14px; font-weight:800; color:#cdbcf0; font-variant-numeric:tabular-nums; } .rkPos.p1,.rkPos.p2,.rkPos.p3{ border:2px solid #2a1030; color:#3b1606; font-size:15px; box-shadow:0 2px 0 rgba(10,4,26,.7); } .rkPos.p1{ background:linear-gradient(180deg,#fff3bd,#f3c14e 55%,#b8741f); } .rkPos.p2{ background:linear-gradient(180deg,#fff,#c3cde4 55%,#7c88a8); } .rkPos.p3{ background:linear-gradient(180deg,#ffd9b0,#cf8348 55%,#8a4a20); }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
   .edHint{ font-size:13px; line-height:1.35; color:#d8c7f2; margin:0 2px 8px; }
@@ -2687,7 +2691,7 @@
         </span>
       </button>
       <div class="socialQuickRow">
-        <button class="socialQuickBtn" id="menuFriendsQuickBtn"><i data-sym="amigos"></i>Amigos</button>
+        <div class="socialLin"><button class="socialQuickBtn" id="menuFriendsQuickBtn"><i data-sym="amigos"></i>Amigos</button><button class="socialQuickBtn" id="menuGlobalQuickBtn"><i data-sym="podio"></i>Ranking</button></div>
         <button class="socialQuickBtn" id="menuMuralBtn"><i data-sym="mural"></i>Mural<b class="muralDot" id="muralDot"></b></button>
         <button id="menuTrkBtn" aria-label="Trilha do Tesouro"><span class="trkIco"><canvas id="menuTrkIcon" width="180" height="180"></canvas><i id="menuTrkFace"></i></span><b>Trilha</b></button>
       </div>
@@ -3113,28 +3117,8 @@
 
     <div class="fullScreen" id="leaderboardOverlay">
       <div class="fsTitle"><span class="line2">RANKING</span></div>
-      <div class="shopTabs">
-        <button class="shopTabBtn lbTabBtn active" data-lbtab="global">🏆 Pontuação</button>
-        <button class="shopTabBtn lbTabBtn" data-lbtab="maze">🌀 Labirinto</button>
-        <button class="shopTabBtn lbTabBtn" data-lbtab="corrida">🏃 Corrida</button>
-        <button class="shopTabBtn lbTabBtn" data-lbtab="cloud">☁️ Nuvens</button>
-      </div>
-      <div class="shopSection active" data-lbsection="global" style="max-height:58vh; overflow-y:auto;">
-        <div id="cloudStatusLine" class="shopFlavor" style="text-align:center; padding:4px 10px 10px;"></div>
-        <div class="shopList" id="leaderboardListGlobal"></div>
-      </div>
-      <div class="shopSection" data-lbsection="maze" style="max-height:58vh; overflow-y:auto;">
-        <div class="shopFlavor" style="text-align:center; padding:4px 10px 10px;">Suas melhores pontuações no Labirinto (Clássico e Zona Segura) — só neste aparelho.</div>
-        <div class="shopList" id="leaderboardListMaze"></div>
-      </div>
-      <div class="shopSection" data-lbsection="corrida" style="max-height:58vh; overflow-y:auto;">
-        <div class="shopFlavor" style="text-align:center; padding:4px 10px 10px;">Suas melhores pontuações na Corrida — só neste aparelho.</div>
-        <div class="shopList" id="leaderboardListCorrida"></div>
-      </div>
-      <div class="shopSection" data-lbsection="cloud" style="max-height:58vh; overflow-y:auto;">
-        <div class="shopFlavor" style="text-align:center; padding:4px 10px 10px;">Sua onda mais alta no Mundo das Nuvens — só neste aparelho.</div>
-        <div class="shopList" id="leaderboardListCloud"></div>
-      </div>
+      <div id="cloudStatusLine"></div>
+      <div class="shopSection active" id="rkScroll"><div class="shopList" id="leaderboardListGlobal"></div></div>
       <div class="fsButtons">
         <button class="menuBtn ghost" id="leaderboardBackBtn">← VOLTAR</button>
       </div>
@@ -3726,7 +3710,6 @@
   const menuAchievementsBtn = document.getElementById('menuAchievementsBtn');
   const achievementsOverlay = document.getElementById('achievementsOverlay');
   const achievementsBackBtn = document.getElementById('achievementsBackBtn');
-  const menuLeaderboardBtn = document.getElementById('menuLeaderboardBtn');
   const leaderboardOverlay = document.getElementById('leaderboardOverlay');
   const leaderboardBackBtn = document.getElementById('leaderboardBackBtn');
   const menuProfileBtn = document.getElementById('menuProfileBtn');
@@ -5529,6 +5512,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     const folha = (c,r)=>at(0,0,1,r||0.6,()=>{ B2(()=>{ g.moveTo(0,-0.46); g.bezierCurveTo(0.36,-0.2,0.32,0.22,0,0.36); g.bezierCurveTo(-0.32,0.22,-0.36,-0.2,0,-0.46); }, V(c)); line(()=>{ g.moveTo(0,-0.24); g.lineTo(0,0.48); },0.02,c[2],c[2]); });
     const circ = (f,sym)=>{ B2(()=>ell(0,0,0.45), V(f)); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff'; sym(); };
     Object.assign(M, {
+      podio(){ B2(rr(-0.47,0.12,0.31,0.33,0.04), V(PUR,0.1,0.45)); B2(rr(0.16,0.2,0.31,0.25,0.04), V(PUR,0.18,0.45)); B2(rr(-0.17,-0.06,0.34,0.51,0.04), G2(-0.06,0.45)); at(0,-0.24,0.42,0,M.coroa); fillP(()=>{ g.moveTo(-0.06,0.09); g.lineTo(0.015,0.03); g.lineTo(0.05,0.03); g.lineTo(0.05,0.3); g.lineTo(-0.02,0.3); g.lineTo(-0.02,0.12); g.lineTo(-0.06,0.13); },'#5a2f0e'); },
       presente(){ B2(rr(-0.36,-0.06,0.72,0.5,0.06), V(RED,-0.06,0.44)); B2(rr(-0.43,-0.2,0.86,0.2,0.05), V(['#ffb3a0','#f25a50','#b02540'],-0.2,0)); B2(()=>g.rect(-0.08,-0.2,0.16,0.64), G2(-0.2,0.44)); for (const s of [-1,1]) B2(()=>{ g.moveTo(0,-0.2); g.bezierCurveTo(s*0.1,-0.5,s*0.42,-0.5,s*0.36,-0.3); g.bezierCurveTo(s*0.32,-0.2,s*0.12,-0.2,0,-0.2); g.closePath(); }, G2(-0.5,-0.2)); B2(()=>ell(0,-0.22,0.075), '#fff3bd'); },
       engrenagem(){ B2(()=>{ for (let i=0;i<8;i++){ const a = i*TAU/8, w = 0.17; for (const [d,r] of [[-w*1.35,0.34],[-w,0.47],[w,0.47],[w*1.35,0.34]]) g.lineTo(Math.cos(a+d)*r,Math.sin(a+d)*r); } g.closePath(); }, V(STL)); B2(()=>ell(0,0,0.24), V(['#8d99b8','#5b6786','#39435f'],-0.24,0.24)); B2(()=>ell(0,0,0.12), G2(-0.12,0.12)); },
       duvida(){ circ(PUR,()=>{ g.lineWidth = 0.115; P(()=>{ g.moveTo(-0.15,-0.12); g.bezierCurveTo(-0.13,-0.34,0.2,-0.33,0.17,-0.1); g.bezierCurveTo(0.15,0.03,0,0.02,0,0.12); }); g.stroke(); fillP(()=>ell(0,0.27,0.065),'#fff'); }); },
@@ -8150,6 +8134,8 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     updateCoinsHud();
   }
   function updateCoinsHud(){
+    // uma atualização por minuto, no máximo, enquanto as moedas mudam
+    if (!updateCoinsHud.t) updateCoinsHud.t = setTimeout(()=>{ updateCoinsHud.t = 0; syncMyLeaderboardEntry(); }, 60000);
     const el = document.getElementById('coinsHud');
     if (el) el.textContent = String(coins);
     const menuEl = document.getElementById('menuCoinsHud');
@@ -8897,7 +8883,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       l.append(t, b); el.appendChild(l);
     };
     const TETO = 99999999;
-    const moe = n => ()=>{ coins = n === null ? 0 : Math.min(TETO, coins+n); saveProgress(); updateCoinsHud(); };
+    const moe = n => ()=>{ const era = coins; coins = n === null ? 0 : Math.min(TETO, coins+n); try { localStorage.setItem('labirintoDonoMoedas', String(n === null ? 0 : (parseInt(localStorage.getItem('labirintoDonoMoedas')||'0',10)||0)+coins-era)); } catch(e){} saveProgress(); updateCoinsHud(); };
     const dia = n => ()=>{ diamonds = n === null ? 0 : Math.min(TETO, diamonds+n); try{ localStorage.setItem('labirintoDiamonds', String(diamonds)); }catch(e){} updateDiamondsHud(); };
     linha('Moedas', num(coins), [['+1 mil', moe(1000)], ['+10 mil', moe(10000)], ['+100 mil', moe(100000)], ['Zerar', moe(null), false, true]]);
     linha('Diamantes', num(diamonds), [['+100', dia(100)], ['+1 mil', dia(1000)], ['+10 mil', dia(10000)], ['Zerar', dia(null), false, true]]);
@@ -8953,6 +8939,8 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     updateCloudStatusUi();
   }
   let _lbSyncTimer = null;
+  // moedas que valem no ranking: o que o dono se deu pelo painel não conta
+  function rankCoins(){ let d = 0; try { d = parseInt(localStorage.getItem('labirintoDonoMoedas')||'0',10)||0; } catch(e){} return Math.min(99999999, Math.max(0, Math.floor(coins - d)||0)); }
   function scheduleLeaderboardSync(){
     if (!dbReady) return;
     if (_lbSyncTimer) clearTimeout(_lbSyncTimer);
@@ -8961,15 +8949,11 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   let _lbSent = '';
   async function syncMyLeaderboardEntry(){
     if (!dbReady) return;
-    const lbNow = [myUid,playerName,playerAvatarNow(),trophies,peakTrophies].join('|'); if (NO_SITE && (lbNow === _lbSent || !Conta.ready)) return;
+    const lbNow = [myUid,playerName,playerAvatarNow(),trophies,peakTrophies,rankCoins()].join('|'); if (NO_SITE && (lbNow === _lbSent || !Conta.ready)) return;
     try {
-      await dbApi.doc('leaderboard/'+myUid).set({
-        name: playerName || 'Jogador',
-        avatar: playerAvatarNow() || '😀',
-        trophies: trophies,
-        peakTrophies: peakTrophies,
-        updatedAt: Date.now()
-      });
+      const linha = { name: playerName || 'Jogador', avatar: playerAvatarNow() || '😀', trophies: trophies, peakTrophies: peakTrophies, updatedAt: Date.now() }, ref = dbApi.doc('leaderboard/'+myUid);
+      // regras antigas do Firebase não conhecem 'coins': aí vai sem, pra amigos continuarem funcionando
+      try { await ref.set({ ...linha, coins: rankCoins() }); } catch(e){ if (!NO_SITE || !/permission/.test(e && e.code)) throw e; await ref.set(linha); }
       _lbSent = lbNow; cloudWriteBlocked = false; document.body.classList.add('onlineOk');
     } catch(e){
       cloudWriteBlocked = true; document.body.classList.remove('onlineOk');
@@ -9201,67 +9185,26 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function updateCloudStatusUi(){
     const el = document.getElementById('cloudStatusLine');
     if (!el) return;
-    if (NO_SITE){ el.textContent = !dbApi ? 'Sem conexão com o ranking agora.' : !myUid ? 'Entre com o Google no seu perfil pra aparecer aqui.' : 'Conectado: você aparece no ranking global.'; return; }
-    if (!dbApi && !userApi){
-      el.textContent = '🔌 Função online indisponível aqui (abra pelo link do jogo).';
-    } else if (!myUid){
-      el.textContent = '🔌 Entre com sua conta pra usar ranking e amigos online.';
-    } else if (cloudWriteBlocked){
-      el.textContent = '⚠️ Quem abre o link precisa de permissão de edição pra aparecer aqui. Ajuste isso em "Compartilhar".';
-    } else {
-      el.textContent = '🟢 Conectado — seu progresso aparece no ranking global.';
-    }
+    el.textContent = 'Quem tem mais moedas fica em cima. Aparecem os 50 primeiros.' + (myUid ? '' : NO_SITE ? ' Entre com o Google no seu perfil pra participar.' : '');
   }
 
-  // "Bots" temporários pra não deixar o ranking global vazio enquanto pouca
-  // gente jogou ainda. SEMPRE claramente marcados como CPU (nome, avatar e
-  // frase) — nunca se passam por jogador de verdade — e só aparecem
-  // enquanto houver poucos jogadores reais (CPU_LEADERBOARD_MIN_REAL):
-  // conforme gente de verdade for jogando, eles somem sozinhos da lista.
-  const CPU_LEADERBOARD_BOTS = [
-    { id:'cpu-bronze',   name:'🤖 CPU Bronze',   avatar:'🤖', trophies:50   },
-    { id:'cpu-prata',    name:'🤖 CPU Prata',    avatar:'🤖', trophies:120  },
-    { id:'cpu-ouro',     name:'🤖 CPU Ouro',     avatar:'🤖', trophies:300  },
-    { id:'cpu-platina',  name:'🤖 CPU Platina',  avatar:'🤖', trophies:600  },
-    { id:'cpu-diamante', name:'🤖 CPU Diamante', avatar:'🤖', trophies:1200 },
-  ];
-  const CPU_LEADERBOARD_MIN_REAL = 10;
   async function loadGlobalLeaderboard(){
     const el = document.getElementById('leaderboardListGlobal');
     if (!el) return;
     if (!dbReady && !(NO_SITE && dbApi)){ cloudEmptyMsg(el, NO_SITE ? 'Sem conexão agora. Confira a internet.' : 'Função online indisponível aqui.'); return; }
     cloudEmptyMsg(el, 'Carregando...');
     try {
-      const snap = await dbApi.collection('leaderboard').orderBy('trophies','desc').limit(50).get();
-      const realEntries = snap.docs.map(doc=>({
-        id: doc.id,
-        name: (doc.data()||{}).name || 'Jogador',
-        avatar: (doc.data()||{}).avatar || '🙂',
-        trophies: (doc.data()||{}).trophies || 0,
-        isBot: false
+      await syncMyLeaderboardEntry();
+      const snap = await dbApi.collection('leaderboard').orderBy('coins','desc').limit(50).get();
+      const top = snap.docs.map(doc=>({ id:doc.id, ...(doc.data()||{}) })).filter(d=> Number.isFinite(d.coins)).sort((a,b)=> b.coins-a.coins).slice(0, 50);
+      if (!top.length){ cloudEmptyMsg(el, 'Ninguém no ranking ainda.'); return; }
+      el.replaceChildren(...top.map((d, i)=>{
+        const me = d.id === myUid, right = document.createElement('b'), pos = document.createElement('span');
+        right.textContent = d.coins.toLocaleString('pt-PT', { useGrouping:'always' })+' 🪙';
+        pos.className = 'rkPos p'+(i+1); pos.textContent = String(i+1);
+        const row = cloudRow({ avatar:d.avatar, player:{ id:d.id, name:d.name }, name:(isBlocked(d.id) ? 'Bloqueado' : d.name || 'Jogador')+(me ? ' (você)' : ''), right, cssExtra: me ? 'equipped' : '' });
+        row.prepend(pos); return row;
       }));
-      const combined = realEntries.length < CPU_LEADERBOARD_MIN_REAL
-        ? realEntries.concat(CPU_LEADERBOARD_BOTS.map(b=>({...b, isBot:true})))
-        : realEntries;
-      combined.sort((a,b)=> b.trophies - a.trophies);
-      const top = combined.slice(0, 50);
-      if (!top.length){ cloudEmptyMsg(el, 'Ninguém no ranking ainda. Jogue e seja o primeiro a aparecer aqui!'); return; }
-      el.innerHTML = '';
-      const medals = ['🥇','🥈','🥉'];
-      top.forEach((d, i)=>{
-        const rank = rankFor(d.trophies||0);
-        const right = document.createElement('b');
-        right.textContent = (d.trophies||0)+' 🏆';
-        const row = cloudRow({
-          avatar: medals[i] || ('#'+(i+1)+(d.isBot ? '' : ' '+(d.avatar||'🙂'))),
-          player: d.isBot ? null : { id:d.id, name:d.name },
-          name: isBlocked(d.id) ? 'Bloqueado' : d.name || 'Jogador',
-          flavor: (d.isBot ? 'Robô de exemplo · ' : '') + rank.icon+' '+rank.name,
-          right: right,
-          cssExtra: d.id===myUid ? 'equipped' : ''
-        });
-        el.appendChild(row);
-      });
     } catch(e){
       cloudEmptyMsg(el, 'Não consegui carregar o ranking agora. Tente de novo mais tarde.');
     }
@@ -10049,17 +9992,6 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     btn.addEventListener('click', ()=> selectShopTab(btn.dataset.tab));
   });
 
-  const lbTabBtns = Array.from(document.querySelectorAll('#leaderboardOverlay .lbTabBtn'));
-  const lbSections = Array.from(document.querySelectorAll('#leaderboardOverlay .shopSection[data-lbsection]'));
-  lbTabBtns.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      lbTabBtns.forEach(b=>b.classList.toggle('active', b===btn));
-      const tab = btn.dataset.lbtab;
-      lbSections.forEach(s=>s.classList.toggle('active', s.dataset.lbsection===tab));
-      if (tab === 'global') loadGlobalLeaderboard();
-      else renderLeaderboard(); // maze/corrida/cloud: local no aparelho, não precisa carregar nada
-    });
-  });
   const copyFriendCodeBtn = document.getElementById('copyFriendCodeBtn');
   if (copyFriendCodeBtn) copyFriendCodeBtn.addEventListener('click', ()=>{
     if (NO_SITE && myUid){ Conta.copyId().then(ok=> socialNote(ok ? 'ID copiado! Mande pro seu amigo.' : 'Não deu pra copiar. Segure o dedo no ID.')); return; }
@@ -10374,22 +10306,15 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     }
   });
 
-  if (menuLeaderboardBtn) menuLeaderboardBtn.addEventListener('click', ()=>{
-    menuOverlay.classList.remove('show');
-    leaderboardOverlay.classList.add('show');
-    loadGlobalLeaderboard();
-  });
   leaderboardBackBtn.addEventListener('click', ()=>{
     leaderboardOverlay.classList.remove('show');
     menuOverlay.classList.add('show');
   });
 
-  function openLeaderboardAtTab(tab){
+  function openLeaderboard(){
     menuOverlay.classList.remove('show');
     leaderboardOverlay.classList.add('show');
-    lbTabBtns.forEach(b=>b.classList.toggle('active', b.dataset.lbtab===tab));
-    lbSections.forEach(s=>s.classList.toggle('active', s.dataset.lbsection===tab));
-    if (tab === 'global') loadGlobalLeaderboard();
+    updateCloudStatusUi(); loadGlobalLeaderboard();
   }
   const menuFriendsQuickBtn = document.getElementById('menuFriendsQuickBtn');
   const menuGlobalQuickBtn = document.getElementById('menuGlobalQuickBtn');
@@ -10404,7 +10329,7 @@ const openSocial = (btn,overlayId,fn)=> document.getElementById(btn).addEventLis
   document.querySelector('#contaCard i').style.backgroundImage = symURL('nuvem');
   document.querySelectorAll('.howCard i[data-sym]').forEach(i=>{ i.style.backgroundImage = symURL(i.dataset.sym); });
   document.querySelectorAll('.socialQuickBtn i[data-sym]').forEach(i=>{ const c = document.createElement('canvas'); c.width = c.height = 84; Art.sym(c.getContext('2d'), i.dataset.sym, 42, 42, 76); i.style.backgroundImage = 'url('+c.toDataURL()+')'; });
-  if (menuGlobalQuickBtn) menuGlobalQuickBtn.addEventListener('click', ()=> openLeaderboardAtTab('global'));
+  menuGlobalQuickBtn.addEventListener('click', openLeaderboard);
 
   function openProfileOverlay(){
     menuOverlay.classList.remove('show');
