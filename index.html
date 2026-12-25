@@ -2183,6 +2183,8 @@
   .socialLin{ display:flex; gap:7px; }
   #cloudStatusLine{ padding:0 14px 10px; text-align:center; font-size:13px; line-height:1.35; color:#cdbcf0; } #rkScroll{ max-height:62vh; overflow-y:auto; }
   #leaderboardListGlobal .shopRow{ gap:9px; padding:7px 12px 7px 9px; } #leaderboardListGlobal .shopAvatarWrap{ width:44px; height:44px; } #leaderboardListGlobal .shopNameLine{ display:flex; flex-wrap:nowrap; align-items:center; } #leaderboardListGlobal .shopNameLine b{ min-width:0; font-size:15px; overflow-wrap:anywhere; } #leaderboardListGlobal .shopNameLine::after{ flex:none; } #leaderboardListGlobal .shopRight b{ white-space:nowrap; font-size:15px; font-weight:800; color:#ffd66b; font-variant-numeric:tabular-nums; }
+  .rkBadge, .rkBadge .artIc{ flex:none; display:block; width:40px; height:40px; } #leaderboardListGlobal .shopMid{ min-width:0; } #leaderboardListGlobal .shopFlavor{ font-family:inherit; letter-spacing:0; font-size:12.5px; color:#cdbcf0; }
+  #leaderboardOverlay{ justify-content:flex-start; } #leaderboardOverlay .fsTitle{ margin-top:max(12px,3vh); } #leaderboardOverlay #rkScroll{ flex:1 1 0; min-height:120px; max-height:none; }
   .rkPos{ flex:0 0 30px; height:30px; display:grid; place-items:center; border-radius:50%; font-size:14px; font-weight:800; color:#cdbcf0; font-variant-numeric:tabular-nums; } .rkPos.p1,.rkPos.p2,.rkPos.p3{ border:2px solid #2a1030; color:#3b1606; font-size:15px; box-shadow:0 2px 0 rgba(10,4,26,.7); } .rkPos.p1{ background:linear-gradient(180deg,#fff3bd,#f3c14e 55%,#b8741f); } .rkPos.p2{ background:linear-gradient(180deg,#fff,#c3cde4 55%,#7c88a8); } .rkPos.p3{ background:linear-gradient(180deg,#ffd9b0,#cf8348 55%,#8a4a20); }
   #leitor{ z-index:1750; } #leitorTxt h1{ display:block; position:static; } #leitor.show{ display:flex; flex-direction:column; gap:12px; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); } #leitorTxt{ flex:1; min-height:0; width:min(100%,640px); box-sizing:border-box; overflow-y:auto; touch-action:pan-y; padding:16px; border-radius:18px; border:2px solid #e8b448; background:#1d0f42; color:#efe6ff; font-size:15.5px; line-height:1.55; text-align:left; -webkit-user-select:text; user-select:text; } #leitorTxt h1{ margin:0 0 4px; font-size:25px; line-height:1.15; color:#ffe08a; } #leitorTxt h2{ margin:22px 0 5px; font-size:18px; color:#ffe08a; } #leitorTxt p, #leitorTxt ul{ margin:0 0 10px; } #leitorTxt ul{ padding-left:20px; } #leitorTxt a{ color:#ffd66b; } #leitorOk{ flex:none; width:min(100%,640px); margin:0; }
   .rowJogador{ cursor:pointer !important; } .rowJogador .shopNameLine::after{ content:'\2026'; margin-left:7px; padding:0 7px; border-radius:7px; background:rgba(255,214,107,.18); color:#ffd66b; font-weight:800; line-height:1; } #denunciasBox{ margin:10px 6px; text-align:left; }
@@ -8134,8 +8136,6 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     updateCoinsHud();
   }
   function updateCoinsHud(){
-    // uma atualização por minuto, no máximo, enquanto as moedas mudam
-    if (!updateCoinsHud.t) updateCoinsHud.t = setTimeout(()=>{ updateCoinsHud.t = 0; syncMyLeaderboardEntry(); }, 60000);
     const el = document.getElementById('coinsHud');
     if (el) el.textContent = String(coins);
     const menuEl = document.getElementById('menuCoinsHud');
@@ -8883,7 +8883,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
       l.append(t, b); el.appendChild(l);
     };
     const TETO = 99999999;
-    const moe = n => ()=>{ const era = coins; coins = n === null ? 0 : Math.min(TETO, coins+n); try { localStorage.setItem('labirintoDonoMoedas', String(n === null ? 0 : (parseInt(localStorage.getItem('labirintoDonoMoedas')||'0',10)||0)+coins-era)); } catch(e){} saveProgress(); updateCoinsHud(); };
+    const moe = n => ()=>{ coins = n === null ? 0 : Math.min(TETO, coins+n); saveProgress(); updateCoinsHud(); };
     const dia = n => ()=>{ diamonds = n === null ? 0 : Math.min(TETO, diamonds+n); try{ localStorage.setItem('labirintoDiamonds', String(diamonds)); }catch(e){} updateDiamondsHud(); };
     linha('Moedas', num(coins), [['+1 mil', moe(1000)], ['+10 mil', moe(10000)], ['+100 mil', moe(100000)], ['Zerar', moe(null), false, true]]);
     linha('Diamantes', num(diamonds), [['+100', dia(100)], ['+1 mil', dia(1000)], ['+10 mil', dia(10000)], ['Zerar', dia(null), false, true]]);
@@ -8939,8 +8939,6 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     updateCloudStatusUi();
   }
   let _lbSyncTimer = null;
-  // moedas que valem no ranking: o que o dono se deu pelo painel não conta
-  function rankCoins(){ let d = 0; try { d = parseInt(localStorage.getItem('labirintoDonoMoedas')||'0',10)||0; } catch(e){} return Math.min(99999999, Math.max(0, Math.floor(coins - d)||0)); }
   function scheduleLeaderboardSync(){
     if (!dbReady) return;
     if (_lbSyncTimer) clearTimeout(_lbSyncTimer);
@@ -8949,11 +8947,10 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   let _lbSent = '';
   async function syncMyLeaderboardEntry(){
     if (!dbReady) return;
-    const lbNow = [myUid,playerName,playerAvatarNow(),trophies,peakTrophies,rankCoins()].join('|'); if (NO_SITE && (lbNow === _lbSent || !Conta.ready)) return;
+    const lbNow = [myUid,playerName,playerAvatarNow(),trophies,peakTrophies].join('|'); if (NO_SITE && (lbNow === _lbSent || !Conta.ready)) return;
     try {
       const linha = { name: playerName || 'Jogador', avatar: playerAvatarNow() || '😀', trophies: trophies, peakTrophies: peakTrophies, updatedAt: Date.now() }, ref = dbApi.doc('leaderboard/'+myUid);
-      // regras antigas do Firebase não conhecem 'coins': aí vai sem, pra amigos continuarem funcionando
-      try { await ref.set({ ...linha, coins: rankCoins() }); } catch(e){ if (!NO_SITE || !/permission/.test(e && e.code)) throw e; await ref.set(linha); }
+      await ref.set(linha);
       _lbSent = lbNow; cloudWriteBlocked = false; document.body.classList.add('onlineOk');
     } catch(e){
       cloudWriteBlocked = true; document.body.classList.remove('onlineOk');
@@ -9185,7 +9182,7 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
   function updateCloudStatusUi(){
     const el = document.getElementById('cloudStatusLine');
     if (!el) return;
-    el.textContent = 'Quem tem mais moedas fica em cima. Aparecem os 50 primeiros.' + (myUid ? '' : NO_SITE ? ' Entre com o Google no seu perfil pra participar.' : '');
+    el.textContent = 'As 50 maiores patentes da temporada.' + (myUid ? '' : NO_SITE ? ' Entre com o Google no seu perfil pra participar.' : '');
   }
 
   async function loadGlobalLeaderboard(){
@@ -9195,15 +9192,17 @@ for (const [k,c1,c2,c3,r] of [[0,'#ffe0c0','#ff8a5a','#a83a4a',0.05],[2.6,'#fff6
     cloudEmptyMsg(el, 'Carregando...');
     try {
       await syncMyLeaderboardEntry();
-      const snap = await dbApi.collection('leaderboard').orderBy('coins','desc').limit(50).get();
-      const top = snap.docs.map(doc=>({ id:doc.id, ...(doc.data()||{}) })).filter(d=> Number.isFinite(d.coins)).sort((a,b)=> b.coins-a.coins).slice(0, 50);
+      const snap = await dbApi.collection('leaderboard').orderBy('trophies','desc').limit(50).get();
+      // quem não voltou desde a virada da temporada ainda tem os troféus antigos na linha
+      const hoje = new Date(), inicio = new Date(hoje.getFullYear(), hoje.getMonth(), 1).getTime();
+      const top = snap.docs.map(doc=>({ id:doc.id, ...(doc.data()||{}) })).filter(d=> Number.isFinite(d.trophies) && d.updatedAt >= inicio).sort((a,b)=> b.trophies-a.trophies).slice(0, 50);
       if (!top.length){ cloudEmptyMsg(el, 'Ninguém no ranking ainda.'); return; }
       el.replaceChildren(...top.map((d, i)=>{
-        const me = d.id === myUid, right = document.createElement('b'), pos = document.createElement('span');
-        right.textContent = d.coins.toLocaleString('pt-PT', { useGrouping:'always' })+' 🪙';
+        const me = d.id === myUid, right = document.createElement('b'), pos = document.createElement('span'), rank = rankFor(d.trophies), badge = document.createElement('span');
+        right.textContent = d.trophies.toLocaleString('pt-PT', { useGrouping:'always' })+' 🏆'; badge.className = 'rkBadge'; badge.textContent = rank.icon;
         pos.className = 'rkPos p'+(i+1); pos.textContent = String(i+1);
-        const row = cloudRow({ avatar:d.avatar, player:{ id:d.id, name:d.name }, name:(isBlocked(d.id) ? 'Bloqueado' : d.name || 'Jogador')+(me ? ' (você)' : ''), right, cssExtra: me ? 'equipped' : '' });
-        row.prepend(pos); return row;
+        const row = cloudRow({ avatar:d.avatar, player:{ id:d.id, name:d.name }, name:(isBlocked(d.id) ? 'Bloqueado' : d.name || 'Jogador')+(me ? ' (você)' : ''), flavor:rank.name, right, cssExtra: me ? 'equipped' : '' });
+        row.prepend(pos); row.querySelector('.shopRight').before(badge); return row;
       }));
     } catch(e){
       cloudEmptyMsg(el, 'Não consegui carregar o ranking agora. Tente de novo mais tarde.');
