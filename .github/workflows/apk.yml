@@ -1,0 +1,22 @@
+name: Montar APK
+on: { push: { branches: [apk] } }
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - run: gradle --no-daemon :app:assembleRelease :app:bundleRelease 2>&1 | tee log.txt; test ${PIPESTATUS[0]} -eq 0
+      - if: always()
+        run: |
+          mkdir -p /tmp/s && cp log.txt /tmp/s/ || true
+          cp app/build/outputs/apk/release/*.apk /tmp/s/ || true
+          cp app/build/outputs/bundle/release/*.aab /tmp/s/ || true
+          BT=$(ls -d $ANDROID_HOME/build-tools/3[56]* | tail -1); cp $BT/lib/apksigner.jar /tmp/s/ || true
+          $BT/aapt2 dump badging /tmp/s/*.apk > /tmp/s/badging.txt || true
+          cd /tmp/s && git init -q -b apk-saida && git add -A && git -c user.name=apk -c user.email=apk@users.noreply.github.com commit -qm saida
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-saida

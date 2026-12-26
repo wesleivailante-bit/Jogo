@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.wesleivailante.fujadobrasao'
+  compileSdk 36
+  defaultConfig { applicationId 'com.wesleivailante.fujadobrasao'; minSdk 23; targetSdk 36; versionCode 1; versionName '1.0' }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+  lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
